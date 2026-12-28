@@ -4,8 +4,8 @@ const CHARACTERS = [
   ["singer-f", "זמרת"], ["singer-m", "זמר"], ["engineer-f", "מהנדסת"], ["engineer-m", "מהנדס"],
 ];
 const ICONS = { app: "🎮", video: "🎬", image: "🖼️", link: "🔗" };
-const SUBJECTS = { "מתמטיקה": ["🔢", "#4f46e5"], "אנגלית": ["🔤", "#db2777"], "עברית": ["📖", "#d97706"], "מדעים": ["🔬", "#059669"], "גיאוגרפיה": ["🌍", "#0284c7"], 'תנ"ך': ["📜", "#7c3aed"] };
-let chosen = "";
+const LOOKS = { "גיאוגרפיה": ["🧭", "#bae6fd", "#34d399"], "מתמטיקה": ["➗", "#fde68a", "#fb923c"], "אנגלית": ["🚀", "#c4b5fd", "#6366f1"], "עברית": ["📖", "#fbcfe8", "#f472b6"], "מדעים": ["🔬", "#a7f3d0", "#14b8a6"] };
+let chosen = "הכול";
 const main = document.getElementById("main");
 let server = { enabled: false, content: { tests: {}, items: {} } };
 
@@ -32,7 +32,8 @@ function pickGrade() {
   title("לומדים ביחד");
   main.replaceChildren(el("div", { className: "grades" },
     el("a", { href: "#ד" }, el("span", { textContent: "🌱" }), "כיתה ד׳"),
-    el("a", { href: "#ו" }, el("span", { textContent: "🚀" }), "כיתה ו׳")));
+    el("a", { href: "#ו" }, el("span", { textContent: "🚀" }), "כיתה ו׳")),
+    el("a", { href: "#הורים", className: "button parent", textContent: "👪 כניסה להורים" }));
 }
 
 function signIn(grade) {
@@ -77,8 +78,63 @@ function signIn(grade) {
   main.replaceChildren(form);
 }
 
+const testLine = (t) => [t.title, t.date && `📅 ${shortDate(t.date)}`].filter(Boolean).join(" · ");
+
+function card(item, test, note, extra) {
+  const [icon, from, to] = LOOKS[test.subject] || ["⭐", "#e2e8f0", "#94a3b8"];
+  const link = el("a", { href: item.url },
+    el("div", { className: "art", style: `background:linear-gradient(135deg,${from},${to})`, textContent: item.kind === "app" ? icon : ICONS[item.kind] || "🔗" }),
+    el("div", { className: "text" },
+      el("b", { textContent: item.title }),
+      el("small", { textContent: `${test.subject} · כיתה ${test.grade}׳` }),
+      el("small", { textContent: testLine(test) })));
+  if (/^https:/.test(item.url) || item.url.startsWith("/")) Object.assign(link, { target: "_blank", rel: "noopener" });
+  return el("div", { className: "card" }, link, (note || extra) && el("div", { className: "foot" }, note, extra));
+}
+
+function catalog(tests, makeCard) {
+  const subjects = ["הכול", ...new Set(tests.map((t) => t.subject))];
+  if (!subjects.includes(chosen)) chosen = "הכול";
+  const search = el("input", { type: "search", className: "search", placeholder: "🔎 חיפוש לפי נושא, למשל: שברים", ariaLabel: "חיפוש" });
+  const chips = el("div", { className: "chips" }, ...subjects.map((subject) => {
+    const b = el("button", { type: "button", textContent: subject });
+    b.onclick = () => { chosen = subject; show(); };
+    return b;
+  }));
+  const about = el("div");
+  const grid = el("div", { className: "cards" });
+  const show = () => {
+    for (const b of chips.children) b.ariaPressed = String(b.textContent === chosen);
+    const words = search.value.trim().split(/\s+/).filter(Boolean);
+    const found = tests.filter((t) => chosen === "הכול" || t.subject === chosen);
+    // What the test covers is shown once a subject is picked.
+    about.replaceChildren(...(chosen === "הכול" ? [] : found.map((t) => el("div", { className: "box" },
+      el("b", { textContent: testLine(t) }),
+      t.material && el("div", { className: "muted", textContent: `החומר: ${t.material}` })))));
+    const cards = found.flatMap((t) => t.items
+      .filter((i) => words.every((w) => `${t.subject} ${t.title} ${t.material} ${i.title}`.includes(w)))
+      .map((i) => makeCard(i, t)));
+    grid.replaceChildren(...(cards.length ? cards : [el("p", { textContent: "לא נמצא. נסו מילה אחרת." })]));
+  };
+  search.oninput = show;
+  show();
+  return [search, chips, about, grid];
+}
+
+function parentPage() {
+  title("להורים");
+  // What a parent tries out here must not be counted for the next child.
+  hub.write("hub.parent", true);
+  const all = [...testsOf("ד"), ...testsOf("ו")];
+  main.replaceChildren(
+    el("div", { className: "row links" },
+      el("a", { href: "#", className: "button", textContent: "→ חזרה" }),
+      el("a", { href: "admin.html", className: "button", textContent: "⚙️ ניהול (עם סיסמה)" })),
+    ...catalog(all, (i, t) => card(i, t)));
+}
+
 function classPage(grade, user) {
-  title(`כיתה ${grade}׳`);
+  title("מה לומדים היום?");
   const progress = user.progress || {};
   const tests = testsOf(grade);
   const items = tests.flatMap((t) => t.items);
@@ -93,13 +149,11 @@ function classPage(grade, user) {
   const done = items.filter(isDone).length;
   const bar = (value) => el("div", { className: "bar" }, el("i", { style: `width:${Math.round(value * 100)}%` }));
   const leave = el("button", { textContent: "יציאה" });
-  leave.onclick = async () => { await hub.sync(); hub.leave(); chosen = ""; render(); };
+  leave.onclick = async () => { await hub.sync(); hub.leave(); chosen = "הכול"; render(); };
 
-  const itemCard = (item) => {
+  const itemCard = (item, test) => {
     const mine = progress[item.id] || {};
     const complete = isDone(item);
-    const link = el("a", { href: item.url }, el("span", { textContent: ICONS[item.kind] || "🔗" }), el("span", { className: "grow", textContent: item.title }), complete && el("span", { textContent: "✅" }));
-    if (/^https:/.test(item.url) || item.url.startsWith("/")) Object.assign(link, { target: "_blank", rel: "noopener" });
     const mark = !complete && el("button", { textContent: "סיימתי ✔" });
     if (mark) mark.onclick = () => {
       progress[item.id] = { points: 0, ...mine, done: true };
@@ -107,49 +161,16 @@ function classPage(grade, user) {
       hub.sync();
       render();
     };
-    const note = [mine.points ? `⭐ ${mine.points} נקודות` : "", item.goal && !complete ? `יעד: ${item.goal}` : ""].filter(Boolean).join(" · ");
-    return el("div", { className: `item${complete ? " done" : ""}` }, link,
-      el("div", { className: "row" }, el("span", { className: "muted grow", textContent: note }), mark),
-      item.goal && !complete && bar(Math.min(1, (mine.points || 0) / item.goal)));
+    const note = [complete ? "✅ הושלם" : "", mine.points ? `⭐ ${mine.points} נקודות` : "", item.goal && !complete ? `יעד: ${item.goal}` : ""].filter(Boolean).join(" · ");
+    const node = card(item, test, el("span", { className: "muted grow", textContent: note }), mark);
+    if (complete) node.classList.add("done");
+    return node;
   };
 
   const today = new Date().toLocaleDateString("sv");
   // Coming tests first by date, then those without a date, then past ones.
   const rank = (t) => (!t.date ? 1 : t.date >= today ? 0 : 2);
   tests.sort((a, b) => rank(a) - rank(b) || (a.date || "").localeCompare(b.date || ""));
-  const search = el("input", { type: "search", placeholder: "🔎 חיפוש לפי נושא או חומר", ariaLabel: "חיפוש" });
-  const list = el("div");
-  const subjects = [...new Set(tests.map((t) => t.subject))];
-  if (!subjects.includes(chosen)) chosen = "";
-  const tile = (subject) => {
-    const [icon, color] = SUBJECTS[subject] || ["⭐", "#475569"];
-    const mine = tests.filter((t) => t.subject === subject).flatMap((t) => t.items);
-    const b = el("button", { type: "button", style: `background:${color}` },
-      el("span", { textContent: icon }), el("b", { textContent: subject }),
-      el("small", { textContent: `${mine.filter(isDone).length} מתוך ${mine.length} תרגולים` }));
-    b.onclick = () => { chosen = subject; show(); };
-    return b;
-  };
-  const show = () => {
-    const words = search.value.trim().split(/\s+/).filter(Boolean);
-    // Without a search or a chosen subject, the child first picks a subject.
-    if (!words.length && !chosen) return list.replaceChildren(el("div", { className: "subjects" }, ...subjects.map(tile)));
-    const back = !words.length && el("button", { type: "button", textContent: "→ כל הנושאים" });
-    if (back) back.onclick = () => { chosen = ""; show(); };
-    list.replaceChildren(...[back].filter(Boolean), ...tests
-      .filter((t) => words.length || t.subject === chosen)
-      .filter((t) => words.every((w) => `${t.subject} ${t.title} ${t.material} ${t.items.map((i) => i.title).join(" ")}`.includes(w)))
-      .map((t) => el("section", { className: "box test stack" },
-        el("div", { className: "row" },
-          el("span", { className: "tag" + (rank(t) === 2 ? " past" : ""), textContent: t.date ? `📅 ${shortDate(t.date)}${rank(t) === 2 ? " · עבר" : ""}` : "📅 תאריך יתעדכן" }),
-          el("span", { className: "muted", textContent: t.subject })),
-        el("h2", { textContent: t.title }),
-        t.material && el("div", { className: "muted", textContent: `החומר: ${t.material}` }),
-        el("div", { className: "muted", textContent: `השלמת ${t.items.filter(isDone).length} מתוך ${t.items.length}` }),
-        ...t.items.map(itemCard))));
-  };
-  search.oninput = show;
-  show();
   main.replaceChildren(
     el("div", { className: "box stack" },
       el("div", { className: "row" },
@@ -157,11 +178,11 @@ function classPage(grade, user) {
         el("div", { className: "grow" }, el("b", { textContent: user.nickname }), el("div", { textContent: `⭐ ${points} נקודות · ✅ ${done} מתוך ${items.length}` })),
         leave),
       bar(items.length ? done / items.length : 0)),
-    el("div", { className: "box" }, search),
-    list);
+    ...catalog(tests, itemCard));
 }
 
 function render() {
+  if (decodeURIComponent(location.hash) === "#הורים") return parentPage();
   const user = hub.collect();
   const grade = gradeOfHash();
   if (user && (!grade || grade === user.grade)) return classPage(user.grade, user);

@@ -56,6 +56,10 @@
   // Each child's app progress is put aside on leaving, so a shared device does not mix them.
   const stashKey = (user) => `hub.stash.${user.grade}.${user.nickname}`;
   function enter(user) {
+    if (read("hub.parent", false)) {
+      for (const k of APP_KEYS) localStorage.removeItem(k);
+      write("hub.parent", null);
+    }
     for (const [k, v] of Object.entries(read(stashKey(user), {}))) localStorage.setItem(k, v);
     write("hub.me", user);
   }
