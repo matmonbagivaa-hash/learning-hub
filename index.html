@@ -16,6 +16,8 @@ input{width:100%;height:56px;border:0;border-radius:18px;padding:0 20px;font:inh
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 button{font:inherit;font-weight:600;border:0;border-radius:999px;background:#fff;color:inherit;min-height:44px;padding:0 18px;cursor:pointer}
 button[aria-pressed=true]{background:#1e1b3a;color:#fff}
+h2{margin:24px 0 12px;font-size:24px;border-bottom:4px solid #4f46e5;padding-bottom:6px}
+#grades button{flex:1;font-size:18px;min-height:52px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 14px #1e1b3a1a;transition:transform .15s}
 a.card:hover,a.card:focus-visible{transform:translateY(-3px)}
@@ -29,32 +31,45 @@ a.card:hover,a.card:focus-visible{transform:translateY(-3px)}
 <header><h1>מה לומדים היום?</h1></header>
 <main>
 <input id="q" type="search" placeholder="🔎 חיפוש לפי נושא, למשל: שברים" aria-label="חיפוש">
-<div class="chips" id="chips"></div>
-<div class="grid" id="grid"></div>
+<div class="chips" id="grades" aria-label="כיתה"></div>
+<div class="chips" id="chips" aria-label="מקצוע"></div>
+<div id="list"></div>
 <p id="none" hidden>לא נמצא. נסו מילה אחרת.</p>
 </main>
 <script src="apps.js"></script>
 <script>
 const looks={"גיאוגרפיה":["🧭","#bae6fd","#34d399"],"מתמטיקה":["➗","#fde68a","#fb923c"],"אנגלית":["🚀","#c4b5fd","#6366f1"],"עברית":["📖","#fbcfe8","#f472b6"],"מדעים":["🔬","#a7f3d0","#14b8a6"]};
-const q=document.getElementById("q"),grid=document.getElementById("grid"),chips=document.getElementById("chips");
-let subject="הכול";
-for(const s of ["הכול",...new Set(APPS.map(a=>a.subject))]){
-  const b=document.createElement("button");b.textContent=s;
-  b.onclick=()=>{subject=s;show()};chips.append(b);
-}
+const q=document.getElementById("q"),list=document.getElementById("list"),chips=document.getElementById("chips"),grades=document.getElementById("grades");
+const GRADES=[...new Set(APPS.map(a=>a.grade))].sort();
+// A link ending in #ד or #ו opens straight on that grade.
+let subject="הכול",grade=GRADES.find(g=>decodeURIComponent(location.hash.slice(1))===g[0])||"";
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function button(box,label,value,pick){const b=el("button","",label);b.dataset.value=value;b.onclick=()=>{pick(value);show()};box.append(b)}
+button(grades,"כל הכיתות","",v=>{grade=v;history.replaceState(null,"",location.pathname)});
+for(const g of GRADES)button(grades,`כיתה ${g}`,g,v=>{grade=v;subject="הכול";history.replaceState(null,"","#"+v[0])});
+for(const s of ["הכול",...new Set(APPS.map(a=>a.subject))])button(chips,s,s,v=>{subject=v});
+function card(a){
+  const [icon,c1,c2]=looks[a.subject]||["⭐","#e2e8f0","#94a3b8"];
+  const card=el("a","card");card.href=a.url;
+  const art=el("div","art",icon);art.style.background=`linear-gradient(135deg,${c1},${c2})`;
+  const text=el("div","text");text.append(el("b","",a.title),el("small","",`${a.subject} · כיתה ${a.grade}`),el("small","",a.about));
+  card.append(art,text);return card;
+}
 function show(){
-  for(const b of chips.children)b.setAttribute("aria-pressed",b.textContent===subject);
+  for(const b of grades.children)b.setAttribute("aria-pressed",b.dataset.value===grade);
+  // Only the subjects that the chosen grade has.
+  for(const b of chips.children){
+    b.hidden=!!grade&&b.dataset.value!=="הכול"&&!APPS.some(a=>a.grade===grade&&a.subject===b.dataset.value);
+    b.setAttribute("aria-pressed",b.dataset.value===subject);
+  }
   const words=q.value.trim().split(/\s+/).filter(Boolean);
-  const list=APPS.filter(a=>(subject==="הכול"||a.subject===subject)&&words.every(w=>`${a.subject} ${a.title} ${a.about} כיתה ${a.grade}`.includes(w)));
-  grid.replaceChildren(...list.map(a=>{
-    const [icon,c1,c2]=looks[a.subject]||["⭐","#e2e8f0","#94a3b8"];
-    const card=el("a","card");card.href=a.url;
-    const art=el("div","art",icon);art.style.background=`linear-gradient(135deg,${c1},${c2})`;
-    const text=el("div","text");text.append(el("b","",a.title),el("small","",`${a.subject} · כיתה ${a.grade}`),el("small","",a.about));
-    card.append(art,text);return card;
+  const found=APPS.filter(a=>(!grade||a.grade===grade)&&(subject==="הכול"||a.subject===subject)&&words.every(w=>`${a.subject} ${a.title} ${a.about} כיתה ${a.grade}`.includes(w)));
+  list.replaceChildren(...GRADES.filter(g=>found.some(a=>a.grade===g)).map(g=>{
+    const section=el("section"),grid=el("div","grid");
+    grid.append(...found.filter(a=>a.grade===g).map(card));
+    section.append(el("h2","",`כיתה ${g}`),grid);return section;
   }));
-  document.getElementById("none").hidden=list.length>0;
+  document.getElementById("none").hidden=found.length>0;
 }
 q.oninput=show;show();
 </script>
