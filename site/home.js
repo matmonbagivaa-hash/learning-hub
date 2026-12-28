@@ -4,6 +4,8 @@ const CHARACTERS = [
   ["singer-f", "זמרת"], ["singer-m", "זמר"], ["engineer-f", "מהנדסת"], ["engineer-m", "מהנדס"],
 ];
 const ICONS = { app: "🎮", video: "🎬", image: "🖼️", link: "🔗" };
+const SUBJECTS = { "מתמטיקה": ["🔢", "#4f46e5"], "אנגלית": ["🔤", "#db2777"], "עברית": ["📖", "#d97706"], "מדעים": ["🔬", "#059669"], "גיאוגרפיה": ["🌍", "#0284c7"], 'תנ"ך': ["📜", "#7c3aed"] };
+let chosen = "";
 const main = document.getElementById("main");
 let server = { enabled: false, content: { tests: {}, items: {} } };
 
@@ -91,7 +93,7 @@ function classPage(grade, user) {
   const done = items.filter(isDone).length;
   const bar = (value) => el("div", { className: "bar" }, el("i", { style: `width:${Math.round(value * 100)}%` }));
   const leave = el("button", { textContent: "יציאה" });
-  leave.onclick = async () => { await hub.sync(); hub.leave(); render(); };
+  leave.onclick = async () => { await hub.sync(); hub.leave(); chosen = ""; render(); };
 
   const itemCard = (item) => {
     const mine = progress[item.id] || {};
@@ -117,9 +119,25 @@ function classPage(grade, user) {
   tests.sort((a, b) => rank(a) - rank(b) || (a.date || "").localeCompare(b.date || ""));
   const search = el("input", { type: "search", placeholder: "🔎 חיפוש לפי נושא או חומר", ariaLabel: "חיפוש" });
   const list = el("div");
+  const subjects = [...new Set(tests.map((t) => t.subject))];
+  if (!subjects.includes(chosen)) chosen = "";
+  const tile = (subject) => {
+    const [icon, color] = SUBJECTS[subject] || ["⭐", "#475569"];
+    const mine = tests.filter((t) => t.subject === subject).flatMap((t) => t.items);
+    const b = el("button", { type: "button", style: `background:${color}` },
+      el("span", { textContent: icon }), el("b", { textContent: subject }),
+      el("small", { textContent: `${mine.filter(isDone).length} מתוך ${mine.length} תרגולים` }));
+    b.onclick = () => { chosen = subject; show(); };
+    return b;
+  };
   const show = () => {
     const words = search.value.trim().split(/\s+/).filter(Boolean);
-    list.replaceChildren(...tests
+    // Without a search or a chosen subject, the child first picks a subject.
+    if (!words.length && !chosen) return list.replaceChildren(el("div", { className: "subjects" }, ...subjects.map(tile)));
+    const back = !words.length && el("button", { type: "button", textContent: "→ כל הנושאים" });
+    if (back) back.onclick = () => { chosen = ""; show(); };
+    list.replaceChildren(...[back].filter(Boolean), ...tests
+      .filter((t) => words.length || t.subject === chosen)
       .filter((t) => words.every((w) => `${t.subject} ${t.title} ${t.material} ${t.items.map((i) => i.title).join(" ")}`.includes(w)))
       .map((t) => el("section", { className: "box test stack" },
         el("div", { className: "row" },
