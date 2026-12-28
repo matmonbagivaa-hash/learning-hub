@@ -1,0 +1,7 @@
+{
+  "name": "learning-hub",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/hub.test.js" },
+  "dependencies": { "@netlify/blobs": "^10.0.0" }
+}

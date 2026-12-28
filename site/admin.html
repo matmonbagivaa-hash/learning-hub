@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול: לומדים ביחד</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>ניהול</h1></header>
+<main>
+<form class="box stack" id="door">
+  <input type="password" id="password" placeholder="סיסמת מנהל" aria-label="סיסמת מנהל">
+  <button class="button primary">כניסה</button>
+  <p class="muted" id="off" hidden>השרת עוד לא פעיל: צריך להגדיר ב-Netlify את CLASS_CODE ואת ADMIN_PASSWORD ולהריץ Deploy.</p>
+</form>
+<p class="error" id="error" role="alert"></p>
+<div id="panel" hidden>
+  <div class="box"><h2>טבלת נקודות</h2><div id="table" style="overflow:auto"></div></div>
+  <form class="box stack" id="add">
+    <h2>הוספת סרטון, תמונה או אפליקציה למבחן</h2>
+    <select id="test" aria-label="מבחן"></select>
+    <select id="kind" aria-label="סוג"><option value="video">סרטון (קישור)</option><option value="image">תמונה</option><option value="app">אפליקציה (קישור)</option><option value="link">קישור אחר</option></select>
+    <input id="name" placeholder="כותרת" aria-label="כותרת">
+    <input id="url" placeholder="https://..." aria-label="קישור" dir="ltr">
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="קובץ תמונה">
+    <button class="button primary">הוספה</button>
+    <div id="added" class="stack"></div>
+  </form>
+  <form class="box stack" id="edit">
+    <h2>מבחן: תאריך וחומר</h2>
+    <select id="which" aria-label="מבחן לעריכה"></select>
+    <select id="grade" aria-label="כיתה"><option value="ד">כיתה ד׳</option><option value="ו">כיתה ו׳</option></select>
+    <input id="subject" placeholder="מקצוע" aria-label="מקצוע">
+    <input id="title" placeholder="שם המבחן" aria-label="שם המבחן">
+    <input id="date" type="date" aria-label="תאריך">
+    <textarea id="material" placeholder="החומר למבחן" aria-label="החומר למבחן"></textarea>
+    <button class="button primary">שמירה</button>
+  </form>
+</div>
+</main>
+<script src="data.js"></script>
+<script src="hub.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
