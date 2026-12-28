@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלופת השברים</title>
+<meta name="claude:search" content="אפליקציה בעברית ללימוד ותרגול שברים לקראת בוחן: השוואה עם > < =, מספרים בין שלמים, סידור לפי גודל ומספרים מעורבים. כוללת שיעור קצר עם ציורים, תרגילים עם הסברים וסיכום להורה.">
+<style>
+:root{--bg:#f4f8fd;--card:#fff;--ink:#17233b;--mut:#5d6b85;--line:#c9d6ea;--blue:#2563c9;--soft:#e4efff;--ok:#157a43;--okbg:#e3f6ea;--no:#b3341f;--nobg:#fdebe7;--yel:#ffe27a}
+@media (prefers-color-scheme:dark){:root{--bg:#111827;--card:#1b2436;--ink:#eef2fb;--mut:#a7b3cb;--line:#36445f;--blue:#7fb0ff;--soft:#22324f;--ok:#6fdb9c;--okbg:#163526;--no:#ff9b88;--nobg:#42211c;--yel:#6b5710}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:640px;margin:auto;padding:12px 12px 48px}
+h1{font-size:1.5rem;text-align:center;margin:6px 0 10px}
+h2{font-size:1.15rem;margin:0 0 8px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:7px 13px;cursor:pointer;min-height:44px}
+button.on,button.main{background:var(--blue);border-color:var(--blue);color:var(--card);font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:9px;vertical-align:middle}
+.f{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;font-weight:700;min-width:1.3em}
+.f span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.w{display:inline-flex;align-items:center;gap:2px;font-weight:700}
+.bar{direction:ltr;display:flex;height:26px;border:2px solid var(--ink);border-radius:5px;overflow:hidden;margin:5px 0}
+.bar i{flex:1;border-inline-end:1px solid var(--ink)}
+.bar i.full{background:var(--yel)}
+.row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;direction:ltr;margin:8px 0}
+.q{border-bottom:1px solid var(--line);padding:10px 0}
+.q:last-of-type{border:0}
+.slot{width:46px;height:54px;border:2px dashed var(--blue);border-radius:11px;display:inline-flex;align-items:center;justify-content:center;padding:0;background:var(--card);color:var(--ink);font:inherit}
+.signs button{min-width:52px;font-size:1.35rem;font-weight:700}
+.chip{border-radius:50%;width:46px;height:52px;font-size:.95rem;padding:0;background:var(--yel)}
+input{width:52px;height:40px;text-align:center;font:inherit;font-weight:700;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:4px;align-items:center}
+.fb{border-radius:11px;padding:8px 11px;margin-top:6px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.tip{background:var(--soft);border-radius:11px;padding:9px 12px}
+.ends{display:flex;justify-content:space-between;direction:ltr;font-size:.85rem;color:var(--mut)}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.top{display:flex;justify-content:center;gap:10px;margin-bottom:8px;font-weight:700}
+.top span{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:3px 14px}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topics button{padding:14px 6px;line-height:1.4}
+.topics b{display:block}.topics .e{font-size:1.9rem;display:block}
+.cheer{text-align:center;background:var(--okbg);color:var(--ok);border-radius:16px;padding:14px;margin-top:12px;font-weight:700}
+.cheer .e{font-size:3.6rem;display:block;animation:pop .6s}
+.fb.ok{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.drop{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;animation:drop 1.8s ease-in forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.drop{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>⭐ אלופת השברים ⭐</h1>
+<div class="top" id="top" aria-live="polite"></div>
+<nav id="nav"></nav>
+<div id="view"></div>
+</main>
+<script>
+const F=(n,d,w=0)=>({n,d,w});
+const val=x=>x.d?x.w+x.n/x.d:x.w;
+const N=w=>({n:0,d:0,w});
+const frac=(n,d)=>`<span class="f"><span>${n}</span><span>${d}</span></span>`;
+const show=x=>x.d?`<span class="w">${x.w?x.w:''}${frac(x.n,x.d)}</span>`:`<span class="w">${x.w}</span>`;
+const M=h=>`<span class="m">${h}</span>`;
+const sign=(a,b)=>Math.abs(val(a)-val(b))<1e-9?'=':val(a)>val(b)?'>':'<';
+const esc=s=>s.replace('<','&lt;').replace('>','&gt;');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const lcm=(a,b)=>a*b/gcd(a,b);
+const bar=(n,d)=>`<div class="bar">${Array.from({length:d},(_,i)=>`<i class="${i<n?'full':''}"></i>`).join('')}</div>`;
+
+/* explanation for a comparison */
+function why(a,b){
+  const s=sign(a,b), res=`לכן: ${M(show(a)+'<b>'+esc(s)+'</b>'+show(b))}`;
+  const imp=x=>x.d?F(x.w*x.d+x.n,x.d):F(x.w,1);
+  let pre='';
+  if(a.w&&a.d||b.w&&b.d){
+    for(const x of [a,b]) if(x.w&&x.d) pre+=`הופכים לשבר: ${M(show(x)+'='+show(imp(x)))}. `;
+    a=imp(a);b=imp(b);
+  }
+  if(!a.d||!b.d) return pre+res;
+  if(s==='=') return pre+`שני השברים מייצגים אותה כמות. ${res}`;
+  if(a.d===b.d) return pre+`המכנה זהה, אז מי שיש לו מונה גדול יותר גדול יותר. ${res}`;
+  if(a.n===b.n) return pre+`המונה זהה. מכנה קטן = חתיכות גדולות יותר. ${res}`;
+  if(a.d-a.n===1&&b.d-b.n===1) return pre+`לכל אחד חסרה חתיכה אחת לשלם: ${M(show(F(1,a.d)))} ו־${M(show(F(1,b.d)))}. מי שחסר לו פחות, גדול יותר. ${res}`;
+  const l=lcm(a.d,b.d);
+  return pre+`מכנה משותף ${l}: ${M(show(a)+'='+show(F(a.n*l/a.d,l)))} וגם ${M(show(b)+'='+show(F(b.n*l/b.d,l)))}. ${res}`;
+}
+
+/* generators */
+function gen1(){
+  const near=()=>{let a=rnd(2,11),b;do b=rnd(2,11);while(a===b);return[F(a,a+1),F(b,b+1)]};
+  const eq=()=>{const k=shuf([2,3,4,5,6]),b=shuf([[1,2],[1,3],[2,3],[3,4]])[0];return[F(b[0]*k[0],b[1]*k[0]),F(b[0]*k[1],b[1]*k[1])]};
+  const same=()=>{const d=rnd(5,12),n=shuf([...Array(d-1).keys()]);return[F(n[0]+1,d),F(n[1]+1,d)]};
+  const half=()=>shuf([F(1,2),shuf([F(3,8),F(5,9),F(4,10),F(7,12),F(2,5),F(4,7),F(9,10)])[0]]);
+  const gen=()=>{let p;do p=shuf([F(2,3),F(3,4),F(3,5),F(5,6),F(4,5),F(5,8),F(7,10),F(7,12)]).slice(0,2);while(sign(...p)==='=');return p};
+  const out=[],seen=new Set;
+  for(const g of [near,near,near,near,near,eq,eq,same,same,half,half,gen]){let p;do p=g();while(seen.has(JSON.stringify(p)));seen.add(JSON.stringify(p));out.push(p)}
+  return shuf(out);
+}
+function gen5(){
+  const make=rel=>{const d=rnd(2,6),w=rnd(1,3),n=rnd(1,d-1),t=w*d+n;const o=rel==='='?t:rel==='>'?t-rnd(1,2):t+rnd(1,2);return[F(n,d,w),F(o,d)]};
+  return shuf(['=','=','>','>','>','<','<','<']).map(make);
+}
+function distinct(pool,count){const out=[];for(const x of shuf(pool)){if(out.length<count&&!out.some(y=>sign(x,y)==='='))out.push(x)}return out}
+function gen3(){
+  const d=rnd(2,9);
+  const a=shuf(distinct([F(1,2),F(2,6),F(3,4),F(7,8),F(11,12),F(1,5),F(9,10),F(5,6)],4).concat(N(1),shuf([F(8,4),F(5,4),F(3,2),F(7,3)])[0]));
+  const b=shuf([F(0,d),F(1,rnd(11,15)),F(d,d),shuf([N(2),N(3)])[0],shuf([F(12,5),F(7,5),F(8,5)])[0]].concat(distinct([F(3,5),F(5,10),F(2,5),F(3,4),F(4,5),F(3,10),F(7,10)],3)));
+  const c=shuf([F(1,3),F(2,3),F(1,4),F(3,4),F(1,6),N(1),F(5,4),F(4,2),F(7,4),F(1,2)]);
+  return[a,b,distinct(c,6)];
+}
+function gen4(){
+  const d=rnd(4,7),same=shuf([...Array(d).keys()]).slice(0,4).map(i=>F(i+1,d));
+  const unit=shuf([2,3,4,5,6,8,10]).slice(0,4).map(x=>F(1,x));
+  const h=shuf([2,3,4])[0],mix=shuf([N(2),F(1,h,1),F(1,h),N(1)]);
+  const t=shuf([1,3,5,7,9]).slice(0,4).map(n=>F(n,10));
+  const q=rnd(5,9),near=shuf([2,3,4,5,6,7,8,9]).slice(0,4).map(n=>F(n,n+1));
+  const big=shuf([F(1,q),F(q,q),F(q+2,q),F(0,q),F(q-1,q),F(2*q+1,q)]).slice(0,4);
+  return[same,unit,mix,t,near,big];
+}
+const sheet1=()=>[[5,6,7,8],[8,9,9,10],[3,4,5,6],[7,8,4,5],[11,12,5,6],[1,2,9,10],[4,5,6,7],[3,6,1,2],[9,10,7,8],[2,3,3,4],[5,10,4,8],[6,7,10,11]].map(([a,b,c,d])=>[F(a,b),F(c,d)]);
+const sheet={1:sheet1,2:()=>[0,1,2,3],
+ 3:()=>[[F(1,2),N(1),F(7,8),F(2,6),F(8,4),F(11,12)],[F(0,2),F(1,15),F(3,3),F(3,5),F(5,10),N(2),F(12,5),F(2,5)]],
+ 4:()=>[[F(3,4),F(1,4),F(4,4),F(2,4)],[F(1,2),F(1,8),F(1,4),F(1,6)],[N(2),F(1,2,1),F(1,2),N(1)],[F(9,10),F(3,10),F(7,10),F(5,10)]],
+ 5:()=>[[F(1,4,1),F(7,4)],[F(2,5,2),F(12,5)],[F(1,2,3),F(7,2)],[F(2,3,1),F(5,3)]]};
+const gen2=()=>[0,1,2,3,0,1,2,3].map((x,k)=>k<4?x:x+rnd(1,4));
+function gen6(){return Array.from({length:8},()=>{let n,d;do{d=rnd(2,8);n=rnd(1,d-1)}while(gcd(n,d)>1);const k=rnd(2,5),hide=rnd(0,1),down=rnd(0,1);
+  const a=down?F(n*k,d*k):F(n,d),b=down?F(n,d):F(n*k,d*k);return{a,b,hide:hide?'d':'n'}})}
+function gen7(){return shuf([0,0,0,0,1,1,1,1]).map(toMixed=>{const d=rnd(2,7),w=rnd(1,4),n=rnd(1,d-1);return{toMixed,w,n,d}})}
+const gens={1:gen1,2:gen2,3:gen3,4:gen4,5:gen5,6:gen6,7:gen7};
+
+const lessons=[
+['מה זה שבר?',`${bar(3,4)}<p>המספר למטה (<b>מכנה</b>) אומר לכמה חלקים שווים חילקנו. המספר למעלה (<b>מונה</b>) אומר כמה חלקים לקחנו. כאן: ${M(show(F(3,4)))}.</p><p class="tip">בסימנים <b dir="ltr">&gt; &lt;</b> הצד הפתוח תמיד פונה למספר הגדול 🐊</p>`],
+['אותו מכנה או אותו מונה',`<p>אותו מכנה: יותר חתיכות = יותר.</p>${bar(3,5)}${bar(2,5)}<p>${M(show(F(3,5))+'&gt;'+show(F(2,5)))}</p><p>אותו מונה: מכנה קטן = חתיכה גדולה יותר.</p>${bar(1,3)}${bar(1,6)}<p>${M(show(F(1,3))+'&gt;'+show(F(1,6)))}</p>`],
+['טריק: מה חסר לשלם?',`${bar(5,6)}${bar(7,8)}<p>בשניהם חסרה חתיכה אחת. שמינית קטנה משישית, אז ל־${M(show(F(7,8)))} חסר פחות, והוא הגדול.</p><p>${M(show(F(5,6))+'&lt;'+show(F(7,8)))}</p>`],
+['שברים שווים ומכנה משותף',`${bar(1,2)}${bar(4,8)}<p>כופלים מונה ומכנה באותו מספר, והכמות לא משתנה: ${M(show(F(1,2))+'='+show(F(4,8)))}</p><p>לא בטוחה? עושים מכנה משותף: ${M(show(F(2,3))+'='+show(F(8,12)))} ו־${M(show(F(3,4))+'='+show(F(9,12)))}, לכן ${M(show(F(2,3))+'&lt;'+show(F(3,4)))}.</p>`],
+['גדול מ־1 ומספר מעורב',`<p>מונה שווה למכנה = שלם אחד: ${M(show(F(3,3))+'= 1')}</p>${bar(3,3)}${bar(2,3)}<p><b>מספר מעורב</b> הוא שלם ועוד שבר: ${M(show(F(2,3,1))+'='+show(F(5,3)))}</p><p class="tip">כדי להפוך לשבר: שלם × מכנה + מונה.<br>${M('1 × 3 + 2 = 5')}</p>`],
+['איך מסדרים מספרים?',`<p>1. קודם ממיינים: אפס, קטן מ־1, שווה 1, גדול מ־1.</p><p>2. בתוך כל קבוצה משווים בטריקים שלמדנו.</p><p>3. הקטן ביותר נמצא <b>משמאל</b>, הגדול מימין.</p><p class="tip">${M(show(F(0,2))+'= 0')} &nbsp; ${M(show(F(8,4))+'= 2')}</p>`]
+];
+
+const topics={1:['⚖️','השוואת שברים'],2:['🎯','בין לבין'],3:['🔢','סידור מספרים'],4:['📶','מהקטן לגדול'],5:['🍕','השוואת מעורבים'],6:['👯','שברים שווים'],7:['🔁','מעורב ↔ שבר']};
+const praise=['כל הכבוד! 😊','אלופה! 🌟','מדהים! 🤩','יופי של תשובה! 😄','את תותחית! 💪','בול! 🎯','איזה כיף, נכון! 🥳'];
+let S={v:2,tab:'learn',page:0,part:0,src:'new',data:null,ans:{},res:{},msg:{},coins:0,streak:0,log:{}};
+try{const n=JSON.parse(localStorage.getItem('fr2'));if(n)S=n;else{const o=JSON.parse(localStorage.getItem('fr1'));if(o){S.log=o.log||{};S.page=o.page||0}}}catch(e){}
+if(window.claude?.hot?.data?.v===2)S=window.claude.hot.data;
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem('fr2',JSON.stringify(S))}catch(e){}};
+const view=document.getElementById('view');
+function newRound(part,src){S.part=part;S.src=src;S.data=(src==='sheet'?sheet:gens)[part]();S.ans={};S.res={};S.msg={}}
+
+function rain(list){for(let k=0;k<22;k++){const e=document.createElement('div');e.className='drop';e.setAttribute('aria-hidden','true');e.textContent=list[k%list.length];e.style.left=Math.random()*94+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),2800)}}
+
+function judge(i){
+  const P=S.part,x=S.data[i];
+  if(P===1||P===5){const[a,b]=x;return{ok:S.ans[i]===sign(a,b),why:why(a,b),q:M(show(a)+'◻'+show(b))}}
+  if(P===2){
+    const lo=x,mixed=i%4>1,n=+S.ans[i+'n'],d=+S.ans[i+'d'],w=mixed?+S.ans[i+'w']:0,v=w+n/d;
+    let msg='';
+    if(![n,d,w].every(Number.isInteger)||d<=0||n<0)msg='צריך לכתוב מספרים שלמים, והמכנה לא יכול להיות 0.';
+    else if(mixed&&!(n>0&&n<d&&w>0))msg='במספר מעורב יש שלם, ואחריו שבר קטן מ־1.';
+    else if(!(v>lo&&v<lo+1))msg=`המספר צריך להיות גדול מ־${lo} וקטן מ־${lo+1}.`;
+    return{ok:!msg,why:msg+' למשל: '+M(show(mixed?F(1,2,lo):F(2*lo+1,2))),q:`בין ${lo} ל־${lo+1}: ${M((w||'')+frac(n,d))}`};
+  }
+  if(P===3||P===4){
+    const right=[...x].sort((a,b)=>val(a)-val(b)),mine=S.ans[i].map(j=>x[j]),list=a=>M(a.map(show).join('<b>&lt;</b>'));
+    return{ok:mine.every((y,k)=>sign(y,right[k])==='='),why:'הסדר הנכון: '+list(right),q:'סידור: '+list(mine)};
+  }
+  if(P===6){
+    const{a,b,hide}=x,down=a.d>b.d,k=down?a.d/b.d:b.d/a.d;
+    return{ok:+S.ans[i]===b[hide],why:`${down?'מחלקים':'כופלים'} מונה ומכנה ב־${k}: ${M(show(a)+'='+show(b))}`,q:M(show(a)+'='+show(b))};
+  }
+  const{toMixed,w,n,d}=x,t=w*d+n;
+  const ok=toMixed?+S.ans[i+'w']===w&&+S.ans[i+'n']===n&&+S.ans[i+'d']===d:+S.ans[i+'n']===t&&+S.ans[i+'d']===d;
+  const why7=toMixed?`${d} נכנס ב־${t} בדיוק ${w} פעמים ונשאר ${n}: `:`${M(`${w} × ${d} + ${n} = ${t}`)}, והמכנה נשאר: `;
+  return{ok,why:why7+M(toMixed?show(F(t,d))+'='+show(F(n,d,w)):show(F(n,d,w))+'='+show(F(t,d))),q:M(show(toMixed?F(t,d):F(n,d,w))+'= ?')};
+}
+
+function answer(i){
+  const r=judge(i);
+  if(r.ok){S.streak++;S.coins+=10;S.msg[i]=praise[rnd(0,praise.length-1)]+' +10 🪙';
+    if(S.streak%5===0){S.coins+=20;S.msg[i]+=` · ${S.streak} ברצף! בונוס +20 🔥`;rain(['🪙','⭐'])}}
+  else S.streak=0;
+  S.res[i]=r;
+  if(Object.keys(S.res).length===S.data.length){
+    const all=Object.values(S.res),good=all.filter(y=>y.ok).length,l=S.log[S.part]||{rounds:0};
+    S.log[S.part]={rounds:l.rounds+1,last:good,total:all.length,best:Math.max(l.best||0,Math.round(100*good/all.length)),miss:all.filter(y=>!y.ok).map(y=>y.q)};
+    if(good/all.length>=.8)rain(['🎉','😊','🪙','🌟']);
+  }
+}
+
+function render(){
+  save();
+  document.getElementById('top').innerHTML=`<span>🪙 ${S.coins}</span><span>🔥 ${S.streak} ברצף</span>`;
+  document.getElementById('nav').innerHTML=[['learn','📘 לומדים'],['play','✏️ מתרגלים'],['parent','👨‍👧 להורה']].map(([k,t])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${t}</button>`).join('');
+  if(S.tab==='learn'){
+    const [t,h]=lessons[S.page],last=S.page===lessons.length-1;
+    view.innerHTML=`<div class="card"><h2>${S.page+1}/${lessons.length} · ${t}</h2>${h}<div class="actions"><button data-a="page" data-v="-1" ${S.page?'':'disabled'}>הקודם</button><button class="main" data-a="${last?'tab':'page'}" data-v="${last?'play':1}">${last?'לתרגול! 🚀':'הבא'}</button></div></div>`;
+    return;
+  }
+  if(S.tab==='parent'){
+    const rows=Object.keys(topics).map(p=>{const l=S.log[p];return `<div class="q"><b>${topics[p][1]}</b><br>${l?`סבבים שהושלמו: ${l.rounds} · ציון אחרון: ${l.last}/${l.total}${l.miss.length?'<br>טעויות בסבב האחרון:<br>'+l.miss.join('<br>'):'<br>ללא טעויות 🎉'}`:'עדיין לא הושלם'}</div>`}).join('');
+    view.innerHTML=`<div class="card"><h2>סיכום להורה</h2><p>הנתונים נשמרים בדפדפן של המכשיר הזה בלבד.</p>${rows}<div class="actions"><button data-a="reset">איפוס ציונים ומטבעות</button></div></div>`;
+    return;
+  }
+  const P=S.part;
+  if(!P){
+    view.innerHTML=`<div class="card"><h2>מה מתרגלים היום?</h2><div class="topics">${Object.entries(topics).map(([p,[e,t]])=>{const b=S.log[p]?.best;return `<button data-a="part" data-v="${p}"><span class="e">${e}</span><b>${t}</b>${b==null?'חדש':b>=90?'⭐⭐⭐':b>=70?'⭐⭐':'⭐'}</button>`}).join('')}</div></div>`;
+    return;
+  }
+  const done=i=>i in S.res;
+  const fb=i=>done(i)?`<div class="fb ${S.res[i].ok?'ok':'no'}">${S.res[i].ok?S.msg[i]:'כמעט! 🙂 '+S.res[i].why}</div>`:'';
+  const inp=(i,k,label)=>`<input inputmode="numeric" maxlength="3" aria-label="${label}" data-k="${i}${k}" value="${S.ans[i+k]??''}" ${done(i)?'disabled':''}>`;
+  const stack=(top,bot)=>`<span class="stack">${top}<span style="width:52px;border-top:3px solid var(--ink)"></span>${bot}</span>`;
+  const btn=i=>done(i)?'':`<div style="text-align:center"><button data-a="one" data-i="${i}">בדקי ✔</button><div class="warn" id="w${i}" style="color:var(--no)"></div></div>`;
+  const titles={1:'השלימי את הסימן המתאים',2:'כתבי מספר מתאים בכל משבצת',3:'סדרי מהקטן לגדול',4:'סדרי את השברים מהקטן לגדול',5:'השלימי את הסימן המתאים',6:'השלימי את המספר החסר כדי שהשברים יהיו שווים',7:'המירי בין מספר מעורב לשבר'};
+  let h=`<div class="actions" style="margin:0 0 10px"><button data-a="home">→ כל הנושאים</button></div><div class="card"><h2>${topics[P][0]} ${titles[P]}</h2>`;
+  if(P===3||P===4)h+=`<p>לוחצים על המספרים לפי הסדר. לחיצה על משבצת מחזירה.</p>`;
+  S.data.forEach((x,i)=>{
+    h+='<div class="q">';
+    if(P===1||P===5){const[a,b]=x;h+=`<div class="row">${show(a)}<span class="slot">${esc(S.ans[i]||'')}</span>${show(b)}</div><div class="row signs">${['<','=','>'].map(c=>`<button class="${S.ans[i]===c?'on':''}" data-a="sign" data-i="${i}" data-v="${c}">${esc(c)}</button>`).join('')}</div>`}
+    else if(P===2){const mixed=i%4>1;h+=`<div class="row"><b>${x}</b><b>&lt;</b>${mixed?inp(i,'w','שלם'):''}${stack(inp(i,'n','מונה'),inp(i,'d','מכנה'))}<b>&lt;</b><b>${x+1}</b></div><div style="text-align:center">${mixed?'מספר מעורב':'שבר'}</div>${btn(i)}`}
+    else if(P===3||P===4){const picked=S.ans[i]||[];h+=`<div class="row">${x.map((y,j)=>`<button class="chip" data-a="pick" data-i="${i}" data-v="${j}" ${picked.includes(j)?'disabled':''}>${show(y)}</button>`).join('')}</div><div class="row">${x.map((_,k)=>`${k&&P===4?'<b>&lt;</b>':''}<button class="slot" data-a="unpick" data-i="${i}" data-v="${k}">${k<picked.length?show(x[picked[k]]):''}</button>`).join('')}</div>${P===3?'<div class="ends"><span>הקטן ביותר</span><span>הגדול ביותר</span></div>':''}`}
+    else if(P===6){const{a,b,hide}=x,box=inp(i,'',hide==='n'?'מונה':'מכנה');h+=`<div class="row">${show(a)}<b>=</b>${stack(hide==='n'?box:`<b>${b.n}</b>`,hide==='d'?box:`<b>${b.d}</b>`)}</div>${btn(i)}`}
+    else{const{toMixed,w,n,d}=x,boxes=stack(inp(i,'n','מונה'),inp(i,'d','מכנה'));h+=`<div class="row">${show(toMixed?F(w*d+n,d):F(n,d,w))}<b>=</b>${toMixed?inp(i,'w','שלם'):''}${boxes}</div>${btn(i)}`}
+    h+=fb(i)+'</div>';
+  });
+  const answered=Object.keys(S.res).length,good=Object.values(S.res).filter(r=>r.ok).length;
+  if(answered===S.data.length){const pc=good/answered;h+=`<div class="cheer"><span class="e">${pc===1?'🏆':pc>=.8?'😄':pc>=.5?'😊':'💪'}</span>${pc===1?'מושלם! כל הכבוד!':pc>=.8?'כל הכבוד, תוצאה מצוינת!':pc>=.5?'יפה מאוד, את מתקדמת!':'כל תרגול עוזר. נסי שוב!'}<br>${good} מתוך ${answered}</div>`}
+  else h+=`<p style="text-align:center">ענית על ${answered} מתוך ${S.data.length}</p>`;
+  h+=`<div class="actions"><button class="main" data-a="new">תרגילים חדשים 🔄</button>${P<6?'<button data-a="sheet">השאלות מהדף 📄</button>':''}</div></div>`;
+  view.innerHTML=h;
+}
+
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.ans[k]=e.target.value.trim();save()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const{a,v}=b.dataset,i=+b.dataset.i;
+  if(a==='tab')S.tab=v;
+  else if(a==='page')S.page+=+v;
+  else if(a==='part'){if(+v!==S.part||!S.data)newRound(+v,'new');scrollTo(0,0)}
+  else if(a==='home')S.part=0;
+  else if(a==='new'){newRound(S.part,'new');scrollTo(0,0)}
+  else if(a==='sheet'){newRound(S.part,'sheet');scrollTo(0,0)}
+  else if(a==='reset'){S.log={};S.coins=0;S.streak=0}
+  else if(i in S.res)return;
+  else if(a==='sign'){S.ans[i]=v;answer(i)}
+  else if(a==='pick'){(S.ans[i]=S.ans[i]||[]).push(+v);if(S.ans[i].length===S.data[i].length)answer(i)}
+  else if(a==='unpick')S.ans[i]?.splice(+v,1);
+  else if(a==='one'){
+    const keys=[...b.closest('.q').querySelectorAll('input')].map(x=>x.dataset.k);
+    if(!keys.every(k=>S.ans[k])){document.getElementById('w'+i).textContent='עוד לא מילאת את הכול 🙂';return}
+    answer(i);
+  }
+  render();
+});
+render();
+</script>
+<a href="../index.html" aria-label="חזרה לכל האפליקציות" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1e1b3a;color:#fff;border-radius:999px;padding:10px 16px;font:600 14px system-ui;text-decoration:none;box-shadow:0 4px 12px #0004">⌂ כל האפליקציות</a>
+</body>
+</html>

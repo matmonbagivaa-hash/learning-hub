@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מתכוננים למבחן במתמטיקה — כיתה ו׳</title>
+<meta name="claude:search" content="אפליקציית תרגול במתמטיקה לכיתה ו׳ שנראית כמו דף מבחן מודפס. התלמיד בוחר רמה (קל, בינוני, קשה) ונושא — השבר כמנת חילוק, כפל וחילוק שברים, שבר כחלק מכמות, אחוזים, פאונים, מנסרה, תיבה וקובייה — פותר דף שלם של שאלות, ורק אחרי ההגשה מקבל ציון, סימוני בדיקה ופתרונות מלאים. כולל דפי לימוד קצרים ודף טעויות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly but exam-serious, like a good teacher's worksheet
+   IDEA: a printed school test page, checked afterwards with a red pen
+   PICTURE: the test page itself — questions with points, blanks to fill, solids drawn in 3D
+   COLOUR and TYPE: paper white on squared blue-grey desk, ink blue, teacher red; Rubik text, Secular One titles, Amatic SC for the pen
+   LAYOUT: one sheet column up to 820px, sub-items in a wrapping grid, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0e1322);--grid:light-dark(#dde3f1,#182036);--paper:light-dark(#fff,#181f33);--card:light-dark(#fff,#161e33);--ink:light-dark(#18213f,#e7ebf7);--mut:light-dark(#5b6583,#9aa4c2);--blue:light-dark(#1f45c4,#86a2ff);--blue2:light-dark(#e8eeff,#1f2a4d);--yel:light-dark(#ffe066,#f2c94c);--red:light-dark(#d4202a,#ff7a7a);--grn:light-dark(#178a4f,#5fd69a);--line:light-dark(#d5dbea,#2a3454);--solid:light-dark(#dfe8ff,#2a3a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:light-dark(#1f45c4,#18275e);color:#fff;padding:16px max(4vw,16px) 20px}
+.top .in{max-width:860px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:clamp(22px,5vw,32px)}
+.top p{margin:2px 0 0;opacity:.85;font-size:15px}
+.pts{margin-inline-start:auto;background:#fff2;border-radius:14px;padding:6px 14px;text-align:center;line-height:1.2}
+.pts b{display:block;font-size:22px;font-family:"Secular One"}
+.pts small{font-size:13px}
+main{max-width:860px;margin:auto;padding:18px max(3vw,10px) 60px}
+</style>
+<header class="top"><div class="in">
+ <div><h1 id="hello">מתכוננים למבחן במתמטיקה</h1><p>כיתה ו׳ · מחצית א׳ · דפי תרגול בשלוש רמות</p></div>
+ <div class="pts"><b id="ptsN">0</b><small>נקודות</small></div>
+</div></header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--blue);padding:8px 16px;font-weight:500}
+.btn.pri{background:var(--blue);color:light-dark(#fff,#0e1322)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.start h2{font-size:26px;margin-bottom:12px}
+.fld{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.lab{font-weight:500;min-width:3.5em}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 16px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0e1322)}
+select{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:6px 12px;font-size:16px;max-width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin:8px 0;color:var(--mut)}
+.chk input{width:22px;height:22px;flex:none}
+.small{font-size:14px;color:var(--mut);margin:12px 0 0}
+.sec{font-size:22px;margin:26px 0 12px}
+.hist .hrow{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.hist .hrow:last-child{border:0}
+.hist .hrow span:first-child{color:var(--mut);font-size:14px;white-space:nowrap}
+.hist .hrow span:nth-child(2){flex:1}
+.hist b{font-family:"Secular One";font-weight:400;font-size:20px;color:var(--red)}
+.topics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tp h3{font-size:20px}
+.tp p{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.bar{height:9px;border-radius:9px;background:var(--blue2);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--grn);border-radius:9px}
+.tp small{color:var(--mut);font-size:13px}
+.tp .row{margin-top:10px}.tp .btn{flex:1}
+.note{font-size:14px;color:var(--mut);margin-top:22px}
+.namebox{display:inline-flex;gap:6px;align-items:center}
+.namebox input{width:120px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);font-size:16px}
+.learn h3{font-size:21px;margin:18px 0 6px;color:var(--blue)}
+.learn ul{padding-inline-start:22px;margin:6px 0}.learn li{margin:4px 0}
+.ex1{background:var(--blue2);border-radius:12px;padding:10px 14px;margin:8px 0}
+.tip{background:var(--yel);color:#1b2240;border-radius:12px;padding:10px 14px;margin-top:14px}
+.xt{font-size:13px;background:var(--line);color:var(--mut);border-radius:99px;padding:1px 9px;font-family:Rubik;vertical-align:middle}
+.bk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bk h2{font-size:24px;flex:1}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.paper{background:var(--paper);max-width:820px;margin:auto;padding:clamp(18px,4.5vw,46px);box-shadow:0 1px 3px #0002,0 12px 34px #1a2a6618;border-radius:3px;position:relative}
+.ph{display:flex;gap:16px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.ph>div:first-child{flex:1;text-align:center}
+.pt{font-weight:700;font-size:clamp(19px,3.6vw,24px)}
+.ps{font-weight:500;font-size:clamp(14px,2.6vw,16px);margin-top:2px}
+.pline{display:flex;gap:10px 26px;flex-wrap:wrap;margin:12px 0 4px;font-size:15px}
+.pline u{text-decoration-thickness:1px;text-underline-offset:5px;padding:0 10px}
+.grade{flex:none;text-align:center;color:var(--red);font-family:"Amatic SC",cursive;transform:rotate(-6deg)}
+.grade span{display:grid;place-items:center;width:84px;height:84px;border:3px solid var(--red);border-radius:50%;font-size:46px;font-weight:700;line-height:1}
+.grade i{display:block;font-style:normal;font-size:24px;font-weight:700;max-width:130px;line-height:1.05;margin-top:4px}
+.q{padding:20px 0 6px;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border-bottom:0}
+.q h3{font-family:Rubik;font-weight:700;font-size:18px;display:flex;align-items:baseline;gap:8px}
+.q h3 span{font-weight:500}
+.pen{font-family:"Amatic SC",cursive;font-weight:700;color:var(--red);font-size:28px;line-height:1;font-style:normal}
+.ins{margin:8px 0;font-weight:500}
+.qt{margin:8px 0;font-size:18px;line-height:1.75}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px 26px;margin:10px 0}
+.sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:21px}
+.lt{display:inline-grid;place-items:center;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;font-size:14px;font-weight:700;flex:none}
+.eqn{margin:12px 0;font-size:22px;text-align:center}
+.ex{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;margin:0 .1em;font-size:.9em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em}
+.mx{display:inline-flex;align-items:center}
+.blank{display:inline-block;min-width:1.6em;border:2px dashed var(--blue);border-radius:6px;color:var(--blue);text-align:center;padding:0 .2em}
+.mi{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;direction:ltr}
+.fi{display:inline-flex;flex-direction:column;gap:3px}
+.mi input,.iv{width:46px;height:36px;text-align:center;font-size:18px;border:0;border-bottom:2px solid var(--blue);background:var(--blue2);border-radius:6px 6px 0 0;padding:0}
+.fi input{height:30px}
+.fi input:first-child{border-bottom:3px solid var(--ink)}
+.fi input:last-child{border-bottom:2px solid var(--blue)}
+.mi .iw{height:38px}
+.iv{width:64px}
+input:disabled,select:disabled{opacity:1;background:transparent}
+.cs{min-height:40px;height:40px;width:58px;padding:0 4px;font-size:20px;text-align:center;border:2px solid var(--blue);border-radius:8px;background:var(--blue2);direction:ltr}
+.ansl{margin-top:10px;display:flex;align-items:center;gap:10px;font-weight:500;flex-wrap:wrap}
+.fig{display:flex;justify-content:center;margin:10px 0}
+.fig svg{max-width:100%;height:auto}
+.nl{width:100%;max-width:520px}.solid{width:140px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;text-align:start;border:2px solid var(--line);border-radius:12px;background:transparent;padding:8px 12px;min-height:48px;font-size:17px}
+.opt .bul{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid currentColor;border-radius:50%;font-size:14px;font-weight:700}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
+.opt[aria-pressed=true] .bul{background:var(--blue);color:light-dark(#fff,#0e1322);border-color:var(--blue)}
+.ok{border-color:var(--grn)!important}.no{border-color:var(--red)!important}
+.miss{border-color:var(--grn)!important;border-style:dashed!important}
+.sols{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:10px}
+.sol{border:2px solid var(--line);border-radius:14px;background:transparent;padding:6px;position:relative}
+.sol b{position:absolute;top:6px;inset-inline-start:10px;font-weight:700;color:var(--mut)}
+.sol svg{width:100%;height:auto}
+.sol[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
+.sol[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border:2.5px solid var(--blue);border-radius:50%;pointer-events:none;transform:rotate(-8deg)}
+.mk{font-family:"Amatic SC",cursive;font-weight:700;font-size:34px;line-height:.8;color:var(--red)}
+.fix{font-family:"Amatic SC",cursive;font-weight:700;font-size:26px;color:var(--red);line-height:1.1}
+.fix .fr{font-family:Rubik;font-size:15px;font-weight:500}
+.pf{margin-top:10px}
+.pf summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+.steps{margin:6px 0 0;padding:12px 16px;border-inline-start:4px solid var(--yel);background:light-dark(#fffbea,#221f12);border-radius:10px}
+.steps ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.steps p{margin:4px 0}
+.sub.w{grid-column:1/-1;align-items:flex-start;font-size:17px;flex-wrap:nowrap}
+.sub.w .lt{margin-top:4px}.wq{line-height:1.8}
+.dadc{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--yel);border-color:transparent;color:#1b2240;margin-bottom:16px}
+.dadc>div{flex:1 1 260px}.dadc h2{font-size:24px}.dadc p{margin:4px 0 0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.kpis .card{padding:14px;text-align:center}.kpis b{display:block;font-family:"Secular One";font-weight:400;font-size:34px;color:var(--blue);line-height:1.1}.kpis span{font-size:14px;color:var(--mut)}
+.rt{width:100%;border-collapse:collapse;font-size:15px}.rt th{text-align:start;font-weight:500;color:var(--mut);border-bottom:2px solid var(--line);padding:6px}.rt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}.rt .num{text-align:right;font-variant-numeric:tabular-nums}
+.trow{padding:10px 0;border-bottom:1px solid var(--line)}.trow:first-child{padding-top:0}.th{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}.tn{font-size:14px;color:var(--mut);margin-top:4px}
+.rb{height:8px;background:var(--blue2);border-radius:8px;overflow:hidden;min-width:60px}.rb i{display:block;height:100%;background:var(--grn)}
+.pill{border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}.st0{background:var(--line);color:var(--mut)}.st1{background:light-dark(#fde8e8,#3a1717);color:var(--red)}.st2{background:var(--blue2);color:var(--blue)}.st3{background:light-dark(#e3f6ec,#123526);color:var(--grn)}
+.mrow{padding:12px 0;border-bottom:1px solid var(--line)}.mrow:last-child{border:0}.mq{line-height:1.8}.ma{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;margin-top:4px;align-items:center}.ma small{color:var(--mut);width:100%}
+.bad{color:var(--red)}.good{color:var(--grn)}.tag{background:var(--blue2);color:var(--blue);border-radius:99px;padding:1px 9px;font-size:13px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}}
+.pend{margin-top:26px;text-align:center}
+.pend .btn{min-width:220px;font-size:19px;min-height:54px}
+#warn:not(:empty){background:light-dark(#fff6cf,#3a3313);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.foot{text-align:center;font-weight:700;margin:28px 0 0;font-size:16px}
+.foot svg{vertical-align:middle;margin-inline-start:6px}
+</style>
+
+<script>
+{
+/* ================= CORE (math + generators) ================= */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const R=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+const mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),dv=(a,b)=>R(a[0]*b[1],a[1]*b[0]),ad=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const eq=(a,b)=>a[0]*b[1]===b[0]*a[1],cmpR=(a,b)=>Math.sign(a[0]*b[1]-b[0]*a[1]);
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const M=(w,n,d)=>w?`<span class="mx">${w}${F(n,d)}</span>`:F(n,d);
+const Q=r=>{const[n,d]=R(r[0],r[1]);if(d===1)return''+n;const w=Math.floor(n/d);return M(w,n-w*d,d)};
+const E=s=>`<span class="ex">${s}</span>`;
+const B='<span class="blank">?</span>';
+const coprime=(lo,hi,d)=>{let a;do{a=rnd(lo,hi)}while(gcd(a,d)!==1);return a};
+const mk=o=>{if(o.it&&!o.q)o.q=o.ins+eqLine(o.it);return Object.assign({kind:'val',fig:'',hint:'',sol:[]},o)};
+const MC=(c,w)=>{const o=shuf([c,...w]);return{opts:o,ans:o.indexOf(c)}};
+const eqLine=s=>`<div class="eqn">${E(s)}</div>`;
+const chain=(...p)=>E(p.filter((x,i)=>i===0||x!==p[i-1]).join(' = '));
+const PNAME={3:'משולש',4:'מרובע',5:'מחומש',6:'משושה',7:'משובע',8:'מתומן'};
+const pname=n=>PNAME[n]||`מצולע בעל ${n} צלעות`;
+
+/* ---- SVG: number line ---- */
+function numLine({max,sub=1,n=0,step=null,endQ=false,target=null,endLab=null}){
+ const W=360,H=96,x0=18,x1=336,y=62,X=v=>x0+v/max*(x1-x0);
+ let s=`<svg class="nl" viewBox="0 0 ${W} ${H}" direction="ltr" font-family="Rubik" fill="currentColor"><line x1="${x0-8}" y1="${y}" x2="${x1+16}" y2="${y}" stroke="currentColor" stroke-width="2"/><path d="M${x1+16} ${y}l-8 -5v10z"/>`;
+ for(let k=0;k<=max*sub;k++){const x=X(k/sub),big=k%sub===0;s+=`<line x1="${x}" y1="${y-(big?8:5)}" x2="${x}" y2="${y+(big?8:5)}" stroke="currentColor" stroke-width="${big?2:1.2}"/>`;if(big)s+=`<text x="${x}" y="${y+26}" font-size="15" text-anchor="middle">${k/sub}</text>`}
+ for(let i=0;i<n;i++){const a=X(i*step[0]/step[1]),b=X((i+1)*step[0]/step[1]);s+=`<path d="M${a} ${y}Q${(a+b)/2} ${y-50} ${b} ${y}" fill="none" style="stroke:var(--blue)" stroke-width="2.2"/>`}
+ if(endQ&&step){const e=X(n*step[0]/step[1]);s+=`<circle cx="${e}" cy="${y}" r="5" fill="#d92d2d"/><text x="${e}" y="${y-30}" font-size="18" font-weight="700" fill="#d92d2d" text-anchor="middle">?</text>`}
+ if(target){const e=X(target[0]/target[1]);s+=`<circle cx="${e}" cy="${y}" r="5.5" fill="#d92d2d"/>`}
+ if(endLab){const e=X(endLab[0]/endLab[1]);s+=`<circle cx="${e}" cy="${y}" r="5" fill="#d92d2d"/><text x="${e}" y="${y+24}" font-size="14" text-anchor="middle" fill="#d92d2d">${endLab[0]}</text><line x1="${e-9}" x2="${e+9}" y1="${y+28}" y2="${y+28}" stroke="#d92d2d" stroke-width="1.5"/><text x="${e}" y="${y+42}" font-size="14" text-anchor="middle" fill="#d92d2d">${endLab[1]}</text>`}
+ return s+'</svg>'}
+
+/* ---- SVG: 100 grid ---- */
+function grid100(k){let s='<svg viewBox="0 0 154 154" width="190">';for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;s+=`<rect x="${2+c*15}" y="${2+r*15}" width="15" height="15" fill="${i<k?'#f2c94c':'none'}" stroke="currentColor" stroke-width=".8"/>`}return s+'</svg>'}
+
+/* ---- SVG: box with dims ---- */
+function boxSVG(a,b,c){return`<svg viewBox="0 0 190 140" width="230" font-family="Rubik" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 55h100v65H30z" style="fill:var(--solid)"/><path d="M30 55l35-30h100l-35 30z" style="fill:var(--solid)"/><path d="M130 55l35-30v65l-35 30z" style="fill:var(--solid)"/><path d="M30 120l35-30h100M65 90V25" stroke-dasharray="5 4" stroke-width="1.3"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="80" y="136">${a}</text><text x="162" y="118">${b}</text><text x="16" y="92">${c}</text></g></svg>`}
+
+/* ---- SVG: cube nets ---- */
+function netSVG(cells){const xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=Math.max(...xs)+1,h=Math.max(...ys)+1,s=22;let o=`<svg viewBox="-2 -2 ${w*s+4} ${h*s+4}" width="${Math.min(150,w*s+4)}">`;for(const[x,y]of cells)o+=`<rect x="${x*s}" y="${y*s}" width="${s}" height="${s}" style="fill:var(--solid)" stroke="currentColor" stroke-width="1.6"/>`;return o+'</svg>'}
+function netValid(cells){const key=c=>c.join(','),set=new Map(cells.map(c=>[key(c),c]));const st=new Map();st.set(key(cells[0]),{b:0,t:1,n:2,s:3,e:4,w:5});const q=[cells[0]];
+ const roll={'1,0':o=>({b:o.e,e:o.t,t:o.w,w:o.b,n:o.n,s:o.s}),'-1,0':o=>({b:o.w,w:o.t,t:o.e,e:o.b,n:o.n,s:o.s}),'0,1':o=>({b:o.s,s:o.t,t:o.n,n:o.b,e:o.e,w:o.w}),'0,-1':o=>({b:o.n,n:o.t,t:o.s,s:o.b,e:o.e,w:o.w})};
+ while(q.length){const c=q.shift(),o=st.get(key(c));for(const d of Object.keys(roll)){const[dx,dy]=d.split(',').map(Number),nc=[c[0]+dx,c[1]+dy],k=key(nc);if(set.has(k)&&!st.has(k)){st.set(k,roll[d](o));q.push(nc)}}}
+ return st.size===6&&new Set([...st.values()].map(o=>o.b)).size===6}
+function randHex(){const cells=[[0,0]],has=new Set(['0,0']);while(cells.length<6){const c=pick(cells),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),n=[c[0]+d[0],c[1]+d[1]];if(!has.has(n.join(','))){has.add(n.join(','));cells.push(n)}}const mx=Math.min(...cells.map(c=>c[0])),my=Math.min(...cells.map(c=>c[1]));return cells.map(c=>[c[0]-mx,c[1]-my])}
+const normKey=c=>c.map(x=>x.join(',')).sort().join('|');
+
+/* ---- SVG: 3D solids ---- */
+const reg=(n,r=1,rot=0)=>Array.from({length:n},(_,i)=>{const t=rot+i*2*Math.PI/n;return[r*Math.cos(t),r*Math.sin(t)]});
+function sides(n,F){for(let i=0;i<n;i++){const j=(i+1)%n;F.push([i,j,j+n,i+n])}return F}
+function prismUp(base,h,smooth){const n=base.length,V=[...base.map(([x,z])=>[x,-h/2,z]),...base.map(([x,z])=>[x,h/2,z])];return{V,F:sides(n,[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n)]),sm:smooth?new Set(base.map((_,i)=>`${i}-${i+n}`)):null}}
+function prismLie(base,L){const n=base.length,V=[...base.map(([u,v])=>[-L/2,u,v]),...base.map(([u,v])=>[L/2,u,v])];return{V,F:sides(n,[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n)])}}
+function pyr(base,h,top,smooth){const n=base.length,V=base.map(([x,z])=>[x,-h/2,z]);const F=[[...Array(n).keys()]];if(!top){V.push([0,h/2,0]);for(let i=0;i<n;i++)F.push([i,(i+1)%n,n]);return{V,F,sm:smooth?new Set(base.map((_,i)=>`${i}-${n}`)):null}}base.forEach(([x,z])=>V.push([x*top,h/2,z*top]));F.push([...Array(n).keys()].map(i=>i+n));return{V,F:sides(n,F)}}
+function solidSVG(S){const ay=-.62,ax=.42,ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+ const P=S.V.map(([x,y,z])=>{const x1=x*ca+z*sa,z1=-x*sa+z*ca;return[x1,y*cx-z1*sx,y*sx+z1*cx]});
+ const avg=ix=>{const s=[0,0,0];ix.forEach(i=>{s[0]+=P[i][0];s[1]+=P[i][1];s[2]+=P[i][2]});return s.map(v=>v/ix.length)};
+ const C=avg(P.map((_,i)=>i));
+ const vis=S.F.map(f=>{let nx=0,ny=0,nz=0;for(let i=0;i<f.length;i++){const a=P[f[i]],b=P[f[(i+1)%f.length]];nx+=(a[1]-b[1])*(a[2]+b[2]);ny+=(a[2]-b[2])*(a[0]+b[0]);nz+=(a[0]-b[0])*(a[1]+b[1])}const fc=avg(f);if(nx*(fc[0]-C[0])+ny*(fc[1]-C[1])+nz*(fc[2]-C[2])<0)nz=-nz;return nz>1e-6});
+ const xs=P.map(p=>p[0]),ys=P.map(p=>-p[1]),mnx=Math.min(...xs),mny=Math.min(...ys),W=120,H=110,pad=10,sc=Math.min((W-2*pad)/(Math.max(...xs)-mnx),(H-2*pad)/(Math.max(...ys)-mny));
+ const ox=(W-(Math.max(...xs)-mnx)*sc)/2,oy=(H-(Math.max(...ys)-mny)*sc)/2,pt=i=>[(ox+(P[i][0]-mnx)*sc).toFixed(1),(oy+(-P[i][1]-mny)*sc).toFixed(1)];
+ const E=new Map();S.F.forEach((f,fi)=>f.forEach((a,i)=>{const b=f[(i+1)%f.length],k=a<b?`${a}-${b}`:`${b}-${a}`;if(!E.has(k))E.set(k,{a,b,f:[]});E.get(k).f.push(fi)}));
+ let s=`<svg class="solid" viewBox="0 0 ${W} ${H}">`;
+ S.F.forEach((f,i)=>{if(vis[i])s+=`<polygon points="${f.map(pt).map(p=>p.join(',')).join(' ')}" style="fill:var(--solid)" stroke="none"/>`});
+ let solid='',dash='';for(const[k,e]of E){const v=e.f.map(i=>vis[i]),[x1,y1]=pt(e.a),[x2,y2]=pt(e.b),L=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  if(S.sm&&S.sm.has(k)){if(v[0]!==v[1])solid+=L}else if(v.some(Boolean))solid+=L;else dash+=L}
+ return s+`<g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".75">${dash}</g><g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${solid}</g></svg>`}
+const SOL={
+ triUp:{p:1,base:'משולש',m:()=>prismUp(reg(3,1.15,-Math.PI/2),1.9)},
+ triLie:{p:1,base:'משולש',m:()=>prismLie([[-.7,-1],[-.7,1],[.8,0]],2.8)},
+ hexUp:{p:1,base:'משושה',m:()=>prismUp(reg(6,1,0),1.7)},
+ pentUp:{p:1,base:'מחומש',m:()=>prismUp(reg(5,1,-Math.PI/2),1.5)},
+ houseLie:{p:1,base:'מחומש',m:()=>prismLie([[-.8,-.8],[-.8,.8],[.35,.8],[1.05,0],[.35,-.8]],2.6)},
+ octUp:{p:1,base:'מתומן',m:()=>prismUp(reg(8,1,Math.PI/8),1.3)},
+ tallTri:{p:1,base:'משולש',m:()=>prismUp(reg(3,1.15,Math.PI/6),2.3)},
+ box:{p:1,base:'מלבן',m:()=>prismUp([[-1.5,-.8],[1.5,-.8],[1.5,.8],[-1.5,.8]],1.1)},
+ cube:{p:1,base:'ריבוע',m:()=>prismUp(reg(4,1,Math.PI/4),Math.SQRT2)},
+ pyr4:{p:0,why:0,m:()=>pyr(reg(4,1.15,Math.PI/4),1.7)},
+ pyr3:{p:0,why:0,m:()=>pyr(reg(3,1.2,Math.PI/2),1.7)},
+ frus:{p:0,why:1,m:()=>pyr(reg(4,1.2,Math.PI/4),1.3,.55)},
+ frusInv:{p:0,why:1,m:()=>{const S=pyr(reg(4,.7,Math.PI/4),1.4,1.8);return S}},
+ cyl:{p:0,why:2,m:()=>prismUp(reg(28,1),1.8,true)},
+ cone:{p:0,why:3,m:()=>pyr(reg(28,1.05),1.9,0,true)}};
+const WHY=['יש לו בסיס אחד בלבד, והפאות הצדדיות הן משולשים','שני הבסיסים אינם חופפים (אחד גדול מהשני), והפאות הצדדיות אינן מלבנים','הבסיסים הם עיגולים, ויש לו מעטפת מעוגלת במקום פאות','יש לו בסיס עגול אחד וקודקוד אחד בראש'];
+SOL.pyr5={p:0,why:0,m:()=>pyr(reg(5,1.15,-Math.PI/2),1.7)};
+SOL.sphere={p:0,svg:()=>'<svg class="solid" viewBox="0 0 120 110"><circle cx="60" cy="55" r="44" style="fill:var(--solid)" stroke="currentColor" stroke-width="1.8"/><path d="M16 55a44 13 0 0 0 88 0" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 55a44 13 0 0 1 88 0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/></svg>'};
+for(const k in SOL)SOL[k].poly=SOL[k].p||['pyr4','pyr3','pyr5','frus','frusInv'].includes(k)?1:0;
+const draw=k=>SOL[k].svg?SOL[k].svg():solidSVG(SOL[k].m());
+const XT=f=>(f.ext=1,f);
+function gridN(cols,rows,k,scatter){const N=cols*rows,on=new Set(scatter?shuf([...Array(N).keys()]).slice(0,k):[...Array(k).keys()]),c=Math.min(15,150/cols);let s=`<svg viewBox="0 0 ${cols*c+4} ${rows*c+4}" width="${Math.min(230,cols*c*1.3+4)}">`;for(let i=0;i<N;i++){const r=Math.floor(i/cols),cc=i%cols;s+=`<rect x="${2+cc*c}" y="${2+r*c}" width="${c}" height="${c}" fill="${on.has(i)?'#f2c94c':'none'}" stroke="currentColor" stroke-width=".8"/>`}return s+'</svg>'}
+const POLY={t:['כל מנסרה היא פאון','פירמידה היא פאון','בפאון כל הפאות הן מצולעים','לכל פאון יש קודקודים ומקצועות','קובייה היא פאון','בפירמידה מספר הפאות שווה למספר הקודקודים'],f:['גליל הוא פאון','חרוט הוא פאון','כדור הוא פאון','כל פאון הוא מנסרה','בפאון יכולה להיות פאה מעוגלת','לפירמידה יש שני בסיסים']};
+
+/* ---- statement pools ---- */
+const PST={t:['למנסרה יש שני בסיסים חופפים ומקבילים','הפאות הצדדיות של מנסרה ישרה הן מלבנים','במנסרה, מספר הקודקודים הוא פי 2 ממספר הצלעות של הבסיס','במנסרה, מספר המקצועות הוא פי 3 ממספר הצלעות של הבסיס','במנסרה, מספר הפאות גדול ב-2 ממספר הצלעות של הבסיס','תיבה היא מנסרה שהבסיס שלה מלבן','מנסרה נשארת מנסרה גם כשהיא שוכבת על הצד'],
+ f:['למנסרה יש בסיס אחד בלבד','הפאות הצדדיות של מנסרה ישרה הן משולשים','גליל הוא מנסרה','פירמידה היא מנסרה','יש מנסרה שמספר הקודקודים שלה אי־זוגי','מנסרה ששוכבת על הצד כבר איננה מנסרה','במנסרה משולשת יש 6 מקצועות','לכל מנסרה יש בדיוק 6 פאות']};
+const BST={t:['כל קובייה היא תיבה','לתיבה 6 פאות, 12 מקצועות ו-8 קודקודים','בתיבה יש 3 זוגות של פאות מקבילות וחופפות','בקובייה כל המקצועות שווים באורכם','בכל קודקוד של תיבה נפגשים 3 מקצועות','כל הפאות של קובייה הן ריבועים חופפים','תיבה היא מנסרה'],
+ f:['כל תיבה היא קובייה','לקובייה 8 פאות','לתיבה 6 מקצועות','בכל קודקוד של תיבה נפגשים 4 מקצועות','בתיבה כל הפאות חייבות להיות ריבועים','לקובייה 12 קודקודים','תיבה איננה מנסרה']};
+function stmtQ(pool,lv,topicHint){const neg=lv===2&&Math.random()<.5;const c=pick(neg?pool.f:pool.t),w=shuf(neg?pool.t:pool.f).slice(0,3);
+ return mk({kind:'mc',q:neg?'איזה משפט <b>אינו</b> נכון?':'איזה משפט נכון?',...MC(c,w),hint:topicHint,sol:[`המשפט ${neg?'השגוי':'הנכון'}: "${c}".`,neg?'שאר המשפטים נכונים — כדאי לקרוא כל אחד ולבדוק אותו מול תכונות הגוף.':'בכל משפט אחר יש טעות — כדאי לבדוק אותו מול תכונות הגוף.']})}
+
+/* ================= GENERATORS ================= */
+function cmpGen(lv){let a,b,c,d,t=lv===2?rnd(2,3):rnd(0,2);
+ if(t===0){b=rnd(2,9);d=b;a=rnd(1,15);do{c=rnd(1,15)}while(c===a)}
+ else if(t===1){a=rnd(1,9);c=a;b=rnd(2,12);do{d=rnd(2,12)}while(d===b)}
+ else if(t===2){b=rnd(2,6);a=coprime(1,12,b);const k=rnd(2,4);c=a*k;d=b*k;if(Math.random()<.4)c+=pick([1,-1]);if(Math.random()<.5)[a,b,c,d]=[c,d,a,b]}
+ else{b=rnd(3,9);a=rnd(b+1,3*b);d=b+rnd(1,3);c=a+rnd(0,3)}
+ const s=cmpR([a,b],[c,d]),sym=s>0?'>':s<0?'<':'=',esc=x=>x==='>'?'&gt;':x==='<'?'&lt;':'=';
+ const H=['המחלק זהה — מי שמחולק יותר גדול יותר.','המחולק זהה — כשמחלקים ליותר חלקים, כל חלק קטן יותר.','הפכו כל תרגיל לשבר. אולי אפשר לצמצם או להרחיב?','הפכו כל תרגיל למספר מעורב והשוו.'];
+ return mk({kind:'cmp',ins:'כתבו &gt;, &lt; או =.',q:'כתבו &gt;, &lt; או =.',L:`${a} : ${b}`,Rt:`${c} : ${d}`,ans:sym,hint:H[t],sol:[E(`${a} : ${b} = ${F(a,b)}`+(Q(R(a,b))!==F(a,b)?` = ${Q(R(a,b))}`:'')),E(`${c} : ${d} = ${F(c,d)}`+(Q(R(c,d))!==F(c,d)?` = ${Q(R(c,d))}`:'')),`לכן: ${E(`${a} : ${b} ${esc(sym)} ${c} : ${d}`)}`]})}
+
+const G={
+quot:{b:[
+ ()=>{const b=rnd(2,12);let a;do{a=rnd(1,b*4)}while(a%b===0);const r=R(a,b),w=Math.floor(a/b);
+  return mk({ins:'פתרו. כתבו את התוצאה כשבר או כמספר מעורב.',it:`${a} : ${b} = ${B}`,ans:r,hint:`מנת החילוק ${a} : ${b} שווה לשבר שהמונה שלו ${a} והמכנה שלו ${b}.`,
+  sol:[chain(`${a} : ${b}`,F(a,b),Q(r)),a>b?`ב-${a} יש ${w} פעמים ${b} (כלומר ${w*b}), ונשארים עוד ${a%b} — לכן ${Q(r)}.`:'המספר שמחלקים הוא המונה, והמספר שמחלקים בו הוא המכנה.']})},
+ ()=>{const d=rnd(3,12),n=rnd(1,d-1),w=rnd(0,1);
+  return mk({kind:'num',ins:'השלימו את המספר החסר.',it:w?`${F(n,d)} = ${n} : ${B}`:`${F(n,d)} = ${B} : ${d}`,ans:w?d:n,hint:'השבר הוא מנת חילוק: המונה מחולק במכנה.',sol:[E(`${F(n,d)} = ${n} : ${d}`),`המספר החסר: ${w?d:n}.`]})},
+ ()=>cmpGen(1),
+ ()=>{const it=pick([['פיצות','פיצה'],['עוגות','עוגה'],['חבילות פלסטלינה','חבילה'],['חפיסות שוקולד','חפיסה']]),y=rnd(2,8);let x;do{x=rnd(1,15)}while(x%y===0);
+  return mk({q:`${x} ${it[0]} חולקו שווה בשווה בין ${y} ילדים. כמה ${it[1]} קיבל כל ילד?<br><small>כתבו כשבר או כמספר מעורב.</small>`,ans:R(x,y),hint:'חלוקה שווה = תרגיל חילוק. מה מחלקים ובכמה?',sol:[`מחלקים ${x} ${it[0]} ל-${y} ילדים: ${chain(`${x} : ${y}`,F(x,y),Q(R(x,y)))}`,`כל ילד קיבל ${Q(R(x,y))} ${it[1]}.`]})},
+ ()=>{let b,a,n,t;do{b=pick([2,3,4,5]);a=rnd(1,2*b-1);n=rnd(2,5);t=R(n*a,b)}while(a%b===0||t[0]/t[1]>5);
+  return mk({q:`ב-${n} קפיצות של ${F(a,b)} מגיעים מ-0 ל-?`,fig:numLine({max:Math.ceil(t[0]/t[1]),sub:b,n,step:[a,b],endQ:true}),ans:t,hint:`כל קפיצה היא ${F(a,b)}. כמה זה ${n} פעמים ${F(a,b)}?`,sol:[`תרגיל כפל מתאים: ${chain(`${n} × ${F(a,b)}`,F(n*a,b),Q(t))}`]})}
+],m:[
+ ()=>{const d=rnd(2,9),w=rnd(1,5),r=coprime(1,d-1,d),N=w*d+r;
+  return mk({kind:'num',ins:'השלימו את המספר החסר.',it:`${M(w,r,d)} = ${B} : ${d}`,ans:N,hint:`הפכו את ${M(w,r,d)} לשבר שהמכנה שלו ${d}.`,sol:[`${w} שלמים הם ${w*d} חלקים של ${F(1,d)}, ועוד ${r} — ביחד ${N}.`,chain(M(w,r,d),F(N,d),`${N} : ${d}`)]})},
+ ()=>{const b=rnd(3,9);let a;do{a=rnd(2*b+1,9*b)}while(a%b===0);const w=Math.floor(a/b);
+  return mk({kind:'mc',q:`בין אילו שני מספרים שלמים עוקבים נמצאת התוצאה של ${E(`${a} : ${b}`)}?`,...MC(`בין ${w} ל-${w+1}`,[`בין ${w-1} ל-${w}`,`בין ${w+1} ל-${w+2}`,`בין ${w+2} ל-${w+3}`]),hint:`חפשו כפולות של ${b} שקרובות ל-${a}.`,sol:[E(`${b} × ${w} = ${b*w}`)+' , '+E(`${b} × ${w+1} = ${b*(w+1)}`),`${a} נמצא בין ${b*w} ל-${b*(w+1)}, לכן ${E(`${a} : ${b} = ${Q(R(a,b))}`)}.`]})},
+ ()=>{let b,a,n,t;do{b=rnd(3,6);a=coprime(1,b-1,b);n=rnd(3,7);t=R(n*a,b)}while(t[0]/t[1]>6||t[1]===1||t[0]<t[1]);
+  return mk({kind:'num',q:`כמה קפיצות של ${F(a,b)} צריך כדי להגיע מ-0 ל-${Q(t)}?`,fig:numLine({max:Math.ceil(t[0]/t[1]),sub:b,target:t}),ans:n,hint:`כתבו את ${Q(t)} כשבר שהמכנה שלו ${b}, ובדקו כמה פעמים ${F(a,b)} נכנס בו.`,sol:[chain(Q(t),F(n*a,b)),`${F(n*a,b)} : ${F(a,b)} — כמה פעמים ${a} חלקים נכנסים ב-${n*a} חלקים? ${E(`${n*a} : ${a} = ${n}`)}`,`בדיקה: ${chain(`${n} × ${F(a,b)}`,F(n*a,b))}`]})},
+ ()=>{const b=rnd(3,8),c=`${rnd(2*b+1,3*b-1)} : ${b}`,ws=new Set();while(ws.size<3){const bb=rnd(3,9),aa=rnd(bb-2,2*bb-1);if(aa>0&&aa<2*bb)ws.add(`${aa} : ${bb}`)}const [ca]=c.split(' : ').map(Number);
+  return mk({kind:'mc',q:'באיזה תרגיל התוצאה גדולה מ-2?',...MC(E(c),[...ws].map(E)),hint:'התוצאה גדולה מ-2 כשהמספר שמחלקים גדול מפי 2 מהמחלק.',sol:[`${E(c)}: ${E(`2 × ${b} = ${2*b}`)}, ו-${ca} גדול מ-${2*b}, לכן ${E(`${c} = ${Q(R(ca,b))}`)}.`,'בכל שאר התרגילים המחולק קטן מפי 2 מהמחלק, לכן התוצאה קטנה מ-2.']})},
+ ()=>{const b=pick([2,3,4,5,6]),a=coprime(1,b-1,b),y=b*rnd(1,3)+(b<4?b:0),x=y*a/b;
+  return mk({kind:'num',q:`כמה עוגות שוות חולקו שווה בשווה בין ${y} ילדים. כל ילד קיבל ${F(a,b)} עוגה. כמה עוגות חולקו?`,ans:x,hint:`אם כל ילד קיבל ${F(a,b)}, כמה קיבלו כל ${y} הילדים יחד?`,sol:[chain(`${y} × ${F(a,b)}`,F(y*a,b),x),`בדיקה: ${E(`${x} : ${y} = ${F(x,y)} = ${F(a,b)}`)}`]})},
+ ()=>cmpGen(2)
+]},
+mult:{b:[
+ ()=>{const b=rnd(3,12),a=rnd(1,b-1),n=rnd(2,9),r=R(a*n,b),sw=rnd(0,1);
+  return mk({ins:'פתרו. כתבו את התוצאה כשבר, כמספר מעורב או כמספר שלם.',it:sw?`${n} × ${F(a,b)} = ${B}`:`${F(a,b)} × ${n} = ${B}`,ans:r,hint:'בכפל שבר במספר שלם כופלים רק את המונה. המכנה נשאר.',sol:[chain(sw?`${n} × ${F(a,b)}`:`${F(a,b)} × ${n}`,F(a*n,b),Q(r)),`${E(`${a} × ${n} = ${a*n}`)} — זה המונה. המכנה נשאר ${b}.`]})},
+ ()=>{const b=rnd(2,8),a=coprime(1,b-1,b),w=rnd(1,4),n=rnd(2,6),r=R((w*b+a)*n,b);
+  return mk({ins:'פתרו.',it:`${M(w,a,b)} × ${n} = ${B}`,ans:r,hint:`פרקו: ${w} שלמים ועוד ${F(a,b)} — כפלו כל חלק ב-${n}.`,sol:[E(`${M(w,a,b)} × ${n} = (${w} × ${n}) + (${F(a,b)} × ${n})`),E(`= ${w*n} + ${F(a*n,b)} = ${Q(r)}`)]})},
+ ()=>{const it=pick([['שקית','אורז','ק"ג'],['בקבוק','מיץ','ליטר'],['קופסה','עוגיות','ק"ג']]),b=pick([2,3,4,5,8,10]),a=coprime(1,b-1,b),n=rnd(2,9),r=R(a*n,b);
+  return mk({q:`בכל ${it[0]} יש ${F(a,b)} ${it[2]} ${it[1]}. כמה ${it[2]} ${it[1]} יש ב-${n} ${it[0]==='שקית'?'שקיות':it[0]==='בקבוק'?'בקבוקים':'קופסאות'}?`,ans:r,hint:'אותה כמות כמה פעמים — זה כפל.',sol:[chain(`${n} × ${F(a,b)}`,F(a*n,b),Q(r))+` ${it[2]}`]})},
+ ()=>{const b=rnd(3,9),a=coprime(1,b-1,b),n=rnd(2,6);
+  return mk({kind:'mc',q:`מה התוצאה של ${E(`${F(a,b)} × ${n}`)}?`,...MC(Q(R(a*n,b)),[...new Set([[a*n,b*n],[a+n,b],[a,b*n],[a*n+1,b],[a,b+n]].filter(([x,y])=>!eq(R(x,y),R(a*n,b))).map(([x,y])=>F(x,y)))].slice(0,3)),hint:'כופלים רק את המונה.',sol:[chain(`${F(a,b)} × ${n}`,F(a*n,b),Q(R(a*n,b))),`טעות נפוצה: לכפול גם את המכנה — זו הרחבה, והיא לא משנה את ערך השבר.`]})}
+],m:[
+ ()=>{let b,a,n;do{b=rnd(3,9);a=coprime(1,b-1,b);n=rnd(2,7)}while(a*n<=b||(a*n)%b===0);const r=R(a*n,b);
+  return mk({kind:'num',ins:'השלימו את המספר החסר.',it:`${F(a,b)} × ${B} = ${Q(r)}`,ans:n,hint:`כתבו את ${Q(r)} כשבר שהמכנה שלו ${b}.`,sol:[`${Q(r)} = ${F(a*n,b)}`,`צריך: ${E(`${a} × ? = ${a*n}`)}, לכן ? = ${n}.`,`בדיקה: ${chain(`${F(a,b)} × ${n}`,F(a*n,b),Q(r))}`]})},
+ ()=>{const b=pick([8,9,10,12,15]),n=rnd(2,4);let k;do{k=rnd(1,Math.floor((b-1)/n))}while(k<1);
+  return mk({ins:'השלימו את השבר החסר.',it:`${n} × ${B} = ${F(n*k,b)}`,ans:R(k,b),hint:`איזה שבר, כשכופלים אותו ב-${n}, נותן ${F(n*k,b)}? (כופלים רק את המונה)`,sol:[`${E(`${n} × ? = ${n*k}`)} במונה ← המונה החסר הוא ${k}, המכנה נשאר ${b}.`,E(`${n} × ${F(k,b)} = ${F(n*k,b)}`)]})},
+ ()=>{const b=pick([5,7,10,9]),a=coprime(1,b-1,b),k=rnd(2,4),n1=pick(['דביר','נועם','איתי']),n2=pick(['יעל','נועה','שירה']);
+  return mk({kind:'mc',q:`${n1} <b>הרחיב</b> את ${F(a,b)} ב-${k}. ${n2} <b>כפלה</b> את ${F(a,b)} ב-${k}. מי קיבל מספר גדול יותר? בחרו את התשובה עם הנימוק הנכון.`,...MC(`${n2} — כפל ב-${k} מגדיל את המספר פי ${k} (${F(a*k,b)}), והרחבה לא משנה את ערך השבר (${F(a*k,b*k)} = ${F(a,b)})`,[`${n1} — בהרחבה גדלים גם המונה וגם המכנה, אז המספר גדל יותר`,`שניהם קיבלו אותו מספר, כי שניהם השתמשו ב-${k}`,`${n2} — כי בכפל השבר נהיה מספר שלם`]),hint:'מה הרחבה עושה לערך השבר? ומה כפל עושה?',sol:[`${n1}: ${F(a,b)} = ${F(a*k,b*k)} — זה אותו מספר, רק כתוב אחרת.`,`${n2}: ${E(`${F(a,b)} × ${k} = ${F(a*k,b)}`)} — מספר גדול פי ${k}.`,`לכן ${n2} קיבלה מספר גדול יותר. בנימוק כותבים גם מה קורה בכל פעולה.`]})},
+ ()=>{const bw=pick([[1,2],[3,4],[2,3],[3,5],[5,6],[3,2],[4,5]]),k=rnd(2,4);let m;do{m=rnd(k+1,k+4)}while(gcd(m,k)!==1);const red=mul(bw,R(m,k));
+  return mk({q:`לכדורים מאותו צבע יש אותו משקל. כדור אדום שוקל ${Q(red)} ק"ג. המשקל של ${k} כדורים אדומים שווה למשקל של ${m} כדורים כחולים. מהו משקלו של כדור כחול?`,ans:bw,hint:`קודם מצאו כמה שוקלים ${k} כדורים אדומים. זה המשקל של ${m} כחולים.`,sol:[`${k} אדומים: ${chain(`${Q(red)} × ${k}`,Q(mul(red,R(k))))} ק"ג.`,`זה המשקל של ${m} כחולים, לכן כחול אחד: ${chain(`${Q(mul(red,R(k)))} : ${m}`,Q(bw))} ק"ג.`]})},
+ ()=>{const v=rnd(0,1);let n,T,step;if(v){const b=pick([7,11,13]);n=rnd(3,5);const a=rnd(1,Math.floor((b-1)/n));step=[a,b];T=[n*a,b]}else{n=pick([2,3,4]);let t;do{t=rnd(2,7)}while(t%n===0);T=[t,1];step=R(t,n)}
+  return mk({q:`על ישר המספרים יש ${n} קפיצות שוות מ-0 ל-${T[1]===1?T[0]:F(T[0],T[1])}. מה גודלה של כל קפיצה?`,fig:numLine({max:Math.max(1,Math.ceil(T[0]/T[1])),sub:1,n,step,endLab:T[1]===1?null:T}),ans:R(step[0],step[1]),hint:'מחלקים את כל המרחק במספר הקפיצות.',sol:[chain(`${T[1]===1?T[0]:F(T[0],T[1])} : ${n}`,F(step[0],step[1]),Q(R(step[0],step[1])))]})}
+]},
+div:{b:[
+ ()=>{const v=rnd(0,1);if(v){const n=rnd(2,5),b=rnd(n*2+1,13);let k;do{k=rnd(1,Math.floor(b/n))}while(k<1);const a=n*k;return mk({ins:'פתרו.',it:`${F(a,b)} : ${n} = ${B}`,ans:R(k,b),hint:`המונה ${a} מתחלק ב-${n}. מה קורה כשמחלקים רק את המונה?`,sol:[chain(`${F(a,b)} : ${n}`,F(k,b)),`${a} חלקים של ${F(1,b)}, מחולקים ל-${n} — כל אחד מקבל ${k} חלקים.`]})}
+  const b=rnd(2,6),n=rnd(2,5);let a;do{a=rnd(1,b+3)}while(a%n===0);return mk({ins:'פתרו.',it:`${F(a,b)} : ${n} = ${B}`,ans:R(a,b*n),hint:`המונה לא מתחלק ב-${n}. נסו לחלק כל חלק ל-${n} — מה קורה למכנה?`,sol:[chain(`${F(a,b)} : ${n}`,F(a,b*n),Q(R(a,b*n))),`כל חלק של ${F(1,b)} נחתך ל-${n}, וכך המכנה נהיה ${b*n}.`]})},
+ ()=>{const m=rnd(1,3),a=rnd(1,4),b=coprime(a+1,9,a),n=a*m,r=b*m;
+  return mk({kind:'num',ins:'פתרו.',it:`${n} : ${F(a,b)} = ${B}`,ans:r,hint:`כמה פעמים ${F(a,b)} נכנס ב-${n}?`,sol:[`ב-${n} שלמים יש ${n*b} חלקים של ${F(1,b)}.`,`כמה פעמים ${a} חלקים נכנסים ב-${n*b} חלקים? ${E(`${n*b} : ${a} = ${r}`)}`,`בדיקה: ${chain(`${r} × ${F(a,b)}`,F(r*a,b),n)}`]})},
+ ()=>{let y,x,n;do{y=rnd(2,6);x=coprime(1,y-1,y);n=rnd(2,4)}while(x*n<=y);const dd=R(x*n,y);
+  return mk({ins:'פתרו.',it:`${Q(dd)} : ${n} = ${B}`,ans:R(x,y),hint:'הפכו את המספר המעורב לשבר (שבר מדומה), ואז חלקו.',sol:[chain(Q(dd),F(x*n,y)),chain(`${F(x*n,y)} : ${n}`,F(x,y))]})},
+ ()=>{const s=pick([[3,10],[1,4],[2,5],[3,4],[1,3],[2,3]]),k=rnd(2,8),amt=R(k*s[0],s[1]);
+  return mk({kind:'num',q:`שירה מעבירה צבע מדלי לפחיות. בכל פחית ${F(s[0],s[1])} ליטר. בדלי יש ${Q(amt)} ליטר. כמה פחיות היא תמלא?`,ans:k,hint:`כתבו את ${Q(amt)} כשבר שהמכנה שלו ${s[1]}.`,sol:[chain(Q(amt),F(k*s[0],s[1])),`${E(`${F(k*s[0],s[1])} : ${F(s[0],s[1])} = ${k*s[0]} : ${s[0]} = ${k}`)} פחיות.`]})},
+ ()=>{let b,x,c;do{b=rnd(2,9);x=rnd(2,9);c=rnd(2,9)}while(x%c===0);const a=b*x;
+  return mk({ins:'פתרו לפי סדר פעולות החשבון.',it:`${a} : ${b} : ${c} = ${B}`,ans:R(x,c),hint:'כשיש רק פעולות חילוק — פותרים משמאל לימין.',sol:[`קודם: ${E(`${a} : ${b} = ${x}`)}`,`אחר כך: ${chain(`${x} : ${c}`,F(x,c),Q(R(x,c)))}`]})}
+],m:[
+ ()=>{const d=pick([[3,2],[4,3],[5,2],[5,4],[7,3],[5,3],[7,4]]),t=rnd(1,3),whole=d[0]*t,r=d[1]*t;
+  return mk({kind:'num',ins:'פתרו.',it:`${whole} : ${Q(d)} = ${B}`,ans:r,hint:`כמה פעמים ${Q(d)} נכנס ב-${whole}? הפכו את שניהם לשברים עם אותו מכנה.`,sol:[`${Q(d)} = ${F(d[0],d[1])} , ${E(`${whole} = ${F(whole*d[1],d[1])}`)}`,E(`${whole*d[1]} : ${d[0]} = ${r}`),`בדיקה: ${chain(`${r} × ${Q(d)}`,whole)}`]})},
+ ()=>{const b=rnd(7,15),n=rnd(2,4);let k;do{k=rnd(1,Math.floor((b-1)/n))}while(k<1);const a=n*k;
+  return mk({ins:'השלימו את השבר החסר.',it:`${F(a,b)} : ${B} = ${n}`,ans:R(k,b),hint:`איזה שבר נכנס ${n} פעמים ב-${F(a,b)}?`,sol:[`? = ${chain(`${F(a,b)} : ${n}`,F(k,b))}`,`בדיקה: ${E(`${F(k,b)} × ${n} = ${F(a,b)}`)}`]})},
+ ()=>{const Ls=[[3,4],[2,3],[1,2],[3,5],[5,6]],Ss=[[2,5],[1,4],[1,3],[1,5],[3,8]];let L,S,k,m,T;do{L=pick(Ls);S=pick(Ss);k=rnd(2,5);m=rnd(2,6);T=ad(mul(L,R(k)),mul(S,R(m)))}while(L[1]===S[1]||T[1]===1);
+  return mk({kind:'num',q:`שירה מכינה מארזים של סבונים. מארז גדול: ${F(L[0],L[1])} ק"ג, מארז קטן: ${F(S[0],S[1])} ק"ג. יש לה ${Q(T)} ק"ג סבון. היא מילאה ${k} מארזים גדולים, ואת כל שאר הסבון חילקה למארזים קטנים. כמה מארזים קטנים מילאה?`,ans:m,hint:'קודם: כמה ק"ג נכנסו למארזים הגדולים? כמה נשאר? כמה פעמים מארז קטן נכנס בשארית?',sol:[`גדולים: ${chain(`${k} × ${F(L[0],L[1])}`,Q(mul(L,R(k))))} ק"ג.`,`נשאר: ${E(`${Q(T)} − ${Q(mul(L,R(k)))} = ${Q(mul(S,R(m)))}`)} ק"ג.`,`קטנים: ${E(`${Q(mul(S,R(m)))} : ${F(S[0],S[1])} = ${m}`)} מארזים.`]})},
+ ()=>{const s=pick([[3,10],[2,5],[3,4],[2,3]]),items=[],used=new Set();while(items.length<4){const ok=items.length<2||Math.random()<.4;const v=ok?R(rnd(1,10)*s[0],s[1]):ad(R(rnd(1,8)*s[0],s[1]),R(1,s[1]));const key=v.join('/');if(used.has(key))continue;used.add(key);items.push({v,ok:dv(v,s)[1]===1})}
+  const it=shuf(items),ans=it.map((x,i)=>x.ok?i:-1).filter(i=>i>=0);
+  return mk({kind:'multi',q:`בכל פחית נכנס בדיוק ${F(s[0],s[1])} ליטר. מאילו דליים אפשר למלא פחיות כך <b>שלא יישאר צבע</b> בדלי? בחרו את כל התשובות הנכונות.`,items:it.map(x=>({label:Q(x.v)+' ליטר'})),ans,hint:`כתבו כל כמות כשבר עם מכנה ${s[1]} ובדקו אם המונה מתחלק ב-${s[0]}.`,sol:it.map(x=>{const n=x.v[0]*s[1]/x.v[1];return`${Q(x.v)} = ${F(n,s[1])} — ${x.ok?`${n} מתחלק ב-${s[0]}: ${n/s[0]} פחיות, בלי שארית ✓`:`${n} לא מתחלק ב-${s[0]} — יישאר צבע ✗`}`})})},
+ ()=>{const b=pick([3,4,5,6]),x=rnd(1,b-1),y=rnd(1,b-1),k=rnd(2,3);
+  return mk({ins:'פתרו לפי סדר פעולות החשבון.',it:`${F(x,b)} + ${y*k} : ${b*k} = ${B}`,ans:R(x+y,b),hint:'חילוק לפני חיבור!',sol:[`קודם חילוק: ${chain(`${y*k} : ${b*k}`,F(y*k,b*k),F(y,b))}`,`אחר כך חיבור: ${chain(`${F(x,b)} + ${F(y,b)}`,F(x+y,b),Q(R(x+y,b)))}`]})},
+ ()=>{let y,x,n;do{y=rnd(2,7);x=coprime(1,y-1,y);n=rnd(3,6)}while(x*n<=y);const m=R(x*n,y);
+  return mk({q:`חשבתי על מספר וכפלתי אותו ב-${n}. קיבלתי ${Q(m)}. על איזה מספר חשבתי?`,ans:R(x,y),hint:'הפעולה ההפוכה לכפל היא חילוק.',sol:[`? = ${E(`${Q(m)} : ${n}`)}`,chain(Q(m),F(x*n,y)),chain(`${F(x*n,y)} : ${n}`,F(x,y)),`בדיקה: ${E(`${F(x,y)} × ${n} = ${Q(m)}`)}`]})}
+]},
+part:{b:[
+ ()=>{const b=pick([2,3,4,5,6,8,10]),a=coprime(1,b-1,b),N=b*rnd(2,12),r=a*N/b,ctx=pick([['תלמידים','בנים'],['ספרים בספרייה','ספרי הרפתקאות'],['תפוחים בארגז','תפוחים ירוקים']]);
+  return mk({kind:'num',q:`יש ${N} ${ctx[0]}. ${F(a,b)} מהם ${ctx[1]}. כמה ${ctx[1]}?`,ans:r,hint:`קודם מצאו ${F(1,b)} מ-${N}.`,sol:[`${F(1,b)} מ-${N}: ${E(`${N} : ${b} = ${N/b}`)}`,`${F(a,b)} — פי ${a}: ${E(`${a} × ${N/b} = ${r}`)}`,`תרגיל כפל מתאים: ${E(`${F(a,b)} × ${N} = ${r}`)}`]})},
+ ()=>{const b=pick([3,4,5,6,8]),a=coprime(1,b-1,b),N=b*rnd(2,9);
+  return mk({kind:'mc',q:`איזה תרגיל מתאים למציאת ${F(a,b)} מ-${N}?`,...MC(E(`${F(a,b)} × ${N}`),[E(`${N} : ${F(a,b)}`),E(`${N} + ${F(a,b)}`),E(`${F(a,b)} : ${N}`)]),hint:'"חלק מכמות" נפתר בכפל.',sol:[`${F(a,b)} מ-${N} = ${E(`${F(a,b)} × ${N} = ${a*N/b}`)}`,`למה? ${E(`${N} : ${b} = ${N/b}`)}, ואז ${E(`${N/b} × ${a} = ${a*N/b}`)} — וזה בדיוק ${E(`${F(a,b)} × ${N}`)}.`]})},
+ ()=>{const b=pick([3,4,5,6,8]),a=coprime(1,b-1,b),k=rnd(2,8),X=a*k,T=b*k;
+  return mk({kind:'num',q:`${F(a,b)} מהתלמידים בכיתה הם ${X} תלמידים. כמה תלמידים יש בכיתה?`,ans:T,hint:`אם ${a} חלקים הם ${X}, כמה זה חלק אחד (${F(1,b)})?`,sol:[`${F(a,b)} = ${X} ← ${F(1,b)} = ${E(`${X} : ${a} = ${k}`)}`,`כל הכיתה = ${b} חלקים: ${E(`${b} × ${k} = ${T}`)}`]})},
+ ()=>{const N=rnd(8,36),X=rnd(1,N-1);
+  return mk({q:`בקבוצה ${N} ילדים, ${X} מהם בנות. איזה חלק מהקבוצה הן הבנות?<br><small>כתבו כשבר (אפשר מצומצם).</small>`,ans:R(X,N),hint:'החלק = כמה מתוך כמה. מה המונה ומה המכנה?',sol:[`${X} מתוך ${N}: ${chain(F(X,N),Q(R(X,N)))}`]})}
+],m:[
+ ()=>{let N,b,a,d,c,rest;do{b=pick([3,4,5,8]);a=coprime(1,b-1,b);d=pick([2,3,4,5]);c=coprime(1,d-1,d);N=b*d*rnd(1,4);rest=N-a*N/b}while(rest%d!==0||N>160);const r=c*rest/d;
+  return mk({kind:'num',q:`בספרייה ${N} ספרים. ${F(a,b)} מהם ספרי הרפתקאות. ${F(c,d)} <b>מהספרים הנותרים</b> הם קומיקס. כמה ספרי קומיקס בספרייה?`,ans:r,hint:'"מהנותרים" — קודם חשבו כמה ספרים נשארו.',sol:[`הרפתקאות: ${E(`${F(a,b)} × ${N} = ${a*N/b}`)}`,`נותרו: ${E(`${N} − ${a*N/b} = ${rest}`)}`,`קומיקס: ${E(`${F(c,d)} × ${rest} = ${r}`)}`]})},
+ ()=>{const b=pick([3,4,5,6,8]),a=rnd(1,b-1),k=rnd(3,12),X=(b-a)*k,T=b*k;
+  return mk({kind:'num',q:`דני הוציא ${F(a,b)} מהכסף שלו ונשארו לו ${X} ₪. כמה כסף היה לו בהתחלה?`,ans:T,hint:`אם הוציא ${F(a,b)}, איזה חלק נשאר לו?`,sol:[`נשאר לו ${E(`1 − ${F(a,b)} = ${F(b-a,b)}`)} מהכסף.`,`${F(b-a,b)} = ${X} ₪ ← ${F(1,b)} = ${E(`${X} : ${b-a} = ${k}`)}`,`כל הכסף: ${E(`${b} × ${k} = ${T}`)} ₪`]})},
+ ()=>{const b=pick([2,3,4]),a=coprime(1,b-1,b),w=rnd(1,2),N=b*rnd(2,6),r=(w*b+a)*N/b;
+  return mk({kind:'num',q:`רון רץ ${N} ק"מ. דני רץ ${M(w,a,b)} ממה שרץ רון. כמה ק"מ רץ דני?`,ans:r,hint:`${M(w,a,b)} מ-${N} = ${w} פעמים ${N} ועוד ${F(a,b)} מ-${N}.`,sol:[E(`${M(w,a,b)} × ${N} = (${w} × ${N}) + (${F(a,b)} × ${N})`),E(`= ${w*N} + ${a*N/b} = ${r}`)]})},
+ ()=>{let a,b,N,c,d,M2,v1,v2;do{b=pick([3,4,5,6]);a=coprime(1,b-1,b);N=b*rnd(3,10);d=pick([3,4,5,8]);c=coprime(1,d-1,d);M2=d*rnd(3,10);v1=a*N/b;v2=c*M2/d}while(Math.abs(v1-v2)>4||b===d);
+  const o=v1>v2?0:v1<v2?1:2;return mk({kind:'mc',q:`מה גדול יותר: ${F(a,b)} מ-${N}, או ${F(c,d)} מ-${M2}?`,opts:[`${F(a,b)} מ-${N}`,`${F(c,d)} מ-${M2}`,'שניהם שווים'],ans:o,hint:'חשבו כל אחד בנפרד.',sol:[`${F(a,b)} מ-${N} = ${v1}`,`${F(c,d)} מ-${M2} = ${v2}`,o===2?'שניהם שווים.':`לכן ${o===0?`${F(a,b)} מ-${N}`:`${F(c,d)} מ-${M2}`} גדול יותר.`]})},
+ ()=>{let b,a,d,c,T,X;do{b=pick([3,4,5]);a=coprime(1,b-1,b);d=pick([2,3,4,6]);c=coprime(1,d-1,d);const l=b*d/gcd(b,d);T=l*rnd(1,4);X=a*T/b}while(b===d||T>72);
+  return mk({kind:'num',q:`${F(a,b)} מכמות מסוימת הם ${X}. כמה הם ${F(c,d)} מאותה כמות?`,ans:c*T/d,hint:'קודם מצאו את כל הכמות.',sol:[`${F(1,b)} מהכמות: ${E(`${X} : ${a} = ${X/a}`)}; כל הכמות: ${E(`${X/a} × ${b} = ${T}`)}`,`${F(c,d)} מ-${T}: ${E(`${T} : ${d} × ${c} = ${c*T/d}`)}`]})}
+]},
+pct:{b:[
+ ()=>{const k=rnd(5,95);return mk({kind:'num',q:'איזה אחוז מהריבוע צבוע? (כתבו מספר בלבד)',fig:grid100(k),ans:k,hint:'יש 100 משבצות. כל משבצת היא 1%.',sol:[`צבועות ${k} משבצות מתוך 100 ← ${F(k,100)} = ${k}%`]})},
+ ()=>{const p=pick([50,25,20,10,75,40,60,5,30,80,90,1,15,35]);return mk({q:`כתבו את ${E(p+'%')} כשבר (אפשר מצומצם).`,ans:R(p,100),hint:'אחוז = חלק מתוך 100.',sol:[`${p}% = ${chain(F(p,100),Q(R(p,100)))}`]})},
+ ()=>{const b=pick([2,4,5,10,20,25,50]),a=coprime(1,b-1,b),p=a*100/b;return mk({kind:'num',q:`כמה אחוזים הם ${F(a,b)}? (כתבו מספר בלבד)`,ans:p,hint:'הרחיבו את השבר כך שהמכנה יהיה 100.',sol:[`מרחיבים ב-${100/b}: ${chain(F(a,b),F(p,100))} = ${p}%`]})},
+ ()=>{const p=pick([10,20,25,50,75,30,40]),u=100/gcd(p,100),N=u*rnd(1,Math.floor(400/u));return mk({kind:'num',q:`כמה זה ${E(p+'%')} מ-${N}?`,ans:p*N/100,hint:`${p}% = ${Q(R(p,100))}. מצאו ${Q(R(p,100))} מ-${N}.`,sol:[`${p}% = ${Q(R(p,100))}`,`${Q(R(p,100))} מ-${N} = ${E(`${Q(R(p,100))} × ${N} = ${p*N/100}`)}`]})},
+ ()=>{const p=rnd(11,99);return mk({kind:'mc',q:`מה המשמעות של ${E(p+'%')}?`,...MC(`${p} חלקים מתוך כל 100 חלקים`,[`${p} חלקים מתוך כל 10 חלקים`,`חלק אחד מתוך ${p} חלקים`,`${p} שלמים`]),hint:'"אחוז" — מתוך מאה.',sol:[`${p}% = ${F(p,100)} — כלומר ${p} מתוך כל 100.`]})}
+],m:[
+ ()=>{const N=pick([20,25,50,40,80,200,300]);let X;do{X=rnd(1,N-1)}while((X*100)%N!==0);return mk({kind:'num',q:`בכיתה ${N} תלמידים, ${X} מהם הגיעו ברגל. איזה אחוז מהתלמידים הגיעו ברגל? (מספר בלבד)`,ans:X*100/N,hint:'כתבו כשבר, ואז הפכו לשבר שהמכנה שלו 100.',sol:[`${chain(F(X,N),F(X*100/N,100))} = ${X*100/N}%`]})},
+ ()=>{const p=pick([10,20,25,50,40,75]),u=100/gcd(p,100),T=u*rnd(2,8),X=p*T/100;return mk({kind:'num',q:`${E(p+'%')} מהכמות הם ${X}. מהי כל הכמות?`,ans:T,hint:`${p}% = ${Q(R(p,100))}. אם ${Q(R(p,100))} הוא ${X}, מה השלם?`,sol:[`${p}% = ${Q(R(p,100))}`,`${Q(R(p,100))} מהכמות = ${X} ← כל הכמות = ${T}`,`בדיקה: ${E(`${p}% × ${T} = ${X}`)}`]})},
+ ()=>{const p=pick([10,20,25,50,30]),P=20*rnd(3,20),d=p*P/100;return mk({kind:'num',q:`חולצה עולה ${P} ₪. במבצע יש הנחה של ${E(p+'%')}. כמה תעלה החולצה אחרי ההנחה?`,ans:P-d,hint:'קודם חשבו כמה שקלים ההנחה.',sol:[`ההנחה: ${E(`${p}% × ${P} = ${d}`)} ₪`,`המחיר: ${E(`${P} − ${d} = ${P-d}`)} ₪`,`דרך נוספת: משלמים ${100-p}% מהמחיר.`]})},
+ ()=>{let p,N,a,b,M2,v1,v2;do{p=pick([10,20,25,50,75,40]);N=(100/gcd(p,100))*rnd(1,8);b=pick([3,4,5,8]);a=coprime(1,b-1,b);M2=b*rnd(2,12);v1=p*N/100;v2=a*M2/b}while(Math.abs(v1-v2)>3);
+  const o=v1>v2?0:v1<v2?1:2;return mk({kind:'mc',q:`מה גדול יותר: ${E(p+'%')} מ-${N}, או ${F(a,b)} מ-${M2}?`,opts:[`${p}% מ-${N}`,`${F(a,b)} מ-${M2}`,'שניהם שווים'],ans:o,hint:'חשבו כל אחד בנפרד.',sol:[`${p}% מ-${N} = ${v1}`,`${F(a,b)} מ-${M2} = ${v2}`,o===2?'שניהם שווים.':`לכן ${['האפשרות הראשונה','האפשרות השנייה'][o]} גדולה יותר.`]})},
+ ()=>{const p=pick([20,25,40,60,75]),u=100/gcd(p,100),T=u*rnd(2,8),G=T*(100-p)/100;return mk({kind:'num',q:`${E(p+'%')} מתלמידי השכבה הם בנים. יש ${G} בנות. כמה תלמידים בשכבה?`,ans:T,hint:'איזה אחוז הן הבנות?',sol:[`הבנות: ${E(`100% − ${p}% = ${100-p}%`)} = ${Q(R(100-p,100))}`,`${Q(R(100-p,100))} מהשכבה = ${G} ← כל השכבה = ${T}`]})}
+]},
+prism:{b:[
+ ()=>{const pr=shuf(['triLie','hexUp','box','houseLie','triUp','pentUp','octUp','cube','tallTri']).slice(0,rnd(3,4)),np=shuf(['pyr4','frus','cyl','pyr3','cone','frusInv']).slice(0,6-pr.length),all=shuf([...pr,...np]);
+  return mk({kind:'multi',solid:true,q:'אילו מהגופים הם מנסרות? בחרו את כולם.',items:all.map(k=>({svg:draw(k)})),ans:all.map((k,i)=>SOL[k].p?i:-1).filter(i=>i>=0),hint:'חפשו שני בסיסים חופפים ומקבילים. שימו לב — הבסיסים לא תמיד למטה!',sol:all.map((k,i)=>`${'אבגדהו'[i]}: ${SOL[k].p?`מנסרה — בסיס ${SOL[k].base}`:'לא מנסרה — '+WHY[SOL[k].why]}`)})},
+ ()=>{const n=rnd(3,6),w=pick([['קודקודים',2*n,`${n} × 2 = ${2*n}`],['מקצועות',3*n,`${n} × 3 = ${3*n}`],['פאות',n+2,`${n} + 2 = ${n+2}`],['פאות צדדיות',n,`${n}`]]);
+  return mk({kind:'num',q:`כמה ${w[0]} יש למנסרה שהבסיס שלה ${pname(n)}?`,fig:n<=6?solidSVG(prismUp(reg(n,1,n===4?Math.PI/4:-Math.PI/2),1.6)):'',ans:w[1],hint:`לבסיס יש ${n} צלעות. חשבו על הבסיס למטה, הבסיס למעלה והצדדים.`,sol:[`לבסיס ${n} צלעות.`,`${w[0]}: ${E(w[2])}`,`(קודקודים = פי 2, מקצועות = פי 3, פאות = ועוד 2)`]})},
+ ()=>stmtQ(PST,1,'זכרו: שני בסיסים חופפים ומקבילים, פאות צדדיות מלבנים.'),
+ ()=>{const k=pick(['triUp','triLie','hexUp','pentUp','houseLie','octUp','tallTri']),c=SOL[k].base,others=shuf(['משולש','ריבוע','מחומש','משושה','מתומן','עיגול'].filter(x=>x!==c)).slice(0,3);
+  return mk({kind:'mc',q:'מהי צורת הבסיס של המנסרה?',fig:draw(k),...MC(c,others),hint:'חפשו את שתי הפאות החופפות שמקבילות זו לזו — הן הבסיסים. לפעמים הן בצד!',sol:[`הבסיסים הם שני ה${c}ים החופפים${k.includes('Lie')?' — כאן המנסרה שוכבת, והבסיסים בצדדים':''}.`]})}
+],m:[
+ ()=>{const n=rnd(5,12),g=pick([['מקצועות',3*n],['קודקודים',2*n],['פאות',n+2]]),ask=pick([['קודקודים',2*n],['מקצועות',3*n],['פאות',n+2]].filter(x=>x[0]!==g[0]));
+  return mk({kind:'num',q:`למנסרה יש ${g[1]} ${g[0]}. כמה ${ask[0]} יש לה?`,ans:ask[1],hint:'קודם מצאו כמה צלעות יש לבסיס.',sol:[`${g[0]} = ${g[1]} ← לבסיס ${n} צלעות (${g[0]==='מקצועות'?`${g[1]} : 3`:g[0]==='קודקודים'?`${g[1]} : 2`:`${g[1]} − 2`} = ${n}).`,`${ask[0]}: ${ask[1]}.`]})},
+ ()=>{const N=rnd(9,40),what=pick(['מקצועות','קודקודים']),div=what==='מקצועות'?3:2,ok=N%div===0&&N/div>=3,n=N/div;
+  const c=ok?`כן — מנסרה שהבסיס שלה ${pname(n)}`:`לא — מספר ה${what} במנסרה תמיד מתחלק ב-${div}`;
+  const w=ok?[`לא — מספר ה${what} במנסרה תמיד ${div===3?'זוגי':'מתחלק ב-3'}`,`כן — מנסרה שהבסיס שלה ${pname(N-2>2?N-2:4)}`,`כן — מנסרה שהבסיס שלה ${pname(div===3?Math.floor(N/2):Math.max(3,Math.floor(N/3)))}`]:[`כן — מנסרה שהבסיס שלה ${pname(Math.max(3,Math.round(N/div)))}`,`כן — מנסרה שהבסיס שלה ${pname(Math.max(3,N-2))}`,`לא — למנסרה יש תמיד בדיוק ${div===3?12:8} ${what}`];
+  return mk({kind:'mc',q:`האם יש מנסרה שיש לה בדיוק ${N} ${what}? בחרו תשובה עם נימוק.`,...MC(c,[...new Set(w)].filter(x=>x!==c).slice(0,3)),hint:`${what} = פי ${div} ממספר הצלעות של הבסיס.`,sol:[`במנסרה, מספר ה${what} = ${div} × (מספר צלעות הבסיס).`,ok?`${E(`${N} : ${div} = ${n}`)} ← בסיס ${pname(n)}.`:`${N} לא מתחלק ב-${div} בלי שארית, ולכן אין מנסרה כזו.`]})},
+ ()=>{const k=pick(['pyr4','pyr3','frus','cyl','cone','frusInv']),c=WHY[SOL[k].why];
+  return mk({kind:'mc',q:'הגוף שבציור <b>אינו</b> מנסרה. מה הנימוק הנכון?',fig:draw(k),...MC(c,WHY.filter(x=>x!==c)),hint:'בדקו: כמה בסיסים יש? האם הם חופפים? האם הפאות שטוחות?',sol:[`הנימוק: ${c}.`,'למנסרה יש שני בסיסים מצולעים, חופפים ומקבילים, והפאות הצדדיות הן מלבנים.']})},
+ ()=>{const n=rnd(4,10),t=rnd(0,1);return t?mk({kind:'num',q:`למנסרה יש ${n+2} פאות. כמה מקצועות יש לה?`,ans:3*n,hint:'פאות = צלעות הבסיס + 2.',sol:[`${E(`${n+2} − 2 = ${n}`)} צלעות לבסיס.`,`מקצועות: ${E(`3 × ${n} = ${3*n}`)}`]}):mk({kind:'num',q:`הבסיס של מנסרה הוא ${pname(n)}. כמה קודקודים ומקצועות יש לה <b>ביחד</b>?`,ans:5*n,hint:'חשבו קודקודים ומקצועות בנפרד וחברו.',sol:[`קודקודים: ${E(`2 × ${n} = ${2*n}`)}, מקצועות: ${E(`3 × ${n} = ${3*n}`)}`,`ביחד: ${5*n}`]})},
+ ()=>stmtQ(PST,2,'בדקו כל משפט מול ההגדרה ומול הנוסחאות: 2n, 3n, n+2.')
+]},
+box:{b:[
+ ()=>{const w=pick([['כמה פאות יש לתיבה?',6],['כמה מקצועות יש לקובייה?',12],['כמה קודקודים יש לתיבה?',8],['כמה מקצועות נפגשים בכל קודקוד של קובייה?',3],['כמה זוגות של פאות מקבילות יש בתיבה?',3],['בתיבה — כמה מקצועות יש בכל כיוון (אורך, רוחב או גובה)?',4],['כמה פאות נפגשות בכל קודקוד של תיבה?',3]]);
+  return mk({kind:'num',q:w[0],fig:draw(pick(['box','cube'])),ans:w[1],hint:'תיבה היא מנסרה שהבסיס שלה מלבן (4 צלעות).',sol:[`התשובה: ${w[1]}.`,'לתיבה (ולקובייה): 6 פאות, 12 מקצועות, 8 קודקודים; 4 מקצועות בכל כיוון; 3 זוגות של פאות חופפות.']})},
+ ()=>{const a=rnd(2,12),b=rnd(2,10),c=rnd(2,9);return mk({kind:'num',q:`אורך תיבה ${a} ס"מ, רוחבה ${b} ס"מ וגובהה ${c} ס"מ. מהו סכום האורכים של כל המקצועות שלה (בס"מ)?`,fig:boxSVG(a,b,c),ans:4*(a+b+c),hint:'בכל כיוון יש 4 מקצועות שווים.',sol:[`4 מקצועות של ${a}, 4 של ${b}, 4 של ${c}.`,E(`4 × (${a} + ${b} + ${c}) = 4 × ${a+b+c} = ${4*(a+b+c)}`)]})},
+ ()=>stmtQ(BST,1,'קובייה היא תיבה מיוחדת: כל המקצועות שווים.'),
+ ()=>{const a=rnd(3,12),b=rnd(2,9),c=rnd(2,8),mx=Math.max(a*b,a*c,b*c);return mk({kind:'num',q:`מידות תיבה: ${a} ס"מ, ${b} ס"מ ו-${c} ס"מ. מה השטח של הפאה הגדולה ביותר (בסמ"ר)?`,fig:boxSVG(a,b,c),ans:mx,hint:'כל פאה היא מלבן ששתי צלעותיו הן שתיים מהמידות.',sol:[`הפאות: ${E(`${a}×${b}=${a*b}`)}, ${E(`${a}×${c}=${a*c}`)}, ${E(`${b}×${c}=${b*c}`)}`,`הגדולה: ${mx} סמ"ר.`]})}
+],m:[
+ ()=>{const e=rnd(2,15);return mk({kind:'num',q:`סכום האורכים של כל המקצועות של קובייה הוא ${12*e} ס"מ. מה אורך מקצוע אחד?`,ans:e,hint:'כמה מקצועות יש לקובייה? כולם שווים.',sol:[`לקובייה 12 מקצועות שווים: ${E(`${12*e} : 12 = ${e}`)} ס"מ.`]})},
+ ()=>{const a=rnd(2,10),b=rnd(2,10),c=rnd(2,10),S=4*(a+b+c);return mk({kind:'num',q:`סכום כל המקצועות של תיבה הוא ${S} ס"מ. האורך ${a} ס"מ והרוחב ${b} ס"מ. מה הגובה?`,ans:c,hint:`${S} = 4 × (אורך + רוחב + גובה).`,sol:[`${E(`${S} : 4 = ${S/4}`)} = אורך + רוחב + גובה`,`גובה: ${E(`${S/4} − ${a} − ${b} = ${c}`)} ס"מ`]})},
+ ()=>{let v;do{v=randHex()}while(!netValid(v));const inv=[],ks=new Set([normKey(v)]);while(inv.length<3){const h=randHex(),k=normKey(h);if(!netValid(h)&&!ks.has(k)){ks.add(k);inv.push(h)}}const all=shuf([v,...inv]);
+  return mk({kind:'mc',grid:true,q:'איזו מהפריסות אפשר לקפל לקובייה?',opts:all.map(netSVG),ans:all.indexOf(v),hint:'בפריסה של קובייה אין ריבוע 2×2 שלם, ואין יותר מ-4 ריבועים בשורה. דמיינו את הקיפול!',sol:['בפריסה הנכונה, כשמקפלים, כל 6 הריבועים הופכים ל-6 פאות שונות.','בפריסות האחרות שני ריבועים נופלים על אותה פאה (למשל ריבוע 2×2, או 5 ריבועים בשורה).']})},
+ ()=>{const a=rnd(2,9),b=rnd(2,8),c=rnd(1,6),S=2*(a*b+a*c+b*c);return mk({kind:'num',q:`מה השטח של כל הפאות של תיבה שמידותיה ${a} ס"מ, ${b} ס"מ ו-${c} ס"מ (בסמ"ר)?`,fig:boxSVG(a,b,c),ans:S,hint:'יש 3 זוגות של פאות חופפות.',sol:[`זוגות: ${E(`${a}×${b}=${a*b}`)}, ${E(`${a}×${c}=${a*c}`)}, ${E(`${b}×${c}=${b*c}`)}`,E(`2 × (${a*b} + ${a*c} + ${b*c}) = ${S}`)]})},
+ ()=>{const e=rnd(2,9),L=12*e+rnd(1,30);return mk({kind:'num',q:`יש לנו חוט באורך ${L} ס"מ. בונים ממנו שלד של קובייה שאורך המקצוע שלה ${e} ס"מ. כמה ס"מ חוט יישארו?`,ans:L-12*e,hint:'שלד = כל המקצועות.',sol:[`השלד: ${E(`12 × ${e} = ${12*e}`)} ס"מ`,`נשאר: ${E(`${L} − ${12*e} = ${L-12*e}`)} ס"מ`]})}
+]}};
+
+[G.part.b[2],G.part.b[3],G.part.m[1],G.part.m[4],G.pct.b[3],...G.pct.m].forEach(XT);
+G.pct.m.push(
+ ()=>{const b=pick([2,4,5,10,20,25]),a=coprime(1,b-1,b),pv=a*100/b;let p=pv+pick([-5,0,5,0,-10,10]);if(p<1||p>99)p=pv;const s=Math.sign(a*100-p*b),sym=s>0?'>':s<0?'<':'=',es=x=>x==='>'?'&gt;':x==='<'?'&lt;':'=';
+  return mk({kind:'cmp',ins:'כתבו &gt;, &lt; או =.',q:'כתבו &gt;, &lt; או =.',L:F(a,b),Rt:p+'%',ans:sym,hint:'הפכו את השבר לשבר שהמכנה שלו 100.',sol:[`${chain(F(a,b),F(pv,100))} = ${pv}%`,`לכן ${E(`${F(a,b)} ${es(sym)} ${p}%`)}`]})},
+ ()=>{const k=rnd(8,92);return mk({kind:'num',q:'איזה אחוז מהריבוע <b>אינו</b> צבוע? (כתבו מספר בלבד)',fig:gridN(10,10,k,true),ans:100-k,hint:'כמה משבצות צבועות? כל הריבוע הוא 100%.',sol:[`צבועות ${k} משבצות מתוך 100 ← ${k}%`,`לא צבוע: ${E(`100% − ${k}% = ${100-k}%`)}`]})},
+ ()=>{const [c,r]=pick([[5,4],[5,5],[10,5],[10,2],[4,5]]),N=c*r;let k;do{k=rnd(1,N-1)}while((k*100)%N!==0);return mk({kind:'num',q:`הריבוע מחולק ל-${N} משבצות שוות. איזה אחוז ממנו צבוע? (כתבו מספר בלבד)`,fig:gridN(c,r,k,true),ans:k*100/N,hint:`כאן יש ${N} משבצות, לא 100! כתבו שבר והרחיבו למכנה 100.`,sol:[`צבועות ${k} מתוך ${N}: ${chain(F(k,N),F(k*100/N,100))}`,`כלומר ${k*100/N}%`]})},
+ ()=>{const p=pick([20,25,40,50,60,75,30]),r=R(p,100),eqs=[...new Set([F(p,100),F(r[0],r[1]),F(r[0]*3,r[1]*3)])];let w;do{w=R(r[0]+rnd(1,2),r[1])}while(eq(w,r));const wr=F(w[0],w[1]);
+  return mk({kind:'mc',q:`איזה מספר <b>אינו</b> שווה ל-${E(p+'%')}?`,...MC(wr,eqs.slice(0,3)),hint:`${p}% = ${F(p,100)}. צמצמו או הרחיבו כל שבר ובדקו.`,sol:[`${p}% = ${chain(F(p,100),F(r[0],r[1]))}`,`${wr} אינו שווה ל-${F(r[0],r[1])}, כל השאר שווים.`]})});
+G.poly={b:[
+ ()=>{const ps=shuf(['triUp','hexUp','pyr4','pyr3','box','frus','houseLie','cube','pyr5']).slice(0,rnd(3,4)),np=shuf(['cyl','cone','sphere']).slice(0,6-ps.length),all=shuf([...ps,...np]);
+  return mk({kind:'multi',solid:true,q:'אילו מהגופים הם פאונים? סמנו את כולם.',items:all.map(k=>({svg:draw(k)})),ans:all.map((k,i)=>SOL[k].poly?i:-1).filter(i=>i>=0),hint:'פאון = גוף שכל הפאות שלו מצולעים (שטוחות וישרות).',sol:all.map((k,i)=>`${'אבגדהו'[i]}: ${SOL[k].poly?'פאון — כל הפאות מצולעים':'לא פאון — יש לו משטח מעוגל'}`)})},
+ ()=>mk({kind:'mc',q:'מהו פאון?',...MC('גוף שכל הפאות שלו הן מצולעים',['כל גוף שיש לו בסיס','גוף שיש לו לפחות פאה עגולה אחת','גוף שיש לו בדיוק 6 פאות']),hint:'חשבו: למה גליל אינו פאון?',sol:['פאון הוא גוף שכל הפאות שלו מצולעים — שטוחות, עם צלעות ישרות.','מנסרות, פירמידות, תיבה וקובייה הם פאונים. גליל, חרוט וכדור — לא.']}),
+ ()=>{const n=rnd(3,5),w=pick([['פאות',n+1,`${n} + 1`],['קודקודים',n+1,`${n} + 1`],['מקצועות',2*n,`2 × ${n}`]]);
+  return mk({kind:'num',q:`כמה ${w[0]} יש לפירמידה שהבסיס שלה ${pname(n)}?`,fig:draw(['pyr3','pyr4','pyr5'][n-3]),ans:w[1],hint:'בפירמידה: בסיס אחד, ופאות משולשות שנפגשות בקודקוד אחד למעלה.',sol:[`לבסיס ${n} צלעות.`,`${w[0]}: ${E(w[2]+' = '+w[1])}`,'(בפירמידה: פאות = n+1, קודקודים = n+1, מקצועות = 2n)']})},
+ ()=>stmtQ(POLY,1,'פאון: כל הפאות מצולעים.')
+],m:[
+ ()=>{const n=rnd(4,10),g=pick([['מקצועות',2*n],['קודקודים',n+1],['פאות',n+1]]),a=pick([['מקצועות',2*n],['קודקודים',n+1],['פאות',n+1]].filter(x=>x[0]!==g[0]));
+  return mk({kind:'num',q:`לפירמידה יש ${g[1]} ${g[0]}. כמה ${a[0]} יש לה?`,ans:a[1],hint:'קודם מצאו כמה צלעות לבסיס.',sol:[`${g[0]} = ${g[1]} ← לבסיס ${n} צלעות.`,`${a[0]}: ${a[1]}`]})},
+ ()=>{const C={5:'מנסרה משולשת או פירמידה מרובעת',6:'תיבה (מנסרה מרובעת) או פירמידה מחומשת',7:'מנסרה מחומשת או פירמידה משושה',8:'מנסרה משושה או פירמידה משובעת'},f=pick([5,6,7,8]),c=C[f],w=shuf(Object.keys(C).filter(k=>+k!==f).map(k=>C[k])).slice(0,2);w.push('רק קובייה');
+  return mk({kind:'mc',q:`לפאון יש בדיוק ${f} פאות. איזה גוף הוא יכול להיות?`,...MC(c,w),hint:'מנסרה: פאות = n + 2. פירמידה: פאות = n + 1.',sol:[`מנסרה: ${E(`n + 2 = ${f}`)} ← n = ${f-2} (${pname(f-2)}).`,`פירמידה: ${E(`n + 1 = ${f}`)} ← n = ${f-1} (${pname(f-1)}).`]})},
+ ()=>{const n=rnd(4,9),w=pick([['מקצועות',3*n,2*n],['קודקודים',2*n,n+1]]);
+  return mk({kind:'num',q:`למנסרה ולפירמידה יש אותו בסיס: ${pname(n)}. בכמה ${w[0]} יש למנסרה יותר מאשר לפירמידה?`,ans:w[1]-w[2],hint:'חשבו לכל גוף בנפרד.',sol:[`מנסרה: ${w[1]} ${w[0]}, פירמידה: ${w[2]} ${w[0]}.`,`ההפרש: ${E(`${w[1]} − ${w[2]} = ${w[1]-w[2]}`)}`]})},
+ ()=>stmtQ(POLY,2,'בדקו כל משפט מול ההגדרה של פאון.')
+]};
+
+const TOP={quot:['השבר כמנת חילוק','חילוק כשבר, השוואה, קפיצות על ישר המספרים'],mult:['כפל שברים','שבר ומעורב כפול שלם, גורם חסר, הרחבה מול כפל'],div:['חילוק שברים','שבר : שלם, שלם : שבר, סדר פעולות, בעיות'],part:['שבר כחלק מכמות','מציאת הכמות החלקית ותרגיל כפל מתאים'],pct:['אחוזים','משמעות האחוזים: שבר ↔ אחוז, ציורים'],poly:['פאונים','מהו פאון, פירמידות, מניית פאות'],prism:['מנסרות','זיהוי, קודקודים, מקצועות ופאות'],box:['תיבה וקובייה','תכונות, מקצועות, שטחים ופריסות']};
+const TKEYS=Object.keys(TOP);
+const FOCUS=[[()=>G.prism.b[0](),'prism'],[()=>G.prism.b[3](),'prism'],[()=>G.mult.m[2](),'mult'],[()=>G.div.m[3](),'div'],[()=>G.prism.m[2](),'prism'],[()=>G.div.m[2](),'div'],[()=>G.poly.b[0](),'poly']];
+const lvFor=d=>d===1?1:d===2?(Math.random()<.35?2:1):(Math.random()<.85?2:1);
+function pickGen(t,L,ext,used){const ok=f=>ext||!f.ext,A=G[t][L===1?'b':'m'].filter(ok),Bp=G[t][L===1?'m':'b'].filter(ok),fa=A.filter(f=>!used.has(f)),fb=Bp.filter(f=>!used.has(f)),f=pick(fa.length?fa:fb.length?fb:A.length?A:Bp);used.add(f);return f}
+const gkey=q=>q.it||(q.L+'|'+q.Rt);
+function buildItem(t,d,ext,used){const L=lvFor(d),f=pickGen(t,L,ext,used),mq=()=>{const q=f();q.t=t;q.lv=L;return q},q=mq();
+ if(q.it||q.kind==='cmp'){const subs=[q],n=d===3?2:3;let k=0;while(subs.length<n&&k++<30){const q2=mq();if(!subs.some(s=>gkey(s)===gkey(q2)))subs.push(q2)}return{t,ins:q.ins,grp:true,subs}}
+ return{t,subs:[q]}}
+function buildSheet(topic,d,ext,mist){let items=[];
+ if(topic==='mist')items=mist.slice(0,10).map(q=>({t:q.t,subs:[q]}));
+ else if(topic==='focus')items=shuf(FOCUS).slice(0,6).map(([f,t])=>{const q=f();q.t=t;q.lv=2;return{t,subs:[q]}});
+ else{const used=new Set(),plan=topic==='all'?['quot','quot','mult','mult','div','div','part','pct','poly','prism','box']:Array(6).fill(topic);items=plan.map(t=>buildItem(t,d,ext,used))}
+ const subs=items.flatMap(it=>it.subs),w=s=>(s.it||s.kind==='cmp'?3:7)+(s.lv===2?1.5:0),tot=subs.reduce((a,s)=>a+w(s),0);let acc=0;
+ subs.forEach((s,i)=>{s.pts=i===subs.length-1?100-acc:Math.max(1,Math.round(w(s)*100/tot));acc+=s.pts});
+ items.forEach(it=>it.pts=it.subs.reduce((a,s)=>a+s.pts,0));return items}
+window.__CORE={G,TKEYS,R,eq,netValid,randHex,buildSheet};
+
+/* ================= STATE ================= */
+const KEY='mofet6-v1';let S={name:'תלמיד',pts:0,st:{},mist:[],d:2,topic:'all',ext:false,hist:[],cur:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.hist))S.hist=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),byId=i=>document.getElementById(i),app=$('#app');
+const st=t=>S.st[t]||(S.st[t]={c:0,t:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hdr(){byId('ptsN').textContent=S.pts;byId('hello').textContent=`${S.name}, מתכוננים למבחן במתמטיקה`}
+const DN={0:'—',1:'קל',2:'בינוני',3:'קשה (מופת)'};
+const TN=t=>t==='dad'?'מבחן מסכם':t==='all'?'כל החומר למבחן':t==='focus'?'ממוקד: מה שהיה קשה':t==='mist'?'הטעויות שלי':TOP[t][0];
+const HEB='אבגדהוזחטי';
+const HEART='<svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 19S1 12.5 1 6.2C1 3.3 3.3 1 6 1c2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 2.7 0 5 2.3 5 5.2C21 12.5 11 19 11 19z" fill="currentColor"/></svg>';
+
+const LEARN={
+quot:`<h3>החילוק הוא שבר</h3><p>${E(`a : b = ${F('a','b')}`)} — המספר שמחלקים הוא המונה, והמספר שמחלקים בו הוא המכנה.</p>
+<div class="ex1">3 פיצות בין 4 ילדים: ${E(`3 : 4 = ${F(3,4)}`)} — כל ילד מקבל ${F(3,4)} פיצה.<br>7 פיצות בין 4 ילדים: ${E(`7 : 4 = ${F(7,4)} = ${M(1,3,4)}`)}</div>
+<h3>משבר מדומה למספר מעורב</h3><p>כמה פעמים המכנה נכנס במונה? זה השלם. מה שנשאר — המונה של השבר.</p><div class="ex1">${E(`23 : 5`)}: ${E(`5 × 4 = 20`)}, נשארים 3 ← ${M(4,3,5)}</div>
+<h3>השוואה בין תרגילי חילוק</h3><ul><li>אותו מחלק (${E('7 : 8')} ו-${E('3 : 8')}) — גדול יותר מי שמחולק יותר גדול.</li><li>אותו מחולק (${E('3 : 8')} ו-${E('3 : 9')}) — מחלקים ליותר חלקים ← כל חלק קטן יותר.</li><li>אחרת — הופכים לשבר, מצמצמים או מרחיבים: ${E(`27 : 12 = ${F(27,12)} = ${F(9,4)} = 9 : 4`)}</li></ul>
+<h3>קפיצות על ישר המספרים</h3><p>${E(`5`)} קפיצות של ${F(3,5)}: ${E(`5 × ${F(3,5)} = ${F(15,5)} = 3`)}. כמה קפיצות של ${F(2,3)} עד ${M(2,2,3)}? ${E(`${M(2,2,3)} = ${F(8,3)}`)}, ו-2 נכנס ב-8 ארבע פעמים ← 4 קפיצות.</p>
+<div class="tip">במבחן: כתבו את השבר וגם את המספר המעורב — ובדקו אם אפשר לצמצם.</div>`,
+mult:`<h3>שבר × מספר שלם</h3><p>כופלים רק את המונה. המכנה נשאר.</p><div class="ex1">${E(`${F(3,5)} × 5 = ${F(15,5)} = 3`)} · ${E(`${F(5,6)} × 5 = ${F(25,6)} = ${M(4,1,6)}`)}</div>
+<h3>מספר מעורב × מספר שלם</h3><p>מפרקים לשלם ולשבר, וכופלים כל אחד:</p><div class="ex1">${E(`${M(1,1,4)} × 3 = (1 × 3) + (${F(1,4)} × 3) = 3 + ${F(3,4)} = ${M(3,3,4)}`)}</div>
+<h3>גורם חסר</h3><div class="ex1">${E(`${F(5,6)} × ? = ${M(4,1,6)}`)} ← ${E(`${M(4,1,6)} = ${F(25,6)}`)} ← ${E(`5 × ? = 25`)} ← ? = 5</div>
+<h3>הרחבה ≠ כפל!</h3><ul><li><b>הרחבה</b> ב-3: ${E(`${F(3,10)} = ${F(9,30)}`)} — כופלים מונה <b>וגם</b> מכנה. הערך <b>לא משתנה</b>.</li><li><b>כפל</b> ב-3: ${E(`${F(3,10)} × 3 = ${F(9,10)}`)} — כופלים רק מונה. המספר גדל <b>פי 3</b>.</li></ul>
+<div class="tip">שאלת "מי קיבל יותר?" — בנימוק כתבו מה קורה לערך בכל פעולה.</div>`,
+div:`<h3>שבר : מספר שלם</h3><ul><li>אם המונה מתחלק — מחלקים את המונה: ${E(`${F(6,7)} : 3 = ${F(2,7)}`)}</li><li>אם לא — כופלים את המכנה (כל חלק נחתך): ${E(`${F(3,4)} : 2 = ${F(3,8)}`)}</li></ul>
+<h3>מספר שלם : שבר — "כמה פעמים נכנס?"</h3><div class="ex1">${E(`3 : ${F(3,4)}`)}: ב-3 שלמים יש 12 רבעים. ${E('12 : 3 = 4')} ← התשובה 4.<br>${E(`3 : ${M(1,1,2)}`)}: ${E(`${M(1,1,2)} = ${F(3,2)}`)}, ${E(`3 = ${F(6,2)}`)} ← ${E('6 : 3 = 2')}</div>
+<h3>מספר מעורב : שלם</h3><p>הופכים לשבר מדומה: ${E(`${M(1,1,2)} : 3 = ${F(3,2)} : 3 = ${F(1,2)}`)}</p>
+<h3>סדר פעולות</h3><ul><li>כפל וחילוק לפני חיבור וחיסור.</li><li>פעולות מאותו סוג — משמאל לימין: ${E(`30 : 6 : 4 = 5 : 4 = ${M(1,1,4)}`)}</li><li>${E(`${F(1,3)} + 6 : 9 = ${F(1,3)} + ${F(2,3)} = 1`)}</li></ul>
+<div class="tip">בבעיות "בלי שארית": כתבו את הכמות עם אותו מכנה כמו הפחית, ובדקו אם המונה מתחלק.</div>`,
+part:`<h3>מציאת הכמות החלקית</h3><div class="ex1">${F(3,4)} מ-20: ${E('20 : 4 = 5')}, ${E('5 × 3 = 15')}. תרגיל כפל מתאים: ${E(`${F(3,4)} × 20 = 15`)}</div>
+<h3>מציאת הכמות הכוללת <span class="xt">הרחבה — לא ברשימה למבחן</span></h3><div class="ex1">${F(2,5)} מהכיתה הם 12 ← ${F(1,5)} הוא 6 ← כל הכיתה ${E('5 × 6 = 30')}</div>
+<h3>מציאת החלק <span class="xt">הרחבה — לא ברשימה למבחן</span></h3><div class="ex1">6 מתוך 24 ← ${E(`${F(6,24)} = ${F(1,4)}`)}</div>
+<h3>בעיות בשלבים</h3><ul><li>"מהנותרים" — קודם מחשבים כמה נשאר.</li><li>"הוציא ${F(2,5)} ונשאר לו..." — נשארו ${F(3,5)}.</li></ul>
+<div class="tip">בסוף — בדקו: האם התשובה הגיונית? חלק תמיד קטן מהשלם.</div>`,
+pct:`<h3>מה זה אחוז?</h3><p>אחוז = חלק מתוך 100. ${E(`35% = ${F(35,100)}`)} — 35 מתוך כל 100.</p>
+<h3>כדאי לזכור</h3><div class="ex1">${E(`50% = ${F(1,2)}`)} · ${E(`25% = ${F(1,4)}`)} · ${E(`75% = ${F(3,4)}`)} · ${E(`20% = ${F(1,5)}`)} · ${E(`10% = ${F(1,10)}`)} · ${E(`1% = ${F(1,100)}`)}</div>
+<h3>אחוז מכמות <span class="xt">הרחבה — לא ברשימה למבחן</span></h3><div class="ex1">20% מ-60 = ${F(1,5)} מ-60 = 12</div>
+<h3>איזה אחוז?</h3><p>כשהשלם אינו 100 — כותבים שבר ומרחיבים למכנה 100.</p><div class="ex1">9 מתוך 20 = ${E(`${F(9,20)} = ${F(45,100)} = 45%`)}</div>
+<h3>ציורים</h3><p>אם הריבוע מחולק ל-20 משבצות ו-7 צבועות: ${E(`${F(7,20)} = ${F(35,100)} = 35%`)}. שימו לב כמה משבצות יש בסך הכול!</p><div class="tip">100% זה הכל. אם 35% צבוע — אז 65% לא צבוע.</div>`,
+poly:`<h3>מהו פאון?</h3><p>פאון הוא גוף שכל הפאות שלו <b>מצולעים</b> — שטוחות, עם צלעות ישרות.</p><ul><li><b>פאונים:</b> מנסרות, פירמידות, תיבה, קובייה.</li><li><b>לא פאונים:</b> גליל, חרוט, כדור — יש להם משטח מעוגל.</li></ul>
+<h3>מושגים</h3><ul><li><b>פאה</b> — משטח שטוח של הגוף.</li><li><b>מקצוע</b> — קו שבו נפגשות שתי פאות.</li><li><b>קודקוד</b> — נקודה שבה נפגשים מקצועות.</li></ul>
+<h3>פירמידה (n = צלעות הבסיס)</h3><div class="ex1">בסיס אחד, והפאות הצדדיות משולשים שנפגשים בקודקוד אחד.<br>פאות = ${E('n + 1')} · קודקודים = ${E('n + 1')} · מקצועות = ${E('2 × n')}<br>פירמידה מרובעת: 5 פאות, 5 קודקודים, 8 מקצועות.</div>
+<h3>מנסרה מול פירמידה</h3><div class="ex1">מנסרה: פאות = ${E('n + 2')}, קודקודים = ${E('2 × n')}, מקצועות = ${E('3 × n')}<br>לכן לגוף עם 5 פאות יכול להיות מנסרה משולשת <b>או</b> פירמידה מרובעת!</div>
+<div class="tip">מונים בסדר: קודם הבסיס (או הבסיסים), אחר כך הצדדים.</div>`,
+prism:`<h3>מהי מנסרה?</h3><ul><li>יש לה <b>שני בסיסים</b> — מצולעים <b>חופפים ומקבילים</b>.</li><li>הפאות הצדדיות (במנסרה ישרה) הן <b>מלבנים</b>.</li><li>השם לפי הבסיס: מנסרה משולשת, מרובעת, משושה...</li></ul>
+<h3>נוסחאות (n = מספר הצלעות של הבסיס)</h3><div class="ex1">קודקודים = ${E('2 × n')} · מקצועות = ${E('3 × n')} · פאות = ${E('n + 2')}<br>משושה: 12 קודקודים, 18 מקצועות, 8 פאות.</div>
+<h3>מלכודות</h3><ul><li><b>מנסרה ששוכבת על הצד היא עדיין מנסרה!</b> חפשו את שני הבסיסים — לפעמים הם בצדדים.</li><li>פירמידה — בסיס אחד. גוף שבסיסיו בגדלים שונים — לא מנסרה. גליל וחרוט — מעוגלים.</li></ul>
+<div class="tip">נימוק טוב: "הגוף אינו מנסרה כי..." + תכונה מדויקת (למשל: "יש לו רק בסיס אחד").</div>`,
+box:`<h3>תיבה</h3><ul><li>מנסרה שהבסיס שלה מלבן — כל 6 הפאות מלבנים.</li><li>6 פאות, 12 מקצועות, 8 קודקודים.</li><li>3 זוגות של פאות חופפות ומקבילות; 4 מקצועות בכל כיוון.</li></ul>
+<h3>קובייה</h3><ul><li>תיבה שכל המקצועות שלה שווים — כל הפאות ריבועים.</li><li>כל קובייה היא תיבה, אבל לא כל תיבה היא קובייה.</li></ul>
+<h3>חישובים</h3><div class="ex1">סכום המקצועות: ${E('4 × (אורך + רוחב + גובה)')} · בקובייה: ${E('12 × מקצוע')}<br>שטח כל הפאות: ${E('2 × (א×ר + א×ג + ר×ג)')}</div>
+<h3>פריסה של קובייה</h3><p>6 ריבועים. אין ריבוע 2×2 שלם, ואין 5 ריבועים בשורה.</p>
+<div class="tip">דמיינו שאתם מקפלים — כל ריבוע צריך להפוך לפאה אחרת.</div>`};
+
+
+/* ================= DAD TEST ================= */
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const nv=(w,n,d)=>d?{h:M(w,n,d),r:[w*d+n,d],mx:w>0}:{h:''+w,r:[w,1],mx:false};
+const tailQ=(r,n,d)=>{const q=Q(r);return q===F(n,d)?'':` = ${q}`};
+function op(x,o,y){const fx=x.r,fy=y.r,fh=v=>v.r[1]===1?''+v.r[0]:F(v.r[0],v.r[1]),s=[];let res;
+ const conv=[x,y].filter(v=>v.mx);if(conv.length)s.push('הופכים מספר מעורב לשבר: '+conv.map(v=>E(`${v.h} = ${F(v.r[0],v.r[1])}`)).join(' , '));
+ if(o==='×'){const n=fx[0]*fy[0],d=fx[1]*fy[1];res=R(n,d);s.push(E(`${fh(x)} × ${fh(y)} = ${F(n,d)}`+tailQ(res,n,d)));s.push('כופלים מונה במונה ומכנה במכנה (אפשר לצמצם בסוף).')}
+ else if(o===':'){const n=fx[0]*fy[1],d=fx[1]*fy[0];res=R(n,d);s.push(E(`${fh(x)} : ${fh(y)} = ${fh(x)} × ${F(fy[1],fy[0])} = ${F(n,d)}`+tailQ(res,n,d)));s.push('בחילוק בשבר כופלים בשבר ההפוך.')}
+ else{const L=lcm(fx[1],fy[1]),a=fx[0]*L/fx[1],b=fy[0]*L/fy[1];res=R(a+b,L);s.push(E(`${fh(x)} + ${fh(y)} = ${F(a,L)} + ${F(b,L)} = ${F(a+b,L)}`+tailQ(res,a+b,L)));s.push(`מביאים למכנה משותף (${L}) ומחברים את המונים.`)}
+ return{it:`${x.h} ${o} ${y.h} = ${B}`,ans:res,sol:s}}
+function assignPts(items){const subs=items.flatMap(i=>i.subs),w=s=>s.txt?2:1,tot=subs.reduce((a,s)=>a+w(s),0),raw=subs.map(s=>w(s)*100/tot),fl=raw.map(Math.floor);const rem=100-fl.reduce((a,b)=>a+b,0);raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([,i])=>fl[i]++);subs.forEach((s,i)=>s.pts=fl[i]);items.forEach(it=>it.pts=it.subs.reduce((a,s)=>a+s.pts,0));return items}
+function DAD(){
+ const X=(t,ins,o)=>Object.assign({kind:'val',t,lv:2,ins,q:ins+eqLine(o.it),hint:''},o);
+ const W=(t,txt,ans,sol,kind='val')=>({kind,t,lv:2,txt,q:txt,ans,sol,hint:''});
+ const g=(ins,subs)=>({grp:true,ins,t:subs[0].t,subs});
+ const i1='השלימו את המספר החסר.';
+ const q1=[[4,8,16],[4,7,21],[2,9,36],[5,7,35],[8,6,12],[10,9,18]].map(([n,d,v])=>{const k=v/d,a=n*k;return X('quot',i1,{it:`${B} : ${v} = ${F(n,d)}`,ans:R(a),sol:[`${F(n,d)} = ${n} : ${d}`,`המכנה ${d} נהיה ${v} — כפלנו ב-${k}. כופלים גם את המונה: ${E(`${n} × ${k} = ${a}`)}`,`בדיקה: ${E(`${a} : ${v} = ${F(a,v)} = ${F(n,d)}`)}`]})});
+ const i2='כתבו &gt;, &lt; או =.';
+ const q2=[[6,7,7,8],[5,3,4,2],[7,3,3,1],[8,5,7,4],[14,6,15,7],[35,7,36,6]].map(([a,b,c,d])=>{const s=cmpR([a,b],[c,d]),sym=s>0?'>':s<0?'<':'=',es=sym==='>'?'&gt;':sym==='<'?'&lt;':'=',Rt=d===1?''+c:`${c} : ${d}`,fd=(n,m)=>m===1?''+n:F(n,m)+(Q(R(n,m))!==F(n,m)?` = ${Q(R(n,m))}`:'');
+  return{kind:'cmp',t:'quot',lv:2,ins:i2,q:i2,L:`${a} : ${b}`,Rt,ans:sym,hint:'',sol:[E(`${a} : ${b} = ${fd(a,b)}`),d===1?`מצד ימין: ${c}`:E(`${c} : ${d} = ${fd(c,d)}`),`לכן: ${E(`${a} : ${b} ${es} ${Rt}`)}`]}});
+ const ex=(t,ins,arr)=>arr.map(([x,o,y])=>X(t,ins,op(x,o,y)));
+ const f=(n,d)=>nv(0,n,d),m=(w,n,d)=>nv(w,n,d),w=n=>nv(n);
+ const q3=ex('mult','פתרו.',[[f(2,3),'×',f(4,5)],[f(3,5),'×',f(7,4)],[f(2,7),'×',f(12,15)],[f(5,9),'×',f(7,12)],[f(8,5),'×',f(7,13)],[m(1,2,3),'×',m(4,5,6)],[m(2,7,8),'×',m(5,2,3)]]);
+ const q4=ex('mult','פתרו.',[[m(4,2,7),'×',w(6)],[m(2,1,7),'×',w(2)],[m(1,1,12),'×',w(3)]]);
+ const q5=[W('part',`בכל שקית ${F(2,3)} מהכדורים אדומים, ${F(1,6)} מהכדורים כחולים, ${F(1,12)} מהכדורים זהב, והשאר כדורים לבנים. אם יש בשקית 3 כדורים לבנים, כמה כדורים יש בה בסך הכול?`,R(36),[`החלק של הלבנים: ${E(`1 − ${F(2,3)} − ${F(1,6)} − ${F(1,12)} = ${F(12,12)} − ${F(8,12)} − ${F(2,12)} − ${F(1,12)} = ${F(1,12)}`)}`,`${F(1,12)} מהכדורים = 3 ← כל הכדורים: ${E('3 × 12 = 36')}`]),
+  W('pct','ליואב יש 2 חולצות אדומות, 3 חולצות שחורות, 7 חולצות לבנות ועוד 8 חולצות ירוקות. כמה אחוזים מהחולצות שלו אדומות? (כתבו מספר בלבד)',10,[`סך הכול: ${E('2 + 3 + 7 + 8 = 20')} חולצות.`,`אדומות: 2 מתוך 20 = ${E(`${F(2,20)} = ${F(10,100)} = 10%`)}`],'num')];
+ const q6=ex('div','פתרו. שימו לב לסימן של כל תרגיל!',[[f(2,8),':',f(2,3)],[f(2,8),'×',f(2,3)],[f(2,8),':',f(3,2)],[f(2,8),'×',f(3,2)],[f(2,8),'×',m(1,1,2)],[f(2,8),'+',m(1,1,2)],[f(2,8),':',w(2)],[f(2,8),'×',f(1,2)],[f(2,8),'×',f(2,1)],[f(2,8),'+',f(1,2)],[f(2,8),'+',w(2)]]);
+ const q7=[W('div',`${F(3,5)} משקית הזיתים חולקו שווה בשווה ל-3 צנצנות. איזה חלק מהשקית יש בכל צנצנת?`,R(1,5),[E(`${F(3,5)} : 3 = ${F(1,5)}`),'מחלקים את המונה: 3 : 3 = 1.']),
+  W('div',`${F(10,15)} משקית הזיתים חולקו שווה בשווה ל-5 צנצנות. איזה חלק מהשקית יש ב-2 צנצנות?`,R(4,15),[`צנצנת אחת: ${E(`${F(10,15)} : 5 = ${F(2,15)}`)}`,`2 צנצנות: ${E(`${F(2,15)} × 2 = ${F(4,15)}`)}`]),
+  W('div',`${F(18,20)} משקית הזיתים חולקו שווה בשווה ל-8 צנצנות, והשאר הלך למרק. איזה חלק מהשקית יש במרק ובצנצנת אחת ביחד?`,R(17,80),[`במרק: ${E(`1 − ${F(18,20)} = ${F(2,20)}`)}`,`בצנצנת אחת: ${E(`${F(18,20)} : 8 = ${F(18,160)} = ${F(9,80)}`)}`,`ביחד: ${E(`${F(2,20)} + ${F(9,80)} = ${F(8,80)} + ${F(9,80)} = ${F(17,80)}`)}`])];
+ const q8=[W('part',`נועה הזמינה 20 חברים ליום ההולדת. ${F(2,5)} מהם היו בנים. כמה בנות הזמינה נועה?`,R(12),[`בנים: ${E(`${F(2,5)} × 20 = 8`)}`,`בנות: ${E('20 − 8 = 12')} (או: ${E(`${F(3,5)} × 20 = 12`)})`]),
+  W('part',`גל קיבל 50 שקלים מסבתא, וזה היה ${F(2,5)} מהסכום שסבתא חילקה. כמה כסף חילקה סבתא?`,R(125),[`${F(2,5)} = 50 ← ${F(1,5)} = ${E('50 : 2 = 25')}`,`כל הסכום: ${E('25 × 5 = 125')} שקלים`]),
+  W('part',`לאורי היו 70 כדורים לבנים, שהיו ${F(5,7)} מכל הכדורים שלו. כמה כדורים היו לאורי?`,R(98),[`${F(5,7)} = 70 ← ${F(1,7)} = ${E('70 : 5 = 14')}`,`כל הכדורים: ${E('14 × 7 = 98')}`]),
+  W('part',`כמה זה ${F(2,3)} מ-24?`,R(16),[E('24 : 3 = 8'),E('8 × 2 = 16')]),
+  W('part',`כמה זה ${F(2,5)} מ-100?`,R(40),[E('100 : 5 = 20'),E('20 × 2 = 40')]),
+  W('part',`יואב אכל 3 מלונים, שהיו ${F(3,7)} מהמלונים במקרר. אחר כך אמא קנתה עוד 5 מלונים. כמה מלונים יש עכשיו במקרר?`,R(9),[`${F(3,7)} = 3 ← ${F(1,7)} = 1 ← בהתחלה היו 7 מלונים.`,`נשארו: ${E('7 − 3 = 4')}, ועוד 5: ${E('4 + 5 = 9')}`])];
+ const q9=[W('part',`אבא הוציא ${F(10,12)} מהכסף שבארנק, ונשארו לו עוד 12 שקלים. כמה כסף היה לו בהתחלה?`,R(72),[`נשאר לו ${E(`1 − ${F(10,12)} = ${F(2,12)}`)} מהכסף.`,`${F(2,12)} = 12 ← ${F(1,12)} = 6 ← כל הכסף: ${E('6 × 12 = 72')} שקלים`]),
+  W('part',`יואב שיחק בטלפון שעה וחצי, וזה היה ${F(6,7)} מכל הזמן הפנוי שלו. כמה זמן פנוי היה לו? (כתבו בדקות)`,R(105),[`שעה וחצי = 90 דקות.`,`${F(6,7)} = 90 ← ${F(1,7)} = ${E('90 : 6 = 15')}`,`כל הזמן: ${E('15 × 7 = 105')} דקות (שעה ו-45 דקות)`]),
+  W('part',`נועה אכלה 3 משולשי פיצה, שהיו ${F(6,72)} מכל המשולשים ביום ההולדת. כמה משולשי פיצה היו בסך הכול?`,R(36),[`${F(6,72)} = ${F(1,12)}`,`${F(1,12)} מהמשולשים = 3 ← כל המשולשים: ${E('3 × 12 = 36')}`])];
+ const q10=ex('div','פתרו.',[[f(3,8),':',f(4,5)],[f(2,6),':',f(12,5)],[f(7,5),':',f(11,5)],[f(12,11),':',f(4,2)],[f(17,12),':',f(1,6)],[f(121,11),':',w(11)],[m(2,1,2),':',f(1,3)],[m(4,1,7),':',w(3)],[m(3,4,7),':',m(2,1,2)],[m(11,1,10),':',m(1,1,3)]]);
+ return assignPts([g('השלימו את המספר החסר (השבר כמנת חילוק).',q1),g(i2,q2),g('כפל שברים — פתרו.',q3),g('כפל מספר מעורב במספר שלם — פתרו.',q4),g('בעיות מילוליות.',q5),g('פתרו. שימו לב לסימן של כל תרגיל!',q6),g('שאלות זיתים.',q7),g('בעיות מילוליות.',q8),g('שבר כחלק מכמות.',q9),g('חילוק שברים — פתרו.',q10)])}
+
+
+/* ================= PARENT REPORT ================= */
+if(!Array.isArray(S.log))S.log=[];
+let DB=null;(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DB=await window.claude.use('db')}catch(e){DB=null}})();
+const toTxt=h=>{const el=document.createElement('div');el.innerHTML=h;el.querySelectorAll('.fr').forEach(f=>{const[a,b]=f.children;f.replaceWith(' '+a.textContent+'/'+b.textContent+' ')});el.querySelectorAll('.blank').forEach(b=>b.replaceWith('__'));el.querySelectorAll('.ex,.mx').forEach(x=>{if(x.parentNode)x.replaceWith('\u2066'+x.textContent.trim()+'\u2069')});return el.textContent.replace(/\s+/g,' ').trim()};
+function yourTxt(q,r){if(empty(q,r))return'—';if(q.kind==='val'){const v=parseVal(r);return v?toTxt(Q(v)):'—'}if(q.kind==='num')return r.v;if(q.kind==='mc')return q.grid?'פריסה '+HEB[r]:toTxt(q.opts[r]);if(q.kind==='cmp')return r;return r.map(i=>q.solid?HEB[i]:toTxt(q.items[i].label)).join(', ')}
+function rightTxt(q){if(q.kind==='mc')return q.grid?'פריסה '+HEB[q.ans]:toTxt(q.opts[q.ans]);if(q.kind==='cmp')return q.ans;return toTxt(ansText(q))}
+function qTxt(q){if(q.kind==='cmp')return toTxt(`${q.ins} ${E(`${q.L} __ ${q.Rt}`)}`);return toTxt(q.txt||q.q)}
+function logSheet(){const d=new Date(),id=d.getTime().toString(36)+Math.random().toString(36).slice(2,6);
+ const rec={id,ts:d.getTime(),date:`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`,tn:TN(SH.topic),d:SH.d,sc:SH.score,subs:SH.items.flatMap((it,qi)=>it.subs.map((q,si)=>{const k=sid(qi,si);return{t:q.t,qn:qi+1,ok:!!SH.res[k],q:qTxt(q),a:yourTxt(q,SH.raw[k]),c:rightTxt(q)}}))};
+ S.log.push(rec);while(S.log.length>60)S.log.shift();save();
+ if(DB){try{DB.collection('results').doc(id).set(rec).catch(()=>{})}catch(e){}}}
+async function allLogs(){const list=[...S.log];if(DB){try{const snap=await Promise.race([DB.collection('results').get(),new Promise((_,j)=>setTimeout(()=>j('t'),10000))]);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&Array.isArray(v.subs)&&!list.some(x=>x.id===v.id))list.push(v)})}catch(e){}}return list.sort((a,b)=>(a.ts||0)-(b.ts||0))}
+const fmtA=x=>/[\u0590-\u05FF]/.test(x||'')?fmt(x):`<span class="ex">${fmt(x)}</span>`;
+const fmt=x=>esc(x==null?'':x).replace(/(\d+)\/(\d+)/g,(m,a,b)=>F(a,b)).replace(/\u2066([^\u2069]*)\u2069/g,'<span class="ex">$1</span>').replace(/^&gt;$|^&lt;$/,m=>m);
+let RF='all',RLOG=[];
+async function report(){app.innerHTML=`<div class="bk"><button class="btn ghost" data-go="home">→ לדף הבית</button><h2>דוח התקדמות להורים</h2></div><div class="card empty">טוען את הנתונים...</div>`;scrollTo(0,0);RLOG=await allLogs();renderReport()}
+function topicStats(){const T={};TKEYS.forEach(t=>T[t]={n:0,c:0});RLOG.forEach(r=>r.subs.forEach(s=>{if(T[s.t]){T[s.t].n++;if(s.ok)T[s.t].c++}}));return T}
+const status=x=>!x.n?['עוד לא תרגל','st0']:x.n>=12&&x.c/x.n>=.85?['שולט בנושא','st3']:x.n>=5&&x.c/x.n<.6?['צריך חיזוק','st1']:['בתהליך','st2'];
+function renderReport(){const T=topicStats(),subs=RLOG.flatMap(r=>r.subs.map(s=>Object.assign({date:r.date,tn:r.tn},s))),n=subs.length,c=subs.filter(s=>s.ok).length,wrong=subs.filter(s=>!s.ok&&(RF==='all'||s.t===RF));
+ if(!RLOG.length){app.innerHTML=`<div class="bk"><button class="btn ghost" data-go="home">→ לדף הבית</button><h2>דוח התקדמות להורים</h2></div><div class="card empty">עוד אין דפים בדוקים. הדוח מתמלא מכל דף שהתלמיד מגיש מעכשיו.</div>`;return}
+ const avg=Math.round(RLOG.reduce((a,r)=>a+(+r.sc||0),0)/RLOG.length);
+ app.innerHTML=`<div class="bk"><button class="btn ghost" data-go="home">→ לדף הבית</button><h2>דוח התקדמות</h2><button class="btn" data-act="copyrep">העתקת סיכום</button></div>
+ <div class="kpis"><div class="card"><b>${RLOG.length}</b><span>דפים הוגשו</span></div><div class="card"><b>${n}</b><span>סעיפים נפתרו</span></div><div class="card"><b>${n?Math.round(100*c/n):0}%</b><span>נכונים</span></div><div class="card"><b>${avg}</b><span>ציון ממוצע</span></div></div>
+ <h2 class="sec">לפי נושא</h2><div class="card">${TKEYS.map(t=>{const x=T[t],p=x.n?Math.round(100*x.c/x.n):0,[sl,sc]=status(x);return`<div class="trow"><div class="th"><b>${TOP[t][0]}</b><span class="pill ${sc}">${sl}</span></div><div class="rb"><i style="width:${p}%"></i></div><div class="tn">${x.n} סעיפים · ${x.c} נכון · <span class="${x.n-x.c?'bad':''}">${x.n-x.c} טעויות</span>${x.n?` · ${p}% הצלחה`:''}</div></div>`}).join('')}<p class="small">"שולט בנושא" = לפחות 12 סעיפים ו-85% הצלחה. "צריך חיזוק" = פחות מ-60% הצלחה.</p></div>
+ <h2 class="sec">הדפים שהוגשו</h2><div class="card hist">${RLOG.slice().reverse().map(r=>{const w=r.subs.filter(s=>!s.ok).length;return`<div class="hrow"><span>${esc(r.date)}</span><span>${esc(r.tn)}${r.d?' · '+DN[r.d]:''} · ${r.subs.length} סעיפים, ${w} טעויות</span><b>${esc(r.sc)}</b></div>`}).join('')}</div>
+ <div class="bk" style="margin-top:26px"><h2>כל הטעויות (${wrong.length})</h2><select id="rf" aria-label="סינון לפי נושא"><option value="all">כל הנושאים</option>${TKEYS.map(t=>`<option value="${t}" ${RF===t?'selected':''}>${TOP[t][0]} (${T[t].n-T[t].c})</option>`).join('')}</select></div>
+ <div class="card">${wrong.length?wrong.slice().reverse().map(s=>`<div class="mrow"><div class="mq"><span class="tag">${TOP[s.t]?TOP[s.t][0]:''}</span> ${fmt(s.q)}</div><div class="ma"><span>התשובה שניתנה: <b class="bad">${fmtA(s.a)}</b></span><span>התשובה הנכונה: <b class="good">${fmtA(s.c)}</b></span><small>${esc(s.date)} · ${esc(s.tn)} · שאלה ${s.qn}</small></div></div>`).join(''):'<p class="empty">אין טעויות בנושא הזה.</p>'}</div>`}
+function repText(){const T=topicStats(),subs=RLOG.flatMap(r=>r.subs),n=subs.length,c=subs.filter(s=>s.ok).length;let t=`דוח התקדמות במתמטיקה — ${S.name}\nדפים: ${RLOG.length}, סעיפים: ${n}, נכונים: ${n?Math.round(100*c/n):0}%\n\nלפי נושא:\n`;
+ TKEYS.forEach(k=>{const x=T[k];t+=`• ${TOP[k][0]}: ${x.n} סעיפים, ${x.n-x.c} טעויות${x.n?` (${Math.round(100*x.c/x.n)}% הצלחה)`:''} — ${status(x)[0]}\n`});
+ t+='\nטעויות:\n';RLOG.forEach(r=>r.subs.filter(s=>!s.ok).forEach(s=>{t+=`• [${TOP[s.t]?TOP[s.t][0]:''}] ${s.q} | ענה: ${s.a} | נכון: ${s.c}\n`}));return t}
+
+/* ================= HOME ================= */
+function home(){hdr();
+ app.innerHTML=`<section class="card dadc"><div><h2>מבחן מסכם</h2><p>10 שאלות, 57 סעיפים: שבר כמנת חילוק, השוואות, כפל וחילוק שברים, בעיות מילוליות ושבר כחלק מכמות. הבדיקה רק אחרי ההגשה.</p></div><button class="btn pri" data-sheet="dad">להתחיל</button></section><section class="card start"><h2>דף עבודה חדש</h2>
+ <div class="fld"><span class="lab">רמה</span><div class="seg" role="group" aria-label="רמה">${[1,2,3].map(d=>`<button data-d="${d}" aria-pressed="${S.d===d}">${DN[d]}</button>`).join('')}</div></div>
+ <div class="fld"><label class="lab" for="tsel">נושא</label><select id="tsel">${[['all','כל החומר למבחן (11 שאלות)'],...TKEYS.map(t=>[t,TOP[t][0]+' (6 שאלות)']),['focus','ממוקד: מה שהיה קשה במבחן הקודם']].map(([v,l])=>`<option value="${v}" ${S.topic===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <label class="chk"><input type="checkbox" id="ext" ${S.ext?'checked':''}> לכלול שאלות הרחבה — חומר מהספר שלא מופיע ברשימה של המורות</label>
+ <div class="acts"><button class="btn pri" data-act="new">להתחיל דף חדש</button>${S.cur&&!S.cur.done?'<button class="btn" data-act="resume">להמשיך את הדף שהתחלת</button>':''}${S.mist.length?`<button class="btn ghost" data-act="mist">דף הטעויות שלי (${S.mist.length})</button>`:''}<button class="btn ghost" data-act="rep">דוח התקדמות להורים</button></div>
+ <p class="small">קל — תרגילים בסיסיים · בינוני — בעיקר בסיסי, ומעט שאלות ברמת מופת · קשה — רוב השאלות ברמת מבחני מופת. התשובות והציון מופיעים רק אחרי ההגשה.</p></section>
+ ${S.hist.length?`<h2 class="sec">הדפים האחרונים</h2><div class="card hist">${S.hist.slice(-6).reverse().map(h=>`<div class="hrow"><span>${esc(h.date)}</span><span>${esc(h.tn)} · ${DN[h.d]||''}</span><b>${h.sc}</b></div>`).join('')}</div>`:''}
+ <h2 class="sec">הנושאים למבחן</h2><div class="topics">${TKEYS.map(t=>{const s=st(t),p=s.t?Math.round(100*s.c/s.t):0;return`<div class="card tp"><h3>${TOP[t][0]}</h3><p>${TOP[t][1]}</p><div class="bar"><i style="width:${p}%"></i></div><small>${s.t?`${s.c} מתוך ${s.t} סעיפים נכונים`:'עוד לא תרגלנו'}</small><div class="row"><button class="btn ghost" data-go="learn:${t}">לימוד</button><button class="btn pri" data-sheet="${t}">דף בנושא</button></div></div>`}).join('')}</div>
+ <p class="note">השם בראש הדף: <span class="namebox"><input id="nm" value="${esc(S.name)}" aria-label="שם"><button class="btn ghost" data-act="nm">שמירה</button></span> · ההתקדמות נשמרת בדפדפן הזה בלבד.</p>`;scrollTo(0,0)}
+
+function learn(t){app.innerHTML=`<div class="bk"><button class="btn ghost" data-go="home">→ חזרה</button><h2>${TOP[t][0]} — לימוד</h2></div><div class="card learn">${LEARN[t]}</div><div class="acts"><button class="btn pri" data-sheet="${t}">דף תרגול בנושא (${DN[S.d]})</button></div>`;scrollTo(0,0)}
+
+/* ================= SHEET ================= */
+let SH=null;
+function startSheet(topic){const items=topic==='dad'?DAD():buildSheet(topic,S.d,S.ext,S.mist);if(!items.length){home();return}SH={items,topic,d:topic==='focus'?3:topic==='dad'?0:S.d,raw:{},done:false};S.cur=SH;save();renderSheet();scrollTo(0,0)}
+const sid=(qi,si)=>`a${qi}_${si}`;
+function inp(q,id){const r=SH.raw[id]||{},dis=SH.done?'disabled':'';
+ if(q.kind==='val')return`<span class="mi"><input id="${id}w" class="iw" inputmode="numeric" aria-label="שלם" value="${esc(r.w||'')}" ${dis}><span class="fi"><input id="${id}n" inputmode="numeric" aria-label="מונה" value="${esc(r.n||'')}" ${dis}><input id="${id}d" inputmode="numeric" aria-label="מכנה" value="${esc(r.d||'')}" ${dis}></span></span>`;
+ return`<input id="${id}v" class="iv" inputmode="numeric" aria-label="תשובה" value="${esc(r.v||'')}" ${dis}>`}
+function cmpItem(q,id){const v=SH.raw[id]||'',dis=SH.done?'disabled':'';return`<span class="ex">${q.L} <select id="${id}c" class="cs" aria-label="סימן" ${dis}><option value=""></option>${['<','=','>'].map(c=>`<option value="${c}" ${v===c?'selected':''}>${c==='<'?'&lt;':c==='>'?'&gt;':'='}</option>`).join('')}</select> ${q.Rt}</span>`}
+function lineItem(q,id){return q.kind==='cmp'?cmpItem(q,id):E(q.it.replace(B,inp(q,id)))}
+function markHTML(q,id){if(!SH.done)return'';const ok=SH.res[id];return ok?'<span class="mk">✓</span>':`<span class="mk">✗</span><span class="fix">${ansText(q)}</span>`}
+function ansText(q){if(q.kind==='val')return Q(q.ans);if(q.kind==='num')return''+q.ans;if(q.kind==='mc')return q.grid?`פריסה ${HEB[q.ans]}`:`${HEB[q.ans]}`;if(q.kind==='cmp')return E(`${q.L} ${q.ans==='>'?'&gt;':q.ans==='<'?'&lt;':'='} ${q.Rt}`);return q.ans.map(i=>q.solid?HEB[i]:q.items[i].label).join(' , ')}
+const solBody=q=>`<ol>${q.sol.map(s=>`<li>${s}</li>`).join('')}</ol><p><b>התשובה:</b> ${q.kind==='mc'?q.opts[q.ans]:ansText(q)}</p>`;
+function single(q,qi){const id=sid(qi,0),done=SH.done,raw=SH.raw[id];let h='';
+ if(q.it||q.kind==='cmp')h=`<p class="ins">${q.ins}</p><div class="eqn">${lineItem(q,id)} ${markHTML(q,id)}</div>`;
+ else{h=`<div class="qt">${q.q}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}`;
+  if(q.kind==='val'||q.kind==='num')h+=`<div class="ansl">תשובה: ${inp(q,id)} ${markHTML(q,id)}</div>`;
+  else if(q.kind==='mc')h+=`<div class="opts" ${q.grid?'style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"':''}>${q.opts.map((o,i)=>{const c=done?(i===q.ans?'ok':i===raw?'no':''):'';return`<button class="opt ${c}" data-mc="${id}" data-i="${i}" aria-pressed="${raw===i}"><span class="bul">${HEB[i]}</span><span>${o}</span></button>`}).join('')}</div><div class="ansl">${markHTML(q,id)}</div>`;
+  else if(q.kind==='multi'){const sel=raw||[];h+=`<div class="${q.solid?'sols':'opts'}">${q.items.map((it,i)=>{const a=q.ans.includes(i),s=sel.includes(i),c=done?(a&&s?'ok':a?'miss':s?'no':''):'';return q.solid?`<button class="sol ${c}" data-mu="${id}" data-i="${i}" aria-pressed="${s}"><b>${HEB[i]}</b>${it.svg}</button>`:`<button class="opt ${c}" data-mu="${id}" data-i="${i}" aria-pressed="${s}"><span class="bul">${HEB[i]}</span><span>${it.label}</span></button>`}).join('')}</div><div class="ansl">${markHTML(q,id)}</div>`}}
+ if(done)h+=`<details class="pf" ${SH.res[id]?'':'open'}><summary>פתרון מלא</summary><div class="steps">${solBody(q)}</div></details>`;
+ return h}
+function group(it,qi){const done=SH.done;let h=`<p class="ins">${it.ins}</p><div class="subs">${it.subs.map((q,si)=>{const id=sid(qi,si);return q.txt?`<div class="sub w"><span class="lt">${HEB[si]}</span><div><div class="wq">${q.txt}</div><div class="ansl">תשובה: ${inp(q,id)} ${markHTML(q,id)}</div></div></div>`:`<div class="sub"><span class="lt">${HEB[si]}</span>${lineItem(q,id)} ${markHTML(q,id)}</div>`}).join('')}</div>`;
+ if(done){const anyWrong=it.subs.some((q,si)=>!SH.res[sid(qi,si)]);h+=`<details class="pf" ${anyWrong?'open':''}><summary>פתרונות</summary><div class="steps">${it.subs.map((q,si)=>`<p><b>${HEB[si]}.</b></p><ol>${q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>`).join('')}</div></details>`}
+ return h}
+const COMM=s=>s>=95?'מצוין! המשך כך!':s>=85?'כל הכבוד!':s>=70?'יפה! עוד קצת תרגול':s>=50?'כדאי לחזור על הטעויות':'נתרגל עוד — אפשר!';
+function renderSheet(){const sh=SH,done=sh.done;
+ const head=`<div class="ph"><div><div class="pt">דף תרגול במתמטיקה — שכבת ו׳</div><div class="ps">${sh.topic==='all'?'השבר כמנת חילוק, כפל וחילוק שברים, שבר כחלק מכמות, אחוזים, פאונים ומנסרות':TN(sh.topic)}</div></div>${done?`<div class="grade"><span>${sh.score}</span><i>${COMM(sh.score)}</i></div>`:''}</div>
+ <div class="pline"><span>שם: <u>${esc(S.name)}</u></span><span>${sh.topic==='dad'?'נכתב על ידי: <u>אבא</u>':`רמה: <u>${DN[sh.d]}</u>`}</span><span>מספר שאלות: <u>${sh.items.length}</u></span></div>`;
+ const body=sh.items.map((it,qi)=>{const lost=done?it.subs.reduce((a,q,si)=>a+(sh.res[sid(qi,si)]?0:q.pts),0):0;return`<section class="q"><h3>שאלה ${qi+1}: <span>(${it.pts} נק')</span>${lost?`<em class="pen">−${lost}</em>`:''}</h3>${it.grp?group(it,qi):single(it.subs[0],qi)}</section>`}).join('');
+ app.innerHTML=`<div class="bk"><button class="btn ghost" data-go="home">→ לדף הבית</button></div><article class="paper">${head}${body}
+ <div class="pend">${done?`<div class="acts" style="justify-content:center"><button class="btn pri" data-act="again">דף חדש באותה רמה</button>${S.mist.length?`<button class="btn" data-act="mist">דף הטעויות שלי (${S.mist.length})</button>`:''}<button class="btn ghost" data-go="home">לדף הבית</button></div>`:`<div id="warn"></div><button class="btn pri" data-act="submit">הגשה ובדיקה</button>`}</div>
+ <p class="foot">בהצלחה! ${HEART}<br>לא לשכוח לבדוק</p></article>`}
+
+/* ---- answers ---- */
+function readRaw(q,id){if(q.kind==='val')return{w:byId(id+'w').value.trim(),n:byId(id+'n').value.trim(),d:byId(id+'d').value.trim()};if(q.kind==='num')return{v:byId(id+'v').value.trim()};if(q.kind==='cmp')return byId(id+'c').value||null;return SH.raw[id]}
+function parseVal(r){if(!r)return null;const isI=s=>/^\d+$/.test(s);const w=r.w===''?0:(isI(r.w)?+r.w:NaN);if(Number.isNaN(w))return null;if(r.n===''&&r.d==='')return r.w===''?null:R(w,1);if(!isI(r.n)||!isI(r.d)||+r.d===0)return null;return R(w*(+r.d)+(+r.n),+r.d)}
+function empty(q,raw){if(q.kind==='val')return parseVal(raw)===null;if(q.kind==='num')return!raw||raw.v==='';if(q.kind==='multi')return!raw||!raw.length;return raw===null||raw===undefined}
+function grade(q,raw){if(q.kind==='val'){const v=parseVal(raw);return!!v&&eq(v,q.ans)}if(q.kind==='num')return!!raw&&raw.v!==''&&Number(raw.v.replace(',','.'))===q.ans;if(q.kind==='multi'){const a=[...(raw||[])].sort(),b=[...q.ans].sort();return a.length===b.length&&a.every((x,i)=>x===b[i])}return raw===q.ans}
+function readAll(){SH.items.forEach((it,qi)=>it.subs.forEach((q,si)=>{const id=sid(qi,si);if(['val','num','cmp'].includes(q.kind)&&byId(id+(q.kind==='val'?'w':q.kind==='num'?'v':'c')))SH.raw[id]=readRaw(q,id)}))}
+const qkey=q=>(q.q||'')+'|'+(q.it||'')+'|'+(q.L||'')+(q.Rt||'')+'|'+JSON.stringify(q.ans);
+let warned=false;
+function submit(){readAll();const blanks=SH.items.reduce((a,it,qi)=>a+it.subs.filter((q,si)=>empty(q,SH.raw[sid(qi,si)])).length,0);
+ if(blanks&&!warned){warned=true;byId('warn').textContent=`נשארו ${blanks} סעיפים בלי תשובה. אפשר לחזור ולהשלים, או ללחוץ שוב על "הגשה" כדי להגיש בכל זאת.`;return}
+ warned=false;SH.res={};let sc=0;const keys=new Set(S.mist.map(qkey));
+ SH.items.forEach((it,qi)=>it.subs.forEach((q,si)=>{const id=sid(qi,si),ok=grade(q,SH.raw[id]);SH.res[id]=ok;if(ok)sc+=q.pts;const s=st(q.t);s.t++;if(ok)s.c++;
+  const k=qkey(q);if(ok&&SH.topic==='mist')S.mist=S.mist.filter(m=>qkey(m)!==k);if(!ok&&!keys.has(k)){const c=Object.assign({},q);delete c.pts;S.mist.push(c);keys.add(k)}}));
+ while(S.mist.length>30)S.mist.shift();
+ SH.done=true;SH.score=sc;S.pts+=sc;const d=new Date();S.hist.push({date:`${d.getDate()}/${d.getMonth()+1}`,tn:TN(SH.topic),d:SH.d,sc});if(S.hist.length>30)S.hist.shift();S.cur=null;save();logSheet();hdr();renderSheet();scrollTo(0,0)}
+
+/* ---- events ---- */
+let tmr=null;const persist=()=>{clearTimeout(tmr);tmr=setTimeout(save,400)};
+function go(g){warned=false;if(g==='home')return home();const[a,b]=g.split(':');if(a==='learn')return learn(b)}
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.go)return go(d.go);
+ if(d.d){S.d=+d.d;save();document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(d.sheet){warned=false;return startSheet(d.sheet)}
+ if(d.mc){if(SH.done)return;SH.raw[d.mc]=+d.i;document.querySelectorAll(`[data-mc="${d.mc}"]`).forEach(b=>b.setAttribute('aria-pressed',b===t));persist();return}
+ if(d.mu){if(SH.done)return;const arr=SH.raw[d.mu]||(SH.raw[d.mu]=[]),i=+d.i,k=arr.indexOf(i);if(k>=0)arr.splice(k,1);else arr.push(i);t.setAttribute('aria-pressed',k<0);persist();return}
+ const a=d.act;
+ if(a==='new'){S.topic=byId('tsel').value;S.ext=byId('ext').checked;save();warned=false;startSheet(S.topic)}
+ else if(a==='resume'){SH=S.cur;renderSheet();scrollTo(0,0)}
+ else if(a==='mist'){warned=false;startSheet('mist')}
+ else if(a==='again'){warned=false;startSheet(SH.topic==='mist'?'all':SH.topic)}
+ else if(a==='submit')submit();
+ else if(a==='rep')report();
+ else if(a==='copyrep'){const tx=repText();const done=()=>{t.textContent='הועתק ✓';setTimeout(()=>t.textContent='העתקת סיכום',2000)};try{navigator.clipboard.writeText(tx).then(done,()=>showTx(tx))}catch(err){showTx(tx)}}
+ else if(a==='nm'){const v=byId('nm').value.trim();if(v){S.name=v.slice(0,20);save();hdr()}}});
+const onIn=e=>{if(!SH||SH.done)return;const m=(e.target.id||'').match(/^(a(\d+)_(\d+))[wndvc]$/);if(!m)return;const q=SH.items[+m[2]].subs[+m[3]];SH.raw[m[1]]=readRaw(q,m[1]);persist()};
+app.addEventListener('input',onIn);app.addEventListener('change',e=>{if(e.target.id==='rf'){RF=e.target.value;renderReport()}});
+function showTx(tx){if(byId('txo'))return;app.insertAdjacentHTML('afterbegin','<textarea id="txo" class="card" style="width:100%;min-height:200px;font:14px Rubik" readonly></textarea>');byId('txo').value=tx;byId('txo').select()}
+app.addEventListener('change',onIn);
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.id!=='nm'){e.preventDefault();const all=[...document.querySelectorAll('.paper input:not(:disabled)')],i=all.indexOf(e.target);if(all[i+1])all[i+1].focus()}});
+home();
+
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<a href="../index.html" aria-label="חזרה לכל האפליקציות" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1e1b3a;color:#fff;border-radius:999px;padding:10px 16px;font:600 14px system-ui;text-decoration:none;box-shadow:0 4px 12px #0004">⌂ כל האפליקציות</a>
+</body>
+</html>

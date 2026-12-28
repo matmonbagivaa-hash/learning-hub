@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ממלכת השברים</title>
+<meta name="claude:search" content="משחק תרגול שברים בעברית לכיתה ד: השוואה ל-1, שברים מדומים ומספרים מעורבים בשלוש רמות קושי. בוחרים חיה, אוספים מטבעות וקונים לה אביזרים.">
+<style>
+:root{--bg:#eef7ff;--card:#fff;--ink:#24304a;--main:#5b54d6;--ok:#178a4c;--no:#c2413b;--soft:#e8e6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif;font-size:18px}
+main{max-width:520px;margin:auto;padding:12px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 3px 12px #0001;text-align:center}
+h1,h2{margin:6px 0}
+button{font:inherit;border:0;border-radius:14px;padding:12px 14px;background:var(--soft);color:var(--ink);cursor:pointer}
+button.big{background:var(--main);color:#fff;font-weight:700;width:100%;margin-top:8px}
+button.sel{outline:4px solid var(--main)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.av{font-size:44px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;font-weight:700}
+.f{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;min-width:1.3em}
+.f i{font-style:normal;padding:0 5px}.f i+i{border-top:3px solid currentColor}
+.q{font-size:30px;margin:14px 0}
+input{font:inherit;font-size:24px;width:66px;text-align:center;border:3px solid var(--soft);border-radius:12px;padding:6px}
+.ans{direction:ltr;display:flex;justify-content:center;align-items:center;gap:10px}
+.stack{display:flex;flex-direction:column;gap:4px;align-items:center}.stack hr{width:76px;border:2px solid var(--ink);margin:0}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.pies{direction:ltr;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px}
+.pie{width:56px;height:56px;border-radius:50%;border:3px solid var(--main)}
+.slot{min-width:60px;min-height:66px;border:3px dashed var(--main);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.chip{direction:ltr;font-size:20px;min-width:64px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const AV=['🐼','🦓','🐵','🐶','🦁','🐨'],ITEMS=[['🎩',15],['🕶️',20],['🎀',25],['⚽',30],['👑',60],['🚀',100]];
+const TOPICS={cmp:'גדול, קטן או שווה ל-1',kind:'איזה סוג שבר?',toMixed:'ממדומה למעורב',toImp:'ממעורב למדומה',line:'📏 סדרו מהגדול לקטן',all:'🏆 בוחן מסכם'};
+const LV=['קל','בינוני','קשה'];
+let S={av:0,coins:0,owned:[],wear:null,lv:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('frac4')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('frac4',JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=(n,d)=>`<span class="m"><span class="f"><i>${n}</i><i>${d}</i></span></span>`;
+const M=(w,n,d)=>`<span class="m"><span>${w}</span>${F(n,d)}</span>`;
+const den=l=>l==0?R(2,6):l==1?R(3,10):R(6,12);
+function pies(n,d){if(n>40)return'';let h='';for(let left=n;left>0;left-=d){const p=Math.min(left,d)/d*360;let lines=`repeating-conic-gradient(var(--main) 0 4deg,#0000 4deg ${360/d}deg)`;h+=`<div class="pie" style="background:${lines},conic-gradient(#ffb84d ${p}deg,#fff 0)"></div>`}return`<div class="pies">${h}</div>`}
+
+function make(t,l){
+ if(t=='all')t=pick(['cmp','kind','toMixed','toImp','line']);
+ if(t=='line')return makeLine(l);
+ const d=den(l);
+ if(t=='cmp'){
+  const r=R(0,2),w=l?R(1,3):0;let n=r==0?R(1,d-1):r==1?d:R(d+1,d*(l+2)-1),shown=F(n,d),v=n/d;
+  if(l==2&&Math.random()<.4){const k=R(1,d-1);shown=M(w,k,d);n=w*d+k;v=n/d}
+  const c=v<1?0:v==1?1:2;
+  return{text:'השבר גדול, קטן או שווה ל-1?',show:shown,opts:['קטן מ-1','שווה ל-1','גדול מ-1'],c,why:`שלם אחד הוא ${F(d,d)}. כאן יש ${F(n,d)}, ולכן ${['קטן מ-1','שווה ל-1','גדול מ-1'][c]}.`,pie:[n,d]}}
+ if(t=='kind'){
+  const c=R(0,2),n=c==0?R(1,d-1):c==1?(l&&Math.random()<.35?d:R(d+1,d*3)):R(1,d-1),w=R(1,l+2);
+  return{text:'איזה סוג זה?',show:c==2?M(w,n,d):F(n,d),opts:['שבר אמיתי (קטן מ-1)','שבר מדומה (בלי שלמים, 1 ומעלה)','מספר מעורב (שלמים ושבר)'],c,
+   why:['המונה קטן מהמכנה, ולכן זה שבר אמיתי.','אין שלמים, והמונה גדול מהמכנה או שווה לו: שבר מדומה.','יש שלמים וגם שבר: מספר מעורב.'][c],pie:[c==2?w*d+n:n,d]}}
+ const w=l==0?R(1,3):l==1?R(2,6):R(4,9);
+ if(t=='toMixed'){
+  const k=(l==2&&Math.random()<.2)?0:R(1,d-1),n=w*d+k;
+  return{text:'כתבו כמספר מעורב'+(l==2?' (אם יוצא מספר שלם, מלאו רק את השלמים)':''),show:F(n,d),type:'mixed',w,n:k,d,why:`${d} נכנס ב-${n} בדיוק ${w} פעמים${k?` ונשאר ${k}`:''}. התשובה: ${k?M(w,k,d):w}`,hint:`כמה פעמים ${d} נכנס ב-${n}? מה נשאר?`,pie:[n,d]}}
+ const k=R(1,d-1),n=w*d+k;
+ if(l==2&&Math.random()<.3)return{text:'איזה מספר חסר במקום סימן השאלה?',show:`${M('?',k,d)} <span class="m">=</span> ${F(n,d)}`,type:'one',v:w,why:`${n}−${k}=${n-k}, ו-${n-k} חלקי ${d} זה ${w}.`,hint:'הורידו מהמונה את החלק שנשאר, ואז חלקו במכנה.',pie:[n,d]};
+ return{text:'כתבו כשבר מדומה',show:M(w,k,d),type:'imp',n,d,why:`${w}×${d}+${k}=${n}, והמכנה נשאר ${d}: ${F(n,d)}`,hint:`כפלו את השלמים במכנה (${w}×${d}) והוסיפו את המונה.`,pie:[n,d]}
+}
+
+function makeLine(l){
+ const max=l==0?1:2,d=l==0?R(5,8):l==1?R(4,6):pick([6,8]),count=l==0?3:4,ks=[];
+ while(ks.length<count){const k=R(1,max*d-1);if(!ks.includes(k))ks.push(k)}
+ const items=ks.map(k=>{let n=k,m=d;if(l==2){let a=k,b=d;while(b)[a,b]=[b,a%b];n=k/a;m=d/a}
+  return{k,h:m==1?`<span class="m">${n}</span>`:n>m&&Math.random()<.5?M(Math.floor(n/m),n%m,m):F(n,m)}});
+ const sorted=[...items].sort((a,b)=>b.k-a.k);
+ return{type:'line',text:'סדרו את השברים מהגדול לקטן',show:'',items,order:[],
+  hint:l==2?`הפכו את כולם למכנה ${d}, ואז השוו מונים.`:'כשהמכנה זהה, מונה גדול יותר הוא שבר גדול יותר.',
+  why:'הסדר הנכון:'+rowHtml(sorted.map(x=>x.h)),pie:[0,1]}
+}
+const rowHtml=a=>`<div class="ans" style="gap:6px;margin:10px 0">${a.join('<b>&gt;</b>')}</div>`;
+function drawLine(){
+ const slots=Q.items.map((_,i)=>`<span class="slot">${Q.order[i]!=null?Q.items[Q.order[i]].h:''}</span>`);
+ document.getElementById('board').innerHTML=`<p>לחצו על השברים לפי הסדר: הגדול ביותר ראשון</p><div class="row">${Q.items.map((x,j)=>`<button class="chip" data-i="${j}" ${Q.order.includes(j)?'disabled style="opacity:.3"':''}>${x.h}</button>`).join('')}</div>${rowHtml(slots)}<button id="clr">↩️ ניקוי</button><button class="big" id="go">בדיקה</button>`;
+ btn('.chip',j=>{Q.order.push(j);drawLine()});
+ document.getElementById('clr').onclick=()=>{Q.order=[];drawLine()};
+ document.getElementById('go').onclick=()=>{if(Q.order.length<Q.items.length){document.getElementById('fb').textContent='סדרו את כל השברים 🙂';return}
+  check(Q.order.every((j,i)=>!i||Q.items[Q.order[i-1]].k>Q.items[j].k))}
+}
+const avatar=()=>AV[S.av]+(S.wear!=null?ITEMS[S.wear][0]:'');
+const top_=()=>`<div class="bar"><span class="av">${avatar()}</span><span>🪙 ${S.coins}</span></div>`;
+function btn(sel,fn){app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(+b.dataset.i,b.dataset.i,b))}
+
+function home(){G=null;app.innerHTML=top_()+`<div class="card"><h1>ממלכת השברים</h1><div>בחרו חבר למסע</div><div class="row">${AV.map((a,i)=>`<button class="av av_ ${i==S.av?'sel':''}" data-i="${i}">${a}</button>`).join('')}</div></div>
+<div class="card"><div>רמת קושי</div><div class="row">${LV.map((x,i)=>`<button class="lv ${i==S.lv?'sel':''}" data-i="${i}">${x} · ${i+1}🪙</button>`).join('')}</div></div>
+<div class="card">${Object.entries(TOPICS).map(([k,v])=>`<button class="big t" data-i="${k}">${v}</button>`).join('')}</div>
+<div class="row"><button id="learn">📖 איך עושים?</button><button id="shop">🛍️ חנות</button></div>`;
+ btn('.av_',i=>{S.av=i;save();home()});btn('.lv',i=>{S.lv=i;save();home()});btn('.t',(_,k)=>{G={t:k,i:0,score:0,earned:0};next()});
+ document.getElementById('learn').onclick=learn;document.getElementById('shop').onclick=shop}
+
+function learn(){app.innerHTML=top_()+`<div class="card"><h2>השוואה ל-1</h2><p>${F(2,5)} קטן מ-1 · ${F(5,5)} שווה ל-1 · ${F(7,5)} גדול מ-1</p>${pies(7,5)}</div>
+<div class="card"><h2>ממדומה למעורב</h2><p>${F(11,4)} : 4 נכנס ב-11 פעמיים ונשאר 3, ולכן ${M(2,3,4)}</p>${pies(11,4)}</div>
+<div class="card"><h2>ממעורב למדומה</h2><p>${M(3,1,5)} : כופלים 3×5, מוסיפים 1, ומקבלים ${F(16,5)}</p></div><div class="card"><h2>מסדרים לפי גודל</h2><p>כשהמכנה זהה, משווים מונים. כשהמכנים שונים, הופכים קודם למכנה זהה:</p>${rowHtml([F(7,8),F(3,4),F(1,2)])}<p>${F(3,4)} = ${F(6,8)} · ${F(1,2)} = ${F(4,8)}</p></div><button class="big" id="h">חזרה</button>`;document.getElementById('h').onclick=home}
+
+function shop(){app.innerHTML=top_()+`<div class="card"><h2>חנות</h2><div class="grid">${ITEMS.map(([e,p],i)=>`<button data-i="${i}" class="it ${S.wear==i?'sel':''}"><div class="av">${e}</div>${S.owned.includes(i)?(S.wear==i?'בשימוש':'שלי'):'🪙 '+p}</button>`).join('')}</div><p id="msg"></p></div><button class="big" id="h">חזרה</button>`;
+ btn('.it',i=>{if(S.owned.includes(i))S.wear=S.wear==i?null:i;else if(S.coins>=ITEMS[i][1]){S.coins-=ITEMS[i][1];S.owned.push(i);S.wear=i}else{document.getElementById('msg').textContent='עוד קצת מטבעות ותוכלו לקנות!';return}save();shop()});
+ document.getElementById('h').onclick=home}
+
+let G=null,Q;
+function next(){if(G.i==10)return end();Q=make(G.t,S.lv);Q.tries=0;G.i++;draw()}
+function draw(){
+ const inp=id=>`<input id="${id}" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="${{iw:'שלמים',in:'מונה',id:'מכנה'}[id]}">`;
+ let a=Q.type=='line'?'<div id="board"></div>':Q.opts?`<div class="stack">${Q.opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div>`
+  :`<div class="ans">${Q.type!='imp'?inp('iw'):''}${Q.type!='one'?`<div class="stack">${inp('in')}<hr>${inp('id')}</div>`:''}</div><button class="big" id="go">בדיקה</button>`;
+ app.innerHTML=top_()+`<div class="card"><small>שאלה ${G.i} מתוך 10 · ${LV[S.lv]}</small><div>${Q.text}</div><div class="q">${Q.show}</div>${a}<div id="fb"></div></div><button id="h">🏠 יציאה</button>`;
+ document.getElementById('h').onclick=home;
+ btn('.op',(i,_,b)=>check(i==Q.c,b));
+ if(Q.type=='line')return drawLine();
+ const go=document.getElementById('go');if(go){go.onclick=()=>{const g=id=>{const e=document.getElementById(id);return e&&e.value.trim()!==''?Number(e.value):null};const w=g('iw'),n=g('in'),d=g('id');
+  if(w===null&&n===null){document.getElementById('fb').textContent='כתבו תשובה 🙂';return}
+  let ok;if(Q.type=='one')ok=w===Q.v;else if(Q.type=='imp')ok=d>0&&n*Q.d===Q.n*d;else ok=w===Q.w&&(Q.n===0?!n:d>0&&n<d&&n*Q.d===Q.n*d);check(ok)};
+  app.querySelectorAll('input').forEach(e=>e.onkeydown=k=>{if(k.key=='Enter')go.click()})}
+}
+function check(ok,b){
+ const fb=document.getElementById('fb');Q.tries++;
+ if(!ok&&Q.tries==1){if(b)b.disabled=true;fb.innerHTML=`<p class="no">כמעט! נסו שוב.</p><p>💡 ${Q.hint||'השוו בין המונה למכנה.'}</p>`;return}
+ let msg;
+ if(ok){const c=Q.tries==1?S.lv+1:1;S.coins+=c;G.earned+=c;if(Q.tries==1)G.score++;save();msg=`<p class="ok">${pick(['מעולה!','כל הכבוד!','אלופים!','יפה מאוד!'])} +${c}🪙</p>`}
+ else msg='<p class="no">לא נורא, ככה לומדים.</p>';
+ app.querySelectorAll('.op,#go,input,.chip,#clr').forEach(e=>e.disabled=true);
+ app.querySelector('.bar span:last-child').textContent='🪙 '+S.coins;
+ fb.innerHTML=msg+`<p>${Q.why}</p>${pies(...Q.pie)}<button class="big" id="nx">${G.i==10?'לסיכום':'לשאלה הבאה'}</button>`;
+ document.getElementById('nx').onclick=next}
+function end(){const bonus=G.score>=8?5:0;S.coins+=bonus;save();
+ app.innerHTML=top_()+`<div class="card"><div style="font-size:80px">${avatar()}</div><h2>${G.score>=8?'🌟 מדהים!':G.score>=5?'👏 יפה!':'💪 ממשיכים להתאמן'}</h2><p>${G.score} מתוך 10 בניסיון ראשון</p><p>נאספו ${G.earned+bonus} 🪙${bonus?' (כולל בונוס 5)':''}</p><button class="big" id="h">חזרה לתפריט</button></div>`;
+ document.getElementById('h').onclick=home}
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({G,Q}));
+const start=d=>{if(d&&d.G&&d.Q){G=d.G;Q=d.Q;Q.tries=0;draw()}else home()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+</script>
+<a href="../index.html" aria-label="חזרה לכל האפליקציות" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1e1b3a;color:#fff;border-radius:999px;padding:10px 16px;font:600 14px system-ui;text-decoration:none;box-shadow:0 4px 12px #0004">⌂ כל האפליקציות</a>
+</body>
+</html>

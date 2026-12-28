@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>לומדים ביחד</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;background:#f3f1fb;color:#1e1b3a}
+header{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;text-align:center;padding:40px 16px 64px}
+h1{margin:0;font-size:clamp(28px,7vw,44px);font-weight:800}
+main{max-width:900px;margin:-32px auto 40px;padding:0 16px}
+input{width:100%;height:56px;border:0;border-radius:18px;padding:0 20px;font:inherit;box-shadow:0 8px 24px #1e1b3a26}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;background:#fff;color:inherit;min-height:44px;padding:0 18px;cursor:pointer}
+button[aria-pressed=true]{background:#1e1b3a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 14px #1e1b3a1a;transition:transform .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px)}
+.art{height:110px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.text{padding:14px 18px 18px}
+.text b{display:block;font-size:19px}
+.text small{display:block;color:#5b5880;margin-top:4px;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>מה לומדים היום?</h1></header>
+<main>
+<input id="q" type="search" placeholder="🔎 חיפוש לפי נושא, למשל: שברים" aria-label="חיפוש">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<p id="none" hidden>לא נמצא. נסו מילה אחרת.</p>
+</main>
+<script src="apps.js"></script>
+<script>
+const looks={"גיאוגרפיה":["🧭","#bae6fd","#34d399"],"מתמטיקה":["➗","#fde68a","#fb923c"],"אנגלית":["🚀","#c4b5fd","#6366f1"],"עברית":["📖","#fbcfe8","#f472b6"],"מדעים":["🔬","#a7f3d0","#14b8a6"]};
+const q=document.getElementById("q"),grid=document.getElementById("grid"),chips=document.getElementById("chips");
+let subject="הכול";
+for(const s of ["הכול",...new Set(APPS.map(a=>a.subject))]){
+  const b=document.createElement("button");b.textContent=s;
+  b.onclick=()=>{subject=s;show()};chips.append(b);
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function show(){
+  for(const b of chips.children)b.setAttribute("aria-pressed",b.textContent===subject);
+  const words=q.value.trim().split(/\s+/).filter(Boolean);
+  const list=APPS.filter(a=>(subject==="הכול"||a.subject===subject)&&words.every(w=>`${a.subject} ${a.title} ${a.about} כיתה ${a.grade}`.includes(w)));
+  grid.replaceChildren(...list.map(a=>{
+    const [icon,c1,c2]=looks[a.subject]||["⭐","#e2e8f0","#94a3b8"];
+    const card=el("a","card");card.href=a.url;
+    const art=el("div","art",icon);art.style.background=`linear-gradient(135deg,${c1},${c2})`;
+    const text=el("div","text");text.append(el("b","",a.title),el("small","",`${a.subject} · כיתה ${a.grade}`),el("small","",a.about));
+    card.append(art,text);return card;
+  }));
+  document.getElementById("none").hidden=list.length>0;
+}
+q.oninput=show;show();
+</script>
+</body>
+</html>

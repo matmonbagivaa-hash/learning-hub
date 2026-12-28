@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבצע היקום – אנגלית לכיתה ו'</title>
+<meta name="claude:search" content="אפליקציית הכנה למבחן באנגלית לכיתה ו': אוצר מילים עם השמעה, דקדוק, תרגול בשלוש רמות, מבחן מסכם, מחברת טעויות, משחקי כתיב וסיפורי גיבורים קצרים. English vocabulary and grammar quiz for 6th grade, in Hebrew.">
+<style>
+:root{--bg:#0f1420;--card:#19202f;--ink:#e8ecf5;--mut:#98a3ba;--pri:#4c8dff;--acc:#2dd4bf;--ok:#2dd4a0;--okb:#12352e;--no:#ff6b6b;--nob:#3a1d26;--line:#2a3448;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#1b2540,var(--bg)) fixed;color:var(--ink);font-family:Rubik,Arial,sans-serif;font-size:17px;line-height:1.6;min-height:100vh}
+main{max-width:640px;margin:auto;padding:14px 14px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:1.5rem;margin:6px 0;letter-spacing:.3px}h2{font-size:1.2rem;margin:8px 0}h3{margin:16px 0 6px;font-size:1rem;color:var(--mut)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;transition:border-color .15s,transform .1s}
+button:hover{border-color:var(--pri)}button:active{transform:scale(.98)}button:disabled{cursor:default;opacity:.55}
+.pri{background:linear-gradient(135deg,#3b74e8,#2a57b8);border-color:#4c8dff;color:#fff;font-weight:600;opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{padding:16px 8px;font-weight:600}.tile svg{display:block;margin:0 auto 6px;width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile small{display:block;font-weight:400;color:var(--mut);font-size:.82rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{display:block;width:100%;margin:7px 0;text-align:center}
+.opt.ok,.tile.ok,.opt.ok:disabled,.tile.ok:disabled{background:var(--okb);border-color:var(--ok);opacity:1}.opt.no,.tile.no,.opt.no:disabled{background:var(--nob);border-color:var(--no);opacity:1}
+.en{direction:ltr;unicode-bidi:isolate;font-family:Verdana,Arial,sans-serif}
+div.en,p.en{text-align:left}
+.big{font-size:1.9rem;font-weight:700;text-align:center}
+.mut{color:var(--mut);font-size:.9rem}
+.fb{border-radius:12px;padding:12px;margin-top:10px;border:1px solid}.fb.ok{background:var(--okb);border-color:var(--ok)}.fb.no{background:var(--nob);border-color:var(--no)}
+input[type=text],textarea{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--pri);direction:ltr;background:#0f1420;color:var(--ink);margin-top:10px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .4s}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:right}
+.badge{border:1px solid var(--line);background:#222c42;border-radius:99px;padding:3px 12px;font-size:.84rem;font-weight:600;color:#cfe0ff;white-space:nowrap;display:inline-block}
+.badge.on{border-color:var(--acc);color:var(--acc)}
+.w{color:var(--acc);border-bottom:1px dashed var(--acc);cursor:pointer;font-weight:700}
+.line{display:flex;gap:8px;align-items:flex-start;direction:ltr;margin:8px 0}.line p{margin:0;flex:1;text-align:left}.line button{padding:2px 8px}
+#tip{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eef3ff;color:#101828;border-radius:10px;padding:8px 18px;font-weight:700;z-index:10}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.trophy{margin:auto;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:2.8rem;background:conic-gradient(var(--acc),var(--pri),var(--acc));animation:pop .6s}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* space HQ theme */
+@import url('https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700;900&display=swap');
+:root{color-scheme:dark;--bg:#0b0820;--card:#17123a;--ink:#f2efff;--mut:#aaa3d6;--pri:#00d5ff;--acc:#00e5c0;--ok:#3ee6a0;--okb:#0f3b35;--no:#ff5d8f;--nob:#45163a;--line:#3b3180;--sun:#00d5ff;--hot:#ff2e88}
+body{background:radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(160deg,#1a0f46,#0b0820 55%,#2a0b3a) fixed;font-family:Heebo,Arial,sans-serif}
+h1,h2{font-family:'Secular One',Heebo,Arial,sans-serif;line-height:1.15;font-size:1.7rem}h1{font-size:2.5rem;text-align:center;text-shadow:3px 3px 0 var(--hot)}
+button{border:2px solid var(--line);border-radius:6px;box-shadow:4px 4px 0 #000a;min-height:48px}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000a}
+.pri{background:var(--hot);border-color:#ff8cc0;color:#fff;box-shadow:4px 4px 0 var(--pri)}
+.card{border:2px solid var(--line);border-radius:8px;box-shadow:6px 6px 0 #0008}
+header button,.badge{background:var(--card);color:var(--ink)}
+input[type=text],textarea{background:#0b0820}
+.opt{margin:11px 0}.tile{min-height:84px}.tile:disabled{opacity:.5}
+#map{position:relative;aspect-ratio:400/490;margin:8px 0 14px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#0d0a2b}
+#map>svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;transform:translate(-50%,-30px);background:none;border:0;box-shadow:none;padding:0;width:118px;display:grid;justify-items:center;gap:2px}
+.st:active{box-shadow:none}
+.st b{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff9,transparent 35%),var(--c,#7a5cff);border:2px solid #fff;display:grid;place-items:center;font-size:17px;direction:ltr;color:#fff;text-shadow:0 1px 3px #000;box-shadow:0 0 18px var(--c,#7a5cff)}
+.st.top b{width:76px;height:76px;--c:#ff2e88}
+.st span{background:#0b0820dd;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12.5px;font-weight:700;white-space:nowrap}
+#me{display:none}
+.bar.rope{overflow:visible;height:14px;border-radius:3px;background:#2b2460;position:relative;margin:52px 24px 12px}
+.rope i{position:absolute;inset-block:0;right:0;border-radius:3px;background:linear-gradient(270deg,#00d5ff,#ff2e88)}
+.rope div{position:absolute;width:44px;bottom:6px;transform:translateX(50%)}
+.face{width:86px;margin:0 auto 4px}
+.steps button{display:flex;gap:14px;align-items:center;width:100%;text-align:right;margin:12px 0;font-weight:700;font-size:1.15rem}
+.steps b{flex:none;width:44px;height:44px;border-radius:6px;background:#0b0820;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line);color:#fff}
+.steps small{display:block;font-weight:400;font-size:.85rem}
+.hintbtn{float:right;background:#3a2a6e;box-shadow:none;min-height:36px;padding:4px 14px;font-size:.85rem}.hintbtn+*{clear:both}
+</style>
+</head>
+<body>
+<main>
+<header><button id="home">בית</button><span class="badge" id="stars">⭐ 0</span></header>
+<div id="app"></div>
+</main>
+<canvas id="fx"></canvas>
+<script>
+// [en, he, pos(v/n/a/''), sentence, sentenceHe, page, emoji]
+const W=[
+['afraid','פוחד','a','The dog is afraid of the noise.','הכלב פוחד מהרעש.',12],
+['glad','שמח','a','I am glad to see you.','אני שמח לראות אותך.',12],
+['leave','להשאיר','v','Please leave the book on the table.','בבקשה השאר את הספר על השולחן.',12],
+['order','להזמין','v','We want to order a pizza.','אנחנו רוצים להזמין פיצה.',12],
+['team','קבוצה','n','There are five players in my team.','יש חמישה שחקנים בקבוצה שלי.',12],
+['anything','כל דבר, שום דבר','','You can ask me anything.','אתה יכול לשאול אותי כל דבר.',12],
+['hit','להכות','v','You hit the ball with a bat.','מכים בכדור עם מחבט.',12],
+['love','לאהוב','v','I love my family.','אני אוהב את המשפחה שלי.',12],
+['pick','לבחור','v','Pick a card.','בחר קלף.',12],
+['Dear ...','... היקר','a','Dear Dan, how are you?','דן היקר, מה שלומך?',12],
+['island','אי','n','Japan has many islands. This island is small.','ביפן יש הרבה איים. האי הזה קטן.',12],
+['million','מיליון','','A million people live in the city.','מיליון אנשים גרים בעיר.',12],
+['popular','פופולרי','a','Football is a popular game.','כדורגל הוא משחק פופולרי.',12],
+['about','בערך','','There are about 30 children here.','יש כאן בערך 30 ילדים.',20],
+['famous','מפורסם','a','He is a famous singer.','הוא זמר מפורסם.',20],
+['reason','סיבה','n','What is the reason?','מה הסיבה?',20],
+['several','כמה, אחדים','','I have several friends in Japan.','יש לי כמה חברים ביפן.',20],
+['thousand','אלף','','A thousand birds are in the sky.','אלף ציפורים בשמיים.',20],
+['clever','חכם','a','Monkeys are clever animals.','קופים הם בעלי חיים חכמים.',20],
+['mountain','הר','n','There is snow on the mountain.','יש שלג על ההר.',20],
+['return','לחזור','v','We return home at five.','אנחנו חוזרים הביתה בחמש.',20],
+['still','עדיין','','She is still at school.','היא עדיין בבית הספר.',20],
+['decide','להחליט','v','I can not decide what to eat.','אני לא מצליח להחליט מה לאכול.',20],
+['nature','טבע','n','We love walking in nature.','אנחנו אוהבים לטייל בטבע.',20],
+['saw','ראה','v','Yesterday I saw a monkey.','אתמול ראיתי קוף.',20],
+['the cold','הקור','n','The monkeys do not like the cold.','הקופים לא אוהבים את הקור.',20]];
+const SPELL=['decide','afraid','glad','leave','team','popular','island','famous','mountain','saw'];
+const POS={v:'פועל (verb)',n:'שם עצם (noun)',a:'שם תואר (adjective)'};
+const TOPICS={pro:'כינויי גוף',have:'Have / Has',there:'There is / are',be:'הפועל To Be',voc:'אוצר מילים',pos:'חלקי דיבר',spell:'כתיב'};
+const LESSONS={
+pro:['כינוי גוף מחליף שם, כדי לא לחזור עליו.',[['I','אני'],['you','אתה / את / אתם'],['he','הוא (בן)'],['she','היא (בת)'],['it','זה (חפץ / חיה)'],['we','אנחנו'],['they','הם / הן']],['Dan is happy → He is happy.','Dana and I → we','Tom and Ben → they']],
+have:['have / has = יש ל...',[['I, you, we, they','have'],['he, she, it','has']],['I have a dog.','She has a cat.','My brother has a bike.','The girls have books.','שלילה: He doesn\'t have a dog.','שאלה: Do you have a pen? Does she have a pen?']],
+there:['there is / there are = יש (יש משהו במקום)',[['יחיד','There is (There\'s)'],['רבים','There are']],['There is a book on the desk.','There are two books on the desk.','שלילה: There isn\'t a cat. There aren\'t any cats.','שאלה: Is there a park? Are there any shops?','תשובה: Yes, there is. / No, there aren\'t.']],
+be:['הפועל to be: ‏am / is / are (להיות)',[['I','am (I\'m)'],['he, she, it, יחיד','is'],['you, we, they, רבים','are']],['חיוב: I am ten. She is a doctor. They are at home.','שלילה: I am not tired. He isn\'t here. We aren\'t late.','שאלת כן/לא: Are you happy? Yes, I am. / No, I\'m not.','Is he a teacher? Yes, he is. / No, he isn\'t.','שאלות wh:','What = מה','Where = איפה','Who = מי','When = מתי','Why = למה','How = איך (How old = בן כמה)','הסדר: מילת שאלה, אחריה am / is / are, ואז הנושא.','Where is the dog?']]};
+// grammar: topic,level,question,[correct,...wrong],explanation
+const G=[];const g=(t,l,q,o,e)=>G.push({id:'g'+G.length,t,l,q,o:o.split('|'),e});
+g('pro',1,'___ is a boy. (Ron)','He|She|It','Ron הוא בן ← He.');
+g('pro',1,'___ is my mother.','She|He|They','אמא היא אישה ← She.');
+g('pro',1,'The ball is red. ___ is red.','It|He|They','חפץ אחד ← It.');
+g('pro',1,'Dana and Noa are friends. ___ are friends.','They|She|We','שני אנשים אחרים ← They.');
+g('pro',2,'Tom and I are in the same class. ___ are in the same class.','We|They|You','כשיש I בתוך הקבוצה ← We.');
+g('pro',2,'The books are new. ___ are new.','They|It|We','books הם רבים ← They, גם לחפצים.');
+g('pro',2,'Sara, ___ are very clever!','you|she|they','מדברים ישירות אל Sara ← you.');
+g('pro',3,'My dad and my uncle love football. ___ watch every game.','They|We|He','שני אנשים ואני לא ביניהם ← They.');
+g('pro',3,'You and your sister are late. ___ are late.','You|We|They','you + עוד מישהו ← עדיין You.');
+g('pro',3,'The monkey in the pictures is small. ___ is small.','It|They|He is','הנושא הוא monkey (יחיד), לא pictures ← It.');
+g('have',1,'I ___ a dog.','have|has','עם I משתמשים ב-have.');
+g('have',1,'She ___ a red bag.','has|have','עם he / she / it ← has.');
+g('have',1,'They ___ a big house.','have|has','עם they ← have.');
+g('have',1,'He ___ two brothers.','has|have','He ← has, לא משנה כמה אחים.');
+g('have',2,'My friend ___ a new phone.','has|have','My friend = he/she ← has.');
+g('have',2,'The children ___ a lot of homework.','have|has','children = they (רבים) ← have.');
+g('have',2,'Dan and Lior ___ the same shirt.','have|has','שני אנשים = they ← have.');
+g('have',2,'My cat ___ green eyes.','has|have','My cat = it ← has.');
+g('have',3,'___ your brother have a bike?','Does|Do|Has','שאלה על he ← Does ... have.');
+g('have',3,'Does Dana ___ a sister?','have|has|having','אחרי Does חוזרים ל-have.');
+g('have',3,'We ___ have a car.',"don't|doesn't|hasn't","שלילה עם we ← don't have.");
+g('have',3,'Each of my friends ___ a nickname.','has|have|are','Each = כל אחד, בנפרד ← has.');
+g('there',1,'There ___ a cat in the garden.','is|are','cat אחד ← There is.');
+g('there',1,'There ___ five apples in the bag.','are|is','five apples רבים ← There are.');
+g('there',1,'There ___ an island in the sea.','is|are','an island = יחיד ← There is.');
+g('there',2,'___ there a shop near your house?','Is|Are|Do','a shop יחיד ← Is there...?');
+g('there',2,'___ there any monkeys on the mountain?','Are|Is|Have','monkeys רבים ← Are there...?');
+g('there',2,'There ___ any milk in the fridge.',"isn't|aren't|not",'milk לא נספר ← is ← isn\'t.');
+g('there',2,'There ___ many children in the park.','are|is','many children רבים ← are.');
+g('there',3,'Are there any tickets? No, there ___.',"aren't|isn't|don't",'עונים עם אותו פועל של השאלה: are.');
+g('there',3,'There ___ a teacher and twenty pupils in the room.','is|are|have','הפועל מתאים לשם הראשון (a teacher) ← is.');
+g('there',3,'How many players ___ there in the team?','are|is|have','How many + רבים ← are there.');
+g('be',1,'I ___ happy.','am|is|are','I ← am.');
+g('be',1,'He ___ a pupil.','is|are|am','He ← is.');
+g('be',1,'We ___ friends.','are|is|am','We ← are.');
+g('be',1,'You ___ clever.','are|is|am','You ← are.');
+g('be',2,'My parents ___ not at home.','are|is|am','parents = they ← are.');
+g('be',2,'___ you afraid of dogs?','Are|Is|Do',"שאלה עם you ← Are. ‏afraid הוא שם תואר ולכן לא Do.");
+g('be',2,'Is she your sister? Yes, ___.','she is|she does|her is','עונים עם אותו פועל: Yes, she is.');
+g('be',2,'___ is your school? It is on Green Street.','Where|Who|When','התשובה היא מקום ← Where.');
+g('be',2,'___ is that man? He is my uncle.','Who|What|Where','שואלים על אדם ← Who.');
+g('be',3,'___ are you late? Because the bus is slow.','Why|When|How','תשובה עם Because ← Why.');
+g('be',3,'___ old is your brother?','How|What|Who','גיל: How old.');
+g('be',3,'___ the boys in the library?','Are|Is|Am','the boys רבים ← Are.');
+g('be',3,"Is Tom at school? No, he ___.","isn't|aren't|doesn't","he ← No, he isn't.");
+g('be',3,'Choose the correct question:','Where are the keys?|Where the keys are?|Where is the keys?','Wh + are + נושא רבים.');
+
+// [english, hebrew]; questions: 'q','right|wrong|wrong'
+const CH=[
+{title:'Chapter 1: The Letter',focus:'pro',words:['Dear ...','glad','leave','team','love','island'],
+lines:[['Dear Peter,','פיטר היקר,'],['I am Tony. I am on a small island in Japan.','אני טוני. אני על אי קטן ביפן.'],['I am glad you are my friend.','אני שמח שאתה חבר שלי.'],['We have a problem. We need a team.','יש לנו בעיה. אנחנו צריכים צוות.'],['Bruce is here too. He is a doctor.','גם ברוס כאן. הוא רופא.'],['Please leave home today. We love to work with you.','בבקשה צא מהבית היום. אנחנו אוהבים לעבוד איתך.']],
+q:[['Where is Tony?','On a small island|On a mountain|In a school'],['What does Tony need?','A team|A pizza|A dog'],['"He is a doctor." He =','Bruce|Peter|the island']]},
+{title:'Chapter 2: The Team Lunch',focus:'have',words:['anything','order','pick','popular','hit','million'],
+lines:[['The team has a small house on the island.','לצוות יש בית קטן על האי.'],['Peter is hungry, but they do not have anything to eat.','פיטר רעב, אבל אין להם שום דבר לאכול.'],['They decide to order food.','הם מחליטים להזמין אוכל.'],['Bruce has a menu. Peter has to pick.','לברוס יש תפריט. פיטר צריך לבחור.'],['He picks sushi, a popular food in Japan.','הוא בוחר סושי, מאכל פופולרי ביפן.'],['"This is one in a million!" Peter says.','"זה אחד למיליון!" אומר פיטר.'],['Tony has a red suit. He can hit very hard.','לטוני יש חליפה אדומה. הוא יכול להכות חזק מאוד.']],
+q:[['What does the team have on the island?','A small house|A big ship|A school'],['What does Peter pick?','Sushi|Pizza|Salad'],['Who has a red suit?','Tony|Peter|Bruce']]},
+{title:'Chapter 3: On the Mountain',focus:'there',words:['mountain','several','thousand','the cold','nature','saw','about','afraid'],
+lines:[['There is a high mountain on the island.','יש הר גבוה על האי.'],['There are about a thousand trees there.','יש שם בערך אלף עצים.'],['The team walks in nature.','הצוות מטייל בטבע.'],['Peter saw several snow monkeys.','פיטר ראה כמה קופי שלג.'],['There is a hot pool for the monkeys.','יש בריכה חמה לקופים.'],['They do not like the cold.','הם לא אוהבים את הקור.'],['One small monkey is afraid. There is a robot near him!','קוף קטן אחד פוחד. יש רובוט לידו!']],
+q:[['What did Peter see?','Several snow monkeys|A thousand robots|A famous singer'],['Why is there a hot pool?','The monkeys do not like the cold.|The team is hungry.|The robot is afraid.'],['Who is afraid?','A small monkey|Peter|Tony']]},
+{title:'Chapter 4: The Clever Plan',focus:'be',words:['clever','reason','still','decide','return','famous'],
+lines:[['"Why is the robot here?" Tony asks.','"למה הרובוט כאן?" שואל טוני.'],['"What is the reason?"','"מה הסיבה?"'],['The robot is not bad. It is lost.','הרובוט לא רע. הוא אבוד.'],['Peter is clever. He decides to help.','פיטר חכם. הוא מחליט לעזור.'],['The monkey is still scared, but not for long.','הקוף עדיין מבוהל, אבל לא לזמן רב.'],['The robot goes home, and the team can return too.','הרובוט הולך הביתה, וגם הצוות יכול לחזור.'],['Now they are famous on the island.','עכשיו הם מפורסמים על האי.']],
+q:[['Is the robot bad?','No, it is not.|Yes, it is.|Yes, he does.'],['Who decides to help?','Peter|Bruce|The monkey'],['At the end the team is...','famous|afraid|cold']]}];
+const PEOPLE=[
+{title:'David Ben-Gurion',lines:[['David Ben-Gurion was born in Poland in 1886.','דוד בן-גוריון נולד בפולין ב-1886.'],['In 1906 he decided to leave Poland and move to the Land of Israel.','ב-1906 הוא החליט לעזוב את פולין ולעבור לארץ ישראל.'],['There he worked on farms.','שם הוא עבד בחוות.'],['In 1948 he declared the State of Israel.','ב-1948 הוא הכריז על הקמת מדינת ישראל.'],['He was the first Prime Minister. He is very famous.','הוא היה ראש הממשלה הראשון. הוא מפורסם מאוד.'],['He loved nature and the desert. He had a home in Sde Boker.','הוא אהב טבע ואת המדבר. היה לו בית בשדה בוקר.']],
+q:[['Where was Ben-Gurion born?','In Poland|In Japan|In Sde Boker'],['What did he declare in 1948?','The State of Israel|A new team|A holiday'],['Where did he have a home?','In Sde Boker|On an island|On a snowy mountain']]},
+{title:'Michael Jordan',lines:[['Michael Jordan is a famous basketball player.','מייקל ג\'ורדן הוא כדורסלן מפורסם.'],['At school, he did not get into the top team at first.','בתיכון הוא לא התקבל בהתחלה לקבוצה הבכירה.'],['He did not stop. He decided to practice more and more.','הוא לא ויתר. הוא החליט להתאמן עוד ועוד.'],['Later he played for the Chicago Bulls.','אחר כך הוא שיחק בשיקגו בולס.'],['His number was 23.','המספר שלו היה 23.'],['He won six NBA championships. He is still very popular.','הוא זכה בשש אליפויות NBA. הוא עדיין פופולרי מאוד.']],
+q:[['What sport did Jordan play?','Basketball|Football|Tennis'],['What did he decide to do?','To practice more|To leave sport|To order food'],['How many NBA championships did he win?','Six|Two|Twenty three']]},
+{title:'Albert Einstein',lines:[['Albert Einstein was born in Germany in 1879.','אלברט איינשטיין נולד בגרמניה ב-1879.'],['He was a very clever scientist.','הוא היה מדען חכם מאוד.'],['He loved to play the violin.','הוא אהב לנגן בכינור.'],['In 1921 he won the Nobel Prize in Physics.','ב-1921 הוא זכה בפרס נובל לפיזיקה.'],['In 1933 he decided not to return to Germany, and he lived in the USA.','ב-1933 הוא החליט לא לחזור לגרמניה, וחי בארצות הברית.'],['In 1952 Israel asked him to be President. He said no.','ב-1952 ישראל הציעה לו להיות נשיא. הוא סירב.']],
+q:[['What did Einstein love to play?','The violin|Basketball|Chess only'],['Which prize did he win?','The Nobel Prize|An Olympic medal|A team cup'],['Where did he live after 1933?','In the USA|In Japan|In Germany']]},
+{title:'Nikola Tesla',lines:[['Nikola Tesla was born in 1856, in a place that is in Croatia today.','ניקולה טסלה נולד ב-1856, במקום שנמצא היום בקרואטיה.'],['He was a clever inventor.','הוא היה ממציא חכם.'],['In 1884 he moved to the USA.','ב-1884 הוא עבר לארצות הברית.'],['He worked on alternating current (AC) electricity.','הוא עבד על חשמל בזרם חילופין.'],['Today several machines in your home use his ideas.','היום כמה מכשירים בבית שלכם משתמשים ברעיונות שלו.'],['He also loved pigeons.','הוא גם אהב יונים.']],
+q:[['What was Tesla?','An inventor|A singer|A runner'],['What did he work on?','Electricity|Food|Basketball'],['Which birds did he love?','Pigeons|Eagles|Parrots']]},
+{title:'Jesse Owens',lines:[['Jesse Owens was an American runner.','ג\'סי אואנס היה אצן אמריקאי.'],['He was born in Alabama in 1913.','הוא נולד באלבמה ב-1913.'],['In 1936 he went to the Olympic Games in Berlin.','ב-1936 הוא יצא לאולימפיאדה בברלין.'],['The rulers of Germany thought that Black people were not equal.','שליטי גרמניה חשבו ששחורים אינם שווים.'],['Owens was not afraid. He won four gold medals.','אואנס לא פחד. הוא זכה בארבע מדליות זהב.'],['He showed the world that they were wrong. He is still famous.','הוא הראה לעולם שהם טעו. הוא עדיין מפורסם.']],
+q:[['What was Jesse Owens?','A runner|A scientist|A Prime Minister'],['Where were the 1936 Olympic Games?','In Berlin|In Japan|In Chicago'],['How many gold medals did he win?','Four|One|Six']]}];
+const EXAM=[
+{text:'Dear Dana,\nI am in Japan with my family. Today we are on a mountain. It is very cold, but I am glad. There are several snow monkeys here. They are famous and popular. The monkeys are clever. They do not like the cold, so they sit in hot water. I saw a small monkey. He was afraid of the people. We return home on Sunday.\nLove, Tom',
+q:[['Where is Tom today?','On a mountain|On an island|At home'],['Why do the monkeys sit in hot water?','They do not like the cold.|They are afraid of Tom.|They are famous.'],['Who was afraid?','A small monkey|Tom|Dana'],['When does the family return home?','On Sunday|Today|On Monday'],['"They are famous." The word They means:','the monkeys|the family|the people']]},
+{text:'Hi, my name is Ben. I am eleven. I have a sister. Her name is Gili. There is a park near our house. It is popular with children. My football team is there every Friday. Last Friday I hit the ball into a tree. We decided to pick a new game. Now we still play football, but not near the trees!',
+q:[['How old is Ben?','Eleven|Twelve|Ten'],['What is near the house?','A park|A mountain|A shop'],['When is the team in the park?','Every Friday|Every Sunday|Every day'],['Where did the ball go?','Into a tree|Into the water|Into a house'],['Who does "It is popular" talk about?','the park|the sister|the ball']]}];
+
+let DB={stars:0,miss:{},hist:[],stats:{},done:{}};
+try{DB={...DB,...JSON.parse(localStorage.getItem('engG6')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('engG6',JSON.stringify(DB))}catch(e){};$('#stars').textContent='⭐ '+DB.stars};
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const isEn=s=>!/[\u0590-\u05FF]/.test(s);
+const T=s=>isEn(s)?`<span class="en">${esc(s)}</span>`:esc(s);
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace('...',''));u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alertBox('השמעה לא נתמכת בדפדפן הזה. נסו Chrome או Safari.')}}
+function alertBox(m){app.insertAdjacentHTML('afterbegin',`<div class="fb no">${m}</div>`)}
+function view(html){app.innerHTML=html;window.scrollTo(0,0)}
+function btn(label,fn,cls){const b=document.createElement('button');b.innerHTML=label;b.className=cls||'';b.onclick=fn;return b}
+function el(html,cls){const d=document.createElement('div');d.innerHTML=html;d.className=cls||'';app.appendChild(d);return d}
+
+
+// ---- generated grammar bank (correct by construction) ----
+const add=(t,l,key,q,o,e)=>{const id='G:'+t+':'+key;if(!G.some(x=>x.id===id))G.push({id,t,l,q,o:o.split('|'),e})};
+// subjects: [text, pronoun]
+const SUB=[['My father','He'],['My sister','She'],['The robot','It'],['Dan','He'],['Noa','She'],['The monkey','It'],['My friends','They'],['The boys','They'],['Dana and I','We'],['Tom and Ben','They'],['My grandmother','She'],['The island','It']];
+const PL=s=>['They','We','I','You'].includes(s);
+SUB.forEach(([n,p],i)=>add('pro',i<7?1:2,'s'+i,`${n} → ___`,[p,...['He','She','It','They','We'].filter(x=>x!==p).slice(i%3,i%3+2)].join('|'),`${n} ← ${p}.`));
+[['You and Dan','You'],['You and your brother','You'],['My mother and I','We'],['The cat and the dog','They'],['Your parents','They'],['Lior and I','We'],['The girl with the books','She'],['The man with two dogs','He'],['The box of toys','It'],['The children in the park','They']].forEach(([n,p],i)=>add('pro',i<5?2:3,'c'+i,`${n} → ___`,[p,...['He','She','It','They','We','You'].filter(x=>x!==p).slice(i%4,i%4+2)].join('|'),`${n} ← ${p}.`));
+const HS=[['I',1],['You',1],['We',1],['They',1],['He',0],['She',0],['It',0],['My brother',0],['Gili',0],['The girls',1],['Our team',0],['The pupils',1],['My parents',1],['The monkey',0]];
+const OBJ=['a new bike','a big bag','two tickets','a small garden','a good idea','a red ball','many books','a long tail'];
+HS.forEach(([n,pl],i)=>{const o=n==='It'||n==='The monkey'?'a long tail':OBJ[i%7],v=pl?'have':'has',w=pl?'has':'have';
+ add('have',i<8?1:2,'a'+i,`${n} ___ ${o}.`,`${v}|${w}`,`${n} ← ${v}.`);
+ const d=pl?"don't":"doesn't";add('have',i<7?2:3,'n'+i,`${n} ___ have ${o}.`,`${d}|${pl?"doesn't":"don't"}|${pl?"hasn't":"haven't"}`,`בשלילה: ${n} ← ${d} have.`);
+ const D=pl?'Do':'Does',nn=['I','We'].includes(n)?n:/^(The|My|Our)/.test(n)?n[0].toLowerCase()+n.slice(1):n==='Gili'?n:n.toLowerCase();add('have',3,'q'+i,`___ ${nn} have ${o}?`,`${D}|${pl?'Does':'Do'}|${pl?'Has':'Have'}`,`בשאלה עם ${n} ← ${D}.`)});
+const TH=[['a dog','under the table',0],['three birds','in the tree',1],['an old house','on the island',0],['two teams','on the field',1],['a famous museum','in the city',0],['many stars','in the sky',1],['some snow','on the mountain',0],['several shops','near my home',1],['a letter','in the box',0],['ten chairs','in the class',1],['some water','in the bottle',0],['a lot of people','at the beach',1],['one reason','for this',0],['four monkeys','in the pool',1]];
+TH.forEach(([n,pl0,pl],i)=>{const v=pl?'are':'is',w=pl?'is':'are';add('there',i<8?1:2,'a'+i,`There ___ ${n} ${pl0}.`,`${v}|${w}`,`${n} ← There ${v}.`);
+ const ng=pl?"aren't":"isn't";const nn=n.startsWith('some ')?'any '+n.slice(5):n.startsWith('several ')?'any '+n.slice(8):n;
+ if(!n.startsWith('one '))add('there',2,'n'+i,`There ___ ${nn} ${pl0}. (שלילה)`,`${ng}|${pl?"isn't":"aren't"}|not`,`שלילה: There ${ng}.`);
+ add('there',3,'q'+i,`___ there ${nn} ${pl0}?`,`${pl?'Are':'Is'}|${pl?'Is':'Are'}|${pl?'Have':'Has'}`,`בשאלה: ${pl?'Are':'Is'} there...?`)});
+const BS=[['I','am'],['You','are'],['He','is'],['She','is'],['It','is'],['We','are'],['They','are'],['My uncle','is'],['The kids','are'],['Dana','is'],['Dana and Ron','are'],['The mountain','is'],['My shoes','are']];
+const ADJ=['happy','ready','famous','glad','clever','afraid','tired','here','popular','late','high','new'];
+BS.forEach(([n,v],i)=>{const a=n==='The mountain'?'high':n==='My shoes'?'new':ADJ[i%10];const others=['am','is','are'].filter(x=>x!==v).join('|');
+ add('be',1,'a'+i,`${n} ___ ${a}.`,`${v}|${others}`,`${n} ← ${v}.`);
+ const low=n==='I'?'I':/^(The|My)|^(You|He|She|It|We|They)$/.test(n)?n[0].toLowerCase()+n.slice(1):n;
+ add('be',2,'q'+i,`___ ${low} ${a}?`,`${v[0].toUpperCase()+v.slice(1)}|${others.split('|').map(x=>x[0].toUpperCase()+x.slice(1)).join('|')}`,`שאלה: הפועל ${v} עובר לתחילת המשפט.`);
+ if(v!=='am')add('be',2,'n'+i,`${n} ___ ${a}. (שלילה)`,`${v}n't|${v==='is'?"aren't":"isn't"}|don't`,`שלילה: ${v} + not = ${v}n't.`)});
+[['___ is your name? My name is Ron.','What|Who|Where'],['___ is the party? It is on Monday.','When|Who|Where'],['___ are my shoes? Under the bed.','Where|When|Who'],['___ is she? She is my teacher.','Who|Where|When'],['___ are you sad? Because I lost my ball.','Why|Who|Where'],['___ are you? I am fine, thank you.','How|What|Who'],['___ is your favourite food? Pizza.','What|Who|Where'],['___ is the game? At four.','When|Who|Why'],['___ is in the room? My brother.','Who|When|How'],['___ is Japan? It is in Asia.','Where|Who|How'],['___ old are you? I am twelve.','How|What|When'],['___ colour is the robot? It is red.','What|Who|Why']].forEach(([q,o],i)=>add('be',3,'w'+i,q,o,`לפי התשובה: ${o.split('|')[0]}.`));
+[['Are they at home? Yes, ___.','they are|they do|they is'],['Is it cold? No, ___.',"it isn't|it aren't|it doesn't"],['Am I late? No, ___.',"you aren't|I aren't|you don't"],['Are you a pupil? Yes, ___.','I am|you are|I is'],['Is Dan your friend? Yes, ___.','he is|he does|she is']].forEach(([q,o],i)=>add('be',3,'y'+i,q,o,'תשובה קצרה: כינוי גוף מתאים ואותו פועל.'));
+// ---- writing ----
+TOPICS.write='כתיבה';TOPICS.listen='האזנה';
+const ORD=['She has a new bike.','There are two dogs in the park.','Is your brother at home?','Where are my shoes?','We are glad to see you.','They do not have a car.','There is a mountain on the island.','Does he have a sister?','The monkeys are very clever.','I saw a famous singer.','Why are you afraid?','My team is very popular.','Are there any shops here?','He is not in the class.','We return home at five.'];
+const TR=[['He is happy.','neg',"He is not happy."],['They are at school.','q','Are they at school?'],['She has a dog.','neg','She does not have a dog.'],['There is a park here.','q','Is there a park here?'],['We are ready.','neg','We are not ready.'],['You are a pupil.','q','Are you a pupil?'],['I have a bike.','neg','I do not have a bike.'],['There are many birds.','neg','There are not many birds.'],['Tom is clever.','q','Is Tom clever?'],['He has a sister.','q','Does he have a sister?'],['I am afraid.','neg','I am not afraid.'],['The boys have a ball.','q','Do the boys have a ball?']];
+const FILL=[['I am ___ to see you. (שמח)','glad'],['The snow monkeys do not like the ___. (קור)','cold'],['There is snow on the ___. (הר)','mountain'],['Japan has many ___. (איים)','islands'],['He is a ___ singer. (מפורסם)','famous'],['I can not ___ what to eat. (להחליט)','decide'],['Yesterday I ___ a monkey. (ראיתי)','saw'],['Football is a ___ game. (פופולרי)','popular'],['She is ___ of dogs. (פוחדת)','afraid'],['We are in the same ___. (קבוצה)','team'],['Please ___ your bag here. (להשאיר)','leave'],['Monkeys are ___ animals. (חכמים)','clever'],['We love to walk in ___. (טבע)','nature'],['I have ___ friends. (כמה)','several'],['What is the ___? (סיבה)','reason']];
+const WR=[...ORD.map((x,i)=>({id:'o'+i,t:'write',type:'order',q:'סדרו את המילים למשפט:',o:[x],e:'משפט חיוב: נושא + פועל. שאלה: פועל או מילת שאלה בהתחלה.'})),
+ ...TR.map(([a,m,b],i)=>({id:'t'+i,t:'write',type:1,q:`כתבו את המשפט ${m==='neg'?'<b>בשלילה</b>':'<b>כשאלה</b>'}:<div class="en">${a}</div>`,o:[b],e:m==='neg'?'שלילה: am/is/are + not, או do/does + not + have.':'שאלה: am/is/are או Do/Does עוברים להתחלה.'})),
+ ...FILL.map(([a,b],i)=>({id:'f'+i,t:'write',type:1,q:`השלימו את המילה:<div class="en">${a.split(' (')[0]}</div>(${a.split(' (')[1]}`,o:[b],e:`המילה: <span class="en">${b}</span>`}))];
+const free=w=>({id:'fr:'+w[0],t:'write',type:'free',word:w[0].replace('...','').trim(),q:`כתבו משפט משלכם עם המילה <b class="en">${w[0].replace('...','').trim()}</b> (${w[1]})`,o:[w[3]],e:''});
+// ---- listening ----
+const HEAR=[['Dan has a red bike.','What colour is the bike?','Red|Blue|Green'],['There are five boys in the park.','How many boys are there?','Five|Four|Nine'],['My sister is afraid of dogs.','Who is afraid?','The sister|The dog|The brother'],['We are on a small island.','Where are they?','On an island|On a mountain|At school'],['She does not have a cat. She has a fish.','What does she have?','A fish|A cat|A bird'],['The team is glad because they won.','Why is the team glad?','They won.|They are cold.|They are late.'],['Tom returns home at six.','When does Tom return?','At six|At three|At ten'],['I saw several monkeys on the mountain.','What did the speaker see?','Monkeys|Horses|Robots'],['He wants to order a pizza, not a salad.','What does he want?','A pizza|A salad|A soup'],['There is a famous singer in our town.','Who is in the town?','A famous singer|A new teacher|A team'],['Dana can not decide which book to pick.','What is hard for Dana?','To pick a book|To find her bag|To write a letter'],['The cold is the reason we are at home.','Where are they?','At home|In the park|In the sea'],['My uncle has about a thousand stamps.','What does the uncle have?','Stamps|Coins|Books']];
+const LS=[...HEAR.map(([a,q,o],i)=>({id:'h'+i,t:'listen',listen:a,q:`<div class="en">${q}</div>`,o:o.split('|'),e:'אפשר לשמוע שוב ולחפש את מילת המפתח.'})),...W.map(w=>({id:'lw:'+w[0],t:'listen',listen:w[0].replace('...',''),q:'שמעו את המילה. מה הפירוש שלה?',o:[w[1],...sh(W.filter(x=>x!==w)).slice(0,3).map(x=>x[1])],e:`שמעתם: <span class="en">${w[0]}</span>`}))];
+
+// question builders (id is stable so mistakes can be rebuilt)
+function vq(kind,w){const [en,he,pos]=w;const others=f=>sh(W.filter(x=>x!==w&&f(x))).slice(0,3);
+ if(kind==='eh')return{id:'eh:'+en,t:'voc',q:`מה הפירוש של <b class="en">${en}</b>?`,say:en,o:[he,...others(x=>1).map(x=>x[1])],e:`${en} = ${he}. משפט: <div class="en">${w[3]}</div>`};
+ if(kind==='he')return{id:'he:'+en,t:'voc',q:`איך אומרים <b>"${he}"</b> באנגלית?`,o:[en,...others(x=>1).map(x=>x[0])],e:`${he} = <b class="en">${en}</b>`};
+ if(kind==='pos')return{id:'pos:'+en,t:'pos',q:`מה חלק הדיבר של <b class="en">${en}</b>?`,say:en,o:[POS[pos],...Object.keys(POS).filter(k=>k!==pos).map(k=>POS[k])],e:`${en} (${he}) הוא ${POS[pos]}.<br>שם עצם = דבר/אדם/מקום · פועל = פעולה · שם תואר = מתאר איך משהו.`};
+ return{id:'sp:'+en,t:'spell',type:1,q:`כתבו באנגלית: <b>"${he}"</b>`,say:en,o:[en],e:`כותבים: <b class="en">${en}</b> · <span class="en">${en.split('').join(' - ')}</span>`}}
+const gq=x=>({...x,q:`<div class="en">${x.q}</div>`});
+function byId(id){const b=WR.find(y=>y.id===id)||LS.find(y=>y.id===id);if(b)return b;if(id.startsWith('fr:')){const w=W.find(y=>y[0]===id.slice(3));return w&&free(w)}if(id[0]==='g'||id[0]==='G'){const x=G.find(y=>y.id===id);return x&&gq(x)}const[k,en]=id.split(/:(.*)/);const w=W.find(y=>y[0]===en);if(!w)return null;return vq(k,w)}
+const posWords=W.filter(w=>w[2]);
+function pool(level,topic){let r=[];
+ if(topic==='listen')return sh([...sh(LS.filter(x=>x.id[0]==='h')).slice(0,6),...sh(LS.filter(x=>x.id[0]==='l')).slice(0,4)]);
+ if(topic==='write')return sh([...sh(WR.filter(x=>x.id[0]==='o')).slice(0,3),...sh(WR.filter(x=>x.id[0]==='t')).slice(0,3),...sh(WR.filter(x=>x.id[0]==='f')).slice(0,3)]).concat(free(sh(W.filter(w=>w[2]))[0]));
+ if(topic==='voc'||topic==='all')r.push(...W.map(w=>vq(level===1?'eh':'he',w)));
+ if(topic==='pos'||topic==='all'&&level>1)r.push(...posWords.map(w=>vq('pos',w)));
+ if(topic==='spell'||topic==='all'&&level===3)r.push(...SPELL.map(s=>vq('sp',W.find(w=>w[0]===s))));
+ const gr=G.filter(x=>x.l===level&&(topic==='all'||x.t===topic)).map(gq);
+ if(topic==='all')return sh([...sh(r).slice(0,6),...sh(gr).slice(0,6)]);
+ return sh([...r,...gr]).slice(0,10)}
+
+function record(q,ok){const st=DB.stats[q.t]||(DB.stats[q.t]=[0,0]);st[0]+=ok?1:0;st[1]++;save();if(q.t==='read')return;if(ok){const m=DB.miss[q.id];if(m&&++m.s>=2)delete DB.miss[q.id]}else DB.miss[q.id]={s:0,t:q.t};save()}
+const PRAISE=['כל הכבוד! 🎉','מעולה! 🌟','אלוף! 🏆','בול! 🎯','יפה מאוד! 👏'];
+const CHEER=['כמעט! טעות היא דרך ללמוד 💪','לא נורא, עכשיו נדע 🌱','ניסיון טוב! בוא נראה למה 🔍'];
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/\b(he|she|it|there)'s\b/g,'$1 is').replace(/[.?!,]/g,'').replace(/\s+/g,' ').trim();
+
+function quiz(qs,{title,exam,back,passage,onEnd,hint}){let i=0,score=0,streak=0;const wrong=[];
+ const next=()=>{if(i>=qs.length)return end();const q=qs[i];
+  view(`<h2>${title}</h2><div class="mut">שאלה ${i+1} מתוך ${qs.length}</div><div class="bar rope"><i style="width:${i/qs.length*100}%"></i><div style="right:${i/qs.length*100}%">${monkey()}</div></div>`);
+  if(passage&&q.read)el(`<b>קראו את הקטע:</b><p class="en" style="white-space:pre-line">${passage}</p>`,'card');
+  const c=el(`<div style="font-size:1.15rem">${q.q}</div>`,'card pop');
+  if(hint&&!exam){const h=btn('רמז',()=>{h.outerHTML=`<div class="mut">${hint}</div>`},'hintbtn');c.appendChild(h)}
+  if(q.say)c.appendChild(btn('🔊 להשמעה',()=>say(q.say)));
+  if(q.listen){c.appendChild(btn('▶ השמעה',()=>say(q.listen),'pri opt'));say(q.listen)}
+  const done=(ok,given)=>{if(q.type!=='free')record(q,ok);if(!exam){reward(ok);const m=app.querySelector('.rope div');if(m)m.innerHTML=monkey(ok?'yes':'no')}if(q.listen&&!exam)c.insertAdjacentHTML('beforeend',`<div class="en mut">${q.listen}</div>`);if(ok){score++;streak++;if(!exam){DB.stars++;save()}}else{streak=0;wrong.push({q,given})}
+   if(exam){i++;next();return}
+   const f=el(ok?`<b>${PRAISE[Math.random()*5|0]}</b>${streak>2?` רצף של ${streak}! 🔥`:''}<div>${q.e}</div>`:`<b>${CHEER[Math.random()*3|0]}</b><div>התשובה הנכונה: <b>${T(q.o[0])}</b></div><div>${q.e}</div>`,'fb pop '+(ok?'ok':'no'));
+   if(ok&&streak%3===0)confetti(50);if(!ok)c.classList.add('shake');
+   const n=btn('המשך ←',()=>{i++;next()},'pri opt');app.appendChild(n);f.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  if(q.type==='order'){const words=q.o[0].split(' ');let mix=sh(words);if(mix.join(' ')===q.o[0])mix.reverse();const picked=[];
+   const out=document.createElement('div'),r=document.createElement('div');out.className='card en';r.className='row';r.dir='ltr';c.append(out,r);let used=false;
+   const draw=()=>out.textContent=picked.map(x=>x.w).join(' ')||'...';draw();
+   mix.forEach(w=>{const b=btn(esc(w),()=>{picked.push({w,b});b.disabled=true;draw()});r.appendChild(b)});
+   c.appendChild(btn('מחיקת המילה האחרונה',()=>{if(used)return;const x=picked.pop();if(x){x.b.disabled=false;draw()}},'opt'));
+   const go=btn('בדיקה ✓',()=>{if(used||picked.length<words.length)return;used=true;go.disabled=true;const g=picked.map(x=>x.w).join(' ');done(norm(g)===norm(q.o[0]),g)},'pri opt');c.appendChild(go)}
+  else if(q.type==='free'){const inp=document.createElement('textarea');inp.rows=2;inp.spellcheck=false;inp.setAttribute('autocorrect','off');c.appendChild(inp);const msg=document.createElement('div');c.appendChild(msg);let used=false;
+   const go=btn('בדיקה ✓',()=>{if(used)return;const v=inp.value.trim(),miss=[];
+    if(!v.toLowerCase().includes(q.word.toLowerCase()))miss.push('להשתמש במילה '+q.word);if(!/^[A-Z]/.test(v))miss.push('להתחיל באות גדולה');if(!/[.?!,]$/.test(v))miss.push('לסיים בסימן פיסוק');if(v.split(/\s+/).length<4)miss.push('לכתוב לפחות 4 מילים');
+    if(miss.length){msg.innerHTML=`<div class="fb no">כמעט. צריך: ${miss.join(' · ')}</div>`;return}
+    used=true;go.disabled=true;inp.disabled=true;score++;DB.stars++;reward(true);
+    msg.innerHTML=`<div class="fb ok"><b>המשפט עומד בבדיקה הבסיסית.</b><div>הבדיקה לא בודקת דקדוק. כדאי להראות למבוגר.</div><div>דוגמה: <span class="en">${q.o[0]}</span></div></div>`;
+    app.appendChild(btn('המשך ←',()=>{i++;next()},'pri opt'))},'pri opt');c.appendChild(go)}
+  else if(q.type){const inp=document.createElement('input');inp.type='text';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocorrect','off');c.appendChild(inp);
+   let used=false;const go=()=>{if(used||!inp.value.trim())return;used=true;inp.disabled=true;b.disabled=true;done(norm(inp.value)===norm(q.o[0]),inp.value)};
+   const b=btn('בדיקה ✓',go,'pri opt');c.appendChild(b);inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  else{const bs=sh(q.o).map(o=>{const b=btn(T(o),()=>{bs.forEach(x=>{x.disabled=true;if(!exam&&x.dataset.v===q.o[0])x.classList.add('ok')});if(!exam&&o!==q.o[0])b.classList.add('no');done(o===q.o[0],o)},'opt');b.dataset.v=o;c.appendChild(b);return b})}};
+ const end=()=>{if(onEnd)onEnd(score/qs.length);const p=Math.round(score/qs.length*100);DB.hist.unshift({d:new Date().toLocaleDateString('he-IL'),n:title,p});DB.hist=DB.hist.slice(0,30);if(exam)DB.stars+=score;save();
+  const msg=p>=90?'וואו! ביצוע מצוין! אתה מוכן למבחן 🏆':p>=75?'עבודה יפה מאוד! עוד קצת חיזוק ואתה שם 🌟':p>=55?'התחלה טובה! חזור על הטעויות ונסה שוב 💪':'כל ניסיון מחזק אותך. נלמד יחד ונסה שוב 🌱';
+  view(`<div class="card pop" style="text-align:center"><div class="face" style="width:130px">${monkey(p>=55?'yes':'ok')}</div><div class="big">${p}</div><p>${score} תשובות נכונות מתוך ${qs.length}</p><p><b>${msg}</b></p></div>`);
+  const strong={},weak={};qs.forEach(q=>strong[q.t]=1);wrong.forEach(w=>weak[w.q.t]=(weak[w.q.t]||0)+1);
+  const good=Object.keys(strong).filter(t=>!weak[t]).map(t=>TOPICS[t]),bad=Object.keys(weak).map(t=>`${TOPICS[t]} (${weak[t]})`);
+  el((good.length?`<p>✅ <b>חזק ב:</b> ${good.join(', ')}</p>`:'')+(bad.length?`<p>🎯 <b>כדאי לחזק:</b> ${bad.join(', ')}</p>`:''),'card');
+  if(wrong.length){el('<h3>מה למדנו מהטעויות</h3>'+wrong.map(w=>`<div class="fb no">${w.q.q}<div>ענית: ${T(w.given)}</div><div>נכון: <b>${T(w.q.o[0])}</b></div><div class="mut">${w.q.e}</div></div>`).join(''),'card');
+   app.appendChild(btn('🔁 תרגול הטעויות',()=>quiz(sh(wrong.map(w=>w.q)),{title:'תיקון טעויות',back}),'pri opt'))}
+  app.appendChild(btn('חזרה',back,'opt'));if(p>=75)confetti(180)};
+ next()}
+
+const IC={learn:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',practice:'<path d="M4 20l4-1L20 7l-3-3L5 16z"/>',exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/>',miss:'<path d="M4 12a8 8 0 1 0 3-6"/><path d="M4 4v4h4"/>',game:'<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M15 13h.1M18 13h.1"/>',story:'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',listen:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',write:'<path d="M4 20h16M6 16l10-10 3 3L9 19H6z"/>'};
+const RANKS=[[0,'מתחיל'],[60,'לוחם'],[180,'גיבור'],[400,'אלוף']];
+const mastered=t=>{const x=DB.stats[t];return x&&x[0]>=10&&x[0]/x[1]>=.8};
+const BT=['voc','pos','spell','pro','have','there','be','write','listen'];
+function home(){const n=Object.keys(DB.miss).filter(byId).length;view(`<h1>אלופי האנגלית</h1><p class="mut">מבחן באנגלית · יום שלישי 29.12</p>`);
+ let i=0;RANKS.forEach((r,j)=>{if(DB.stars>=r[0])i=j});const cur=RANKS[i],nx=RANKS[i+1];
+ el(`<b>דרגה: ${cur[1]}</b><div class="bar"><i style="width:${nx?(DB.stars-cur[0])/(nx[0]-cur[0])*100:100}%"></i></div><div class="mut">${nx?`עוד ${nx[0]-DB.stars} כוכבים לדרגת ${nx[1]}`:'הגעת לדרגה הגבוהה ביותר'}</div><div class="row" style="margin-top:8px">${BT.map(t=>`<span class="badge ${mastered(t)?'on':''}">${mastered(t)?'✔ ':''}${TOPICS[t]}</span>`).join('')}</div><div class="mut">תג נדלק אחרי 10 תשובות נכונות בנושא, עם 80% הצלחה.</div>`,'card');
+ const t=el('','tiles');[['learn','לימוד','מילים ודקדוק',learn],['practice','תרגול','קל · בינוני · קשה',practice],['exam','בחינה','ברמת מבחן מופת',exams],['miss','הטעויות שלי',n?n+' לחזרה':'אין כרגע',mistakes],['write','כתיבה','משפטים ומילים',()=>quiz(pool(2,'write'),{title:'כתיבה',back:home})],['listen','האזנה','שומעים ועונים',()=>quiz(pool(2,'listen'),{title:'האזנה',back:home})],['story','סיפורים','סדרה ואנשים',stories],['game','משחקים','כתיב וזיכרון',games]].forEach(([ic,a,sub,f])=>t.appendChild(btn(`<svg viewBox="0 0 24 24">${IC[ic]}</svg>${a}<small>${sub}</small>`,f,'tile')));
+ if(DB.hist.length)el('<h3>ההתקדמות שלי</h3><table>'+DB.hist.slice(0,8).map(h=>`<tr><td>${h.d}</td><td>${h.n}</td><td><b>${h.p}</b></td></tr>`).join('')+'</table>','card')}
+function learn(){view('<h2>📚 לימוד</h2>');app.appendChild(btn('🃏 כרטיסיות – עמוד 12',()=>cards(W.filter(w=>w[5]===12)),'pri opt'));app.appendChild(btn('🃏 כרטיסיות – עמוד 20',()=>cards(W.filter(w=>w[5]===20)),'pri opt'));app.appendChild(btn('✍️ 10 מילות הכתיב',()=>cards(SPELL.map(s=>W.find(w=>w[0]===s))),'pri opt'));app.appendChild(btn('📋 כל המילים ברשימה',list,'opt'));
+ el('<h3>דקדוק</h3>');Object.keys(LESSONS).forEach(k=>app.appendChild(btn(TOPICS[k],()=>lesson(k),'opt')))}
+function cards(ws,i=0){const w=ws[i];view(`<div class="mut">כרטיס ${i+1} מתוך ${ws.length}</div>`);
+ const c=el(`<div class="big en" style="text-align:center">${w[0]}</div><div class="big">${w[1]}</div><p style="text-align:center">${w[2]?'<span class="badge">'+POS[w[2]]+'</span> ':''}${SPELL.includes(w[0])?'<span class="badge">✍️ לדעת לכתוב</span>':''}</p><p class="en">${w[3]}</p><p>${w[4]}</p>`,'card pop');
+ const r=document.createElement('div');r.className='row';c.appendChild(r);r.append(btn('🔊 מילה',()=>say(w[0])),btn('🔊 משפט',()=>say(w[3])));if(SPELL.includes(w[0]))r.append(btn('🔡 איות',()=>say(w[0].toUpperCase().split('').join(', '))));
+ const n=el('','row');if(i)n.append(btn('→ הקודם',()=>cards(ws,i-1)));n.append(i<ws.length-1?btn('הבא ←',()=>cards(ws,i+1),'pri'):btn('סיימתי! לתרגול',practice,'pri'))}
+function list(){view('<h2>כל המילים</h2>');[12,20].forEach(p=>{const c=el(`<h3>עמוד ${p}</h3>`,'card');W.filter(w=>w[5]===p).forEach(w=>{const b=btn(`🔊 <b class="en">${w[0]}</b> — ${w[1]}${w[2]?' <span class="mut">· '+POS[w[2]]+'</span>':''}${SPELL.includes(w[0])?' ✍️':''}`,()=>say(w[0]),'opt');c.appendChild(b)})})}
+function lesson(k){const[intro,tb,ex]=LESSONS[k];view(`<h2>${TOPICS[k]}</h2>`);const c=el(`<p><b>${intro}</b></p><table>${tb.map(r=>`<tr><td>${T(r[0])}</td><td><b>${T(r[1])}</b></td></tr>`).join('')}</table><h3>דוגמאות</h3>`,'card');
+ ex.forEach(x=>{const say1=t=>c.appendChild(btn(`🔊 <span class="en">${t}</span>`,()=>say(t.replace('→',',')),'opt'));const m=x.match(/^([^A-Za-z]+:)\s*([A-Z].*)$/);
+  if(isEn(x))say1(x);else if(m){c.insertAdjacentHTML('beforeend',`<p><b>${m[1]}</b></p>`);say1(m[2])}else c.insertAdjacentHTML('beforeend',`<p>${x.replace(/([A-Za-z][A-Za-z' \/]*[A-Za-z])/g,'<bdi dir="ltr">$1</bdi>')}</p>`)});
+ app.appendChild(btn('✏️ לתרגל את הנושא',()=>practiceTopic(k),'pri opt'));app.appendChild(btn('חזרה',learn,'opt'))}
+const LV=['','🟢 קל','🟡 בינוני','🔴 קשה'];
+function practice(){view('<h2>✏️ תרגול</h2><p>בחרו רמה (מעורב):</p>');[1,2,3].forEach(l=>app.appendChild(btn(LV[l],()=>quiz(pool(l,'all'),{title:'תרגול '+LV[l],back:practice}),'pri opt')));
+ el('<h3>או לפי נושא</h3>');Object.keys(TOPICS).forEach(k=>app.appendChild(btn(TOPICS[k],()=>practiceTopic(k),'opt')))}
+function practiceTopic(k){view(`<h2>${TOPICS[k]}</h2>`);const go=l=>quiz(pool(l,k),{title:TOPICS[k]+(['write','listen'].includes(k)?'':' '+LV[l]),back:practice});
+ if(k==='write'||k==='listen')app.appendChild(btn('התחל',()=>go(2),'pri opt'));else if(['pro','have','there','be'].includes(k))[1,2,3].forEach(l=>app.appendChild(btn(LV[l],()=>go(l),'pri opt')));
+ else if(k==='voc'){app.appendChild(btn('🟢 מאנגלית לעברית',()=>go(1),'pri opt'));app.appendChild(btn('🟡 מעברית לאנגלית',()=>go(2),'pri opt'))}
+ else app.appendChild(btn('התחל',()=>go(2),'pri opt'));app.appendChild(btn('חזרה',practice,'opt'))}
+function exams(){view('<h2>📝 בחינה</h2><div class="card">25 שאלות: הבנת הנקרא, אוצר מילים, חלקי דיבר, דקדוק וכתיב. כמו במבחן אמיתי: התשובות והמשוב מופיעים <b>רק בסוף</b>.<div class="mut">מבחן תרגול בסגנון מבחני מופת, לא מבחן רשמי של משרד החינוך.</div></div>');
+ EXAM.forEach((x,i)=>app.appendChild(btn('מבחן '+'אב'[i]+"'",()=>{
+  const rd=x.q.map((q,j)=>({id:'r'+i+j,t:'read',read:1,q:`<div class="en">${q[0]}</div>`,o:q[1].split('|'),e:'חפשו בקטע את המשפט שעונה על השאלה.'}));
+  const vw=sh(W);const vocab=[...vw.slice(0,3).map(w=>vq('eh',w)),...vw.slice(3,6).map(w=>vq('he',w))];
+  const pos=sh(posWords).slice(0,3).map(w=>vq('pos',w));
+  const gram=['pro','have','there','be'].flatMap(t=>[2,3].map(l=>gq(sh(G.filter(g=>g.t===t&&g.l===l))[0])));
+  const sp=sh(SPELL).slice(0,3).map(s=>vq('sp',W.find(w=>w[0]===s)));
+  quiz([...rd,...vocab,...pos,...gram,...sp],{title:'מבחן '+'אב'[i]+"'",exam:true,back:exams,passage:x.text})},'pri opt')))}
+TOPICS.read='הבנת הנקרא';
+const practiceKeys=()=>Object.keys(TOPICS).filter(k=>k!=='read');
+practice=function(){view('<h2>✏️ תרגול</h2><p>בחרו רמה (מעורב):</p>');[1,2,3].forEach(l=>app.appendChild(btn(LV[l],()=>quiz(pool(l,'all'),{title:'תרגול '+LV[l],back:practice}),'pri opt')));el('<h3>או לפי נושא</h3>');practiceKeys().forEach(k=>app.appendChild(btn(TOPICS[k],()=>practiceTopic(k),'opt')))};
+function mistakes(){const qs=Object.keys(DB.miss).map(byId).filter(Boolean);view('<h2>📓 הטעויות שלי</h2>');
+ if(!qs.length){el('<div class="trophy">🌟</div><p style="text-align:center">אין טעויות לחזרה. כל הכבוד!</p>','card');return}
+ const c={};qs.forEach(q=>c[q.t]=(c[q.t]||0)+1);
+ el(`<p>${qs.length} שאלות לחזרה:</p>${Object.entries(c).map(([t,n])=>`<div>• ${TOPICS[t]}: ${n}</div>`).join('')}<p class="mut">שאלה יוצאת מהרשימה אחרי 2 תשובות נכונות ברצף. טעויות בהבנת הנקרא מוסברות בסוף המבחן.</p>`,'card');
+ app.appendChild(btn('🔁 לתקן עכשיו',()=>quiz(sh(qs).slice(0,12),{title:'תיקון טעויות',back:mistakes}),'pri opt'));
+ Object.keys(c).filter(t=>LESSONS[t]).forEach(t=>app.appendChild(btn('📚 לחזור על '+TOPICS[t],()=>lesson(t),'opt')))}
+function games(){view('<h2>🔤 משחקים</h2>');app.appendChild(btn('👂 הכתבה: שומעים וכותבים (10 מילים)',()=>quiz(sh(SPELL).map(s=>{const q=vq('sp',W.find(w=>w[0]===s));q.q='לחצו להשמעה וכתבו את המילה.<br>'+q.q;return q}),{title:'הכתבה',back:games}),'pri opt'));
+ app.appendChild(btn('🧩 סדרו את האותיות',()=>scramble(sh(SPELL),0),'pri opt'));app.appendChild(btn('🧠 משחק זיכרון',memory,'pri opt'))}
+function scramble(ws,i){if(i>=ws.length){view('<div class="card pop"><div class="trophy">🏆</div><p style="text-align:center"><b>כל הכבוד! סידרת את כל המילים!</b></p></div>');app.appendChild(btn('חזרה',games,'pri opt'));confetti(180);return}
+ const w=W.find(x=>x[0]===ws[i]);view(`<div class="mut">מילה ${i+1}/${ws.length}</div>`);const c=el(`<div class="big">${w[1]}</div>`,'card');c.appendChild(btn('🔊 רמז קולי',()=>say(w[0])));
+ const out=el('','card big en');out.style.textAlign='center';out.textContent='_ '.repeat(w[0].length);let typed='';
+ const r=el('','row');r.dir='ltr';r.style.justifyContent='center';let letters=sh(w[0].split(''));if(letters.join('')===w[0])letters.reverse();
+ letters.forEach(l=>{const b=btn(l,()=>{typed+=l;b.disabled=true;b.style.opacity=.25;out.textContent=typed+' _'.repeat(w[0].length-typed.length);
+  if(typed.length===w[0].length){const ok=typed===w[0];record({id:'sp:'+w[0],t:'spell'},ok);if(ok){DB.stars++;save();out.classList.add('pop');confetti(40);say(w[0]);app.appendChild(btn('🎉 מעולה! למילה הבאה',()=>scramble(ws,i+1),'pri opt'))}else{out.classList.add('shake');app.appendChild(btn(`כמעט! כותבים <span class="en">${w[0]}</span>. ננסה שוב`,()=>scramble(ws,i),'opt'))}}});b.style.fontSize='1.5rem';r.appendChild(b)});
+ app.appendChild(btn('↺ התחל את המילה מחדש',()=>scramble(ws,i),'opt'))}
+function memory(){view('<h2>🧠 זיכרון</h2><p>התאימו מילה באנגלית לפירוש בעברית.</p>');const ws=sh(W).slice(0,6);const t=el('','tiles');let open=[],found=0,moves=0,lock=false;
+ sh(ws.flatMap(w=>[[w[0],w[0]],[w[1],w[0]]])).forEach(([label,key])=>{const b=btn('❓',()=>{if(lock||open.some(o=>o.b===b)||b.disabled)return;b.innerHTML=T(label);b.classList.add('pop');if(label===key)say(key);open.push({b,key});
+  if(open.length===2){moves++;const[x,y]=open;if(x.key===y.key){[x,y].forEach(o=>{o.b.disabled=true;o.b.classList.add('ok')});open=[];if(++found===6){DB.stars+=6;save();el(`<b>כל הכבוד! 🎉 סיימת ב-${moves} ניסיונות.</b>`,'fb ok pop');app.appendChild(btn('עוד משחק',memory,'pri opt'));confetti(150)}}else{lock=true;setTimeout(()=>{[x,y].forEach(o=>o.b.textContent='❓');open=[];lock=false},1100)}}},'tile');t.appendChild(b)})}
+const FORMS={'glad':'glad','leave':'leave','team':'team','love':'love|loved|loves','island':'islands?','anything':'anything','order':'order','pick':'picks?','popular':'popular','hit':'hit','million':'million','mountain':'mountain','several':'several','thousand':'thousand','the cold':'the cold','nature':'nature','saw':'saw','about':'about','afraid':'afraid','clever':'clever','reason':'reason','still':'still','decide':'decides?|decided','return':'return','famous':'famous','Dear ...':'Dear'};
+const RX=new RegExp('\\b('+Object.values(FORMS).join('|')+')\\b','g');
+const keyOf=m=>Object.keys(FORMS).find(k=>new RegExp('^(?:'+FORMS[k]+')$').test(m));
+function tip(t){let d=$('#tip');if(!d){d=document.createElement('div');d.id='tip';document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(tip.t);tip.t=setTimeout(()=>d.hidden=true,2200)}
+function stories(){view('<h2>סיפורים</h2><h3>סדרה: משימה ביפן (גיבורי מארוול)</h3>');
+ CH.forEach((c,i)=>{const open=i===0||DB.done['ch'+(i-1)];const b=btn(`<span class="en">${c.title}</span><div class="mut">${open?(DB.done['ch'+i]?'✔ הושלם · ':'')+'דגש: '+TOPICS[c.focus]:'נעול: סיימו את הפרק הקודם'}</div>`,()=>chapterWords(i),'opt');b.disabled=!open;app.appendChild(b)});
+ el('<h3>אנשים שהשפיעו</h3>');PEOPLE.forEach((p,i)=>app.appendChild(btn(`<span class="en">${p.title}</span>${DB.done['p'+i]?' ✔':''}`,()=>read(p,'p'+i),'opt')))}
+function chapterWords(i){const c=CH[i];view(`<h2 class="en" style="text-align:left">${c.title}</h2><p>המילים של הפרק (לחיצה משמיעה):</p>`);const d=el('','card');c.words.forEach(n=>{const w=W.find(x=>x[0]===n);d.appendChild(btn(`<b class="en">${w[0]}</b> — ${w[1]}`,()=>say(w[0]),'opt'))});
+ app.appendChild(btn('לקריאת הפרק ←',()=>read(c,'ch'+i),'pri opt'));app.appendChild(btn('חזרה',stories,'opt'))}
+function read(s,key){view(`<h2 class="en" style="text-align:left">${s.title}</h2><p class="mut">מילה צבועה: לחיצה לתרגום. ▶ משמיע משפט.</p>`);const c=el('','card');const he=[];
+ s.lines.forEach(([en,h])=>{const row=document.createElement('div');row.className='line';row.appendChild(btn('▶',()=>say(en)));const p=document.createElement('p');p.className='en';p.innerHTML=esc(en).replace(RX,'<span class="w">$1</span>');row.appendChild(p);c.appendChild(row);const d=document.createElement('div');d.className='mut';d.textContent=h;d.hidden=true;c.appendChild(d);he.push(d)});
+ c.querySelectorAll('.w').forEach(x=>x.onclick=()=>{const w=W.find(y=>y[0]===keyOf(x.textContent));if(w){tip(`${w[0]} = ${w[1]}`);say(x.textContent)}});
+ app.appendChild(btn('השמעת כל הסיפור',()=>say(s.lines.map(l=>l[0]).join(' ')),'opt'));app.appendChild(btn('הצג / הסתר תרגום',()=>he.forEach(d=>d.hidden=!d.hidden),'opt'));
+ app.appendChild(btn('לשאלות ←',()=>{const comp=s.q.map((q,j)=>({id:'s'+key+j,t:'read',q:`<div class="en">${q[0]}</div>`,o:q[1].split('|'),e:'חזרו לסיפור ומצאו את המשפט.'}));
+  const topic=s.focus||sh(['pro','have','there','be'])[0];const gr=sh(G.filter(x=>x.t===topic&&x.l<3)).slice(0,s.focus?3:1).map(gq);const wr=s.focus?sh(WR.filter(x=>x.id[0]==='o')).slice(0,1):[];
+  quiz([...comp,...gr,...wr],{title:s.title,back:stories,onEnd:r=>{if(r>=.7){DB.done[key]=1;save()}}})},'pri opt'));
+ el('<p class="mut">כדי להשלים את הסיפור צריך לענות נכון על 70% מהשאלות.</p>')}
+// ---- mountain layer ----
+DB={coins:0,own:['none'],on:'none',seen:{},pr:{},le:{},st:{},best:0,days:0,last:'',mute:false,...DB};
+const ITEMS=[['none','בלי כלום',0],['antenna','אנטנה כפולה',100],['visor','משקף לייזר',200],['cape','גלימה',350],['jet','תרמיל סילון',500],['halo','הילת אנרגיה',900]];
+const EX={none:'',antenna:'<path stroke="#00d5ff" stroke-width="4" d="M45 24L32 6M75 24L88 6"/><circle cx="32" cy="6" r="6" fill="#ff2e88"/><circle cx="88" cy="6" r="6" fill="#ff2e88"/>',
+visor:'<rect x="34" y="42" width="52" height="16" rx="3" fill="#ff2e88" opacity=".85"/><path stroke="#fff" stroke-width="3" d="M40 47h16"/>',
+halo:'<ellipse cx="60" cy="12" rx="32" ry="8" fill="none" stroke="#ffe45c" stroke-width="5"/>'};
+const BACK={cape:'<path fill="#ff2e88" d="M38 78L14 128q22-10 46-2 24-8 46 2L82 78z"/>',jet:'<g fill="#7a5cff"><rect x="18" y="76" width="18" height="34" rx="7"/><rect x="84" y="76" width="18" height="34" rx="7"/></g><path fill="#ffb03a" d="M21 110l6 20 6-20zM87 110l6 20 6-20z"/>'};
+const monkey=(m='ok',on=DB.on)=>`<svg viewBox="0 0 124 134" style="display:block;width:100%" aria-hidden="true">${BACK[on]||''}<ellipse cx="60" cy="130" rx="28" ry="4" fill="#0006"/><rect x="36" y="78" width="48" height="36" rx="12" fill="#d9d5f5"/><path fill="#d9d5f5" d="M42 112h13v16H42zM65 112h13v16H65z"/><rect x="50" y="88" width="20" height="10" rx="2" fill="#00d5ff"/><rect x="24" y="22" width="72" height="56" rx="18" fill="#eeeaff"/><rect x="32" y="32" width="56" height="36" rx="10" fill="#17123a"/>${m==='yes'?'<path fill="none" stroke="#3ee6a0" stroke-width="4" stroke-linecap="round" d="M41 49q6-8 12 0M67 49q6-8 12 0M49 57q11 10 22 0"/>':`<circle cx="47" cy="47" r="5" fill="#00d5ff"/><circle cx="73" cy="47" r="5" fill="#00d5ff"/><path fill="none" stroke="#00d5ff" stroke-width="3" stroke-linecap="round" d="${m==='no'?'M51 62q9-7 18 0':'M51 58q9 6 18 0'}"/>`}${EX[on]||''}</svg>`;
+let ac;function beep(...f){if(DB.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext);f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function reward(ok){if(ok){DB.coins+=10;beep(523,659,784)}else beep(220,175);const d=new Date().toDateString();if(DB.last!==d){DB.days=DB.last===new Date(Date.now()-864e5).toDateString()?DB.days+1:1;DB.last=d}save()}
+const STN=[['pro','He',50,13,'#7a5cff'],['have','has',81,30,'#00a6d6'],['there','is',81,66,'#0fae7a'],['be','am',50,80,'#e0742a'],['voc','Aa',19,66,'#c23bd6'],['spell','abc',19,30,'#d63b5c']];
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const scene=`<svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#4b3fa8" stroke-width="2"><circle cx="200" cy="225" r="86" stroke-dasharray="3 9"/><circle cx="200" cy="225" r="160"/><path stroke-dasharray="2 8" d="M200 61L324 141V310L200 390 76 310V141z"/></g><g fill="#fff"><circle cx="30" cy="30" r="2"/><circle cx="370" cy="50" r="1.5"/><circle cx="130" cy="150" r="1.5"/><circle cx="265" cy="160" r="2"/><circle cx="140" cy="310" r="2"/><circle cx="275" cy="300" r="1.5"/><circle cx="40" cy="440" r="2"/><circle cx="360" cy="430" r="2"/><circle cx="200" cy="140" r="1"/></g><path stroke="#00d5ff" stroke-width="2" opacity=".6" d="M20 90l60-24M320 420l60-24"/></svg>`;
+home=function(){clearInterval(blitzT);const n=Object.keys(DB.miss).filter(byId).length;
+ const days=Math.round((new Date(2026,11,29)-new Date().setHours(0,0,0,0))/864e5);
+ view(`<h1>מבצע היקום</h1><div class="row" style="justify-content:center">${days>=0?`<span class="badge">${days===0?'המבחן היום, בהצלחה!':days===1?'המבחן מחר':'עוד '+days+' ימים למבחן'}</span>`:''}<span class="badge">${DB.coins} גבישים</span>${DB.days>1?`<span class="badge">${DB.days} ימים ברצף</span>`:''}</div>`);
+ el(`<div class="row" style="flex-wrap:nowrap"><div style="width:74px;flex:none">${monkey()}</div><div><b>סוכן, היקום צריך אותך.</b><div class="mut">כל כוכב לכת הוא נושא מהמבחן.</div></div></div>`,'card');
+ const map=el(scene);map.id='map';
+ const put=(label,x,y,name,sub,fn,cls)=>{const b=btn(`<b>${label}</b><span>${name}</span><span>${sub}</span>`,fn,'st '+(cls||''));b.style.left=x+'%';b.style.top=y+'%';map.appendChild(b)};
+ STN.forEach(([k,l,x,y,col])=>{put(l,x,y,TOPICS[k],starStr(DB.st[k]||0),()=>station(k));map.lastChild.style.setProperty('--c',col)});put('100',50,47,'משימת הגמר','',exams,'top');
+ let r=0;RANKS.forEach((x,j)=>{if(DB.stars>=x[0])r=j});const nxr=RANKS[r+1];
+ el(`<b>דרגה: ${RANKS[r][1]}</b> · ${DB.stars} ⭐<div class="mut">${nxr?`עוד ${nxr[0]-DB.stars} כוכבים לדרגת ${nxr[1]}`:'הדרגה הגבוהה ביותר'}</div><div class="row">${BT.filter(mastered).map(t=>`<span class="badge">✔ ${TOPICS[t]}</span>`).join('')}</div>`,'card');
+ const t=el('','tiles');const np=STN.filter(s=>DB.pr[s[0]]).length;
+ [['60 שניות',np<3?`נפתח אחרי תרגול ב-3 תחנות (${np}/3)`:DB.best?'השיא: '+DB.best:'כמה תספיקו?',blitz,np<3],['סיפורים','סדרה ואנשים',stories],['האזנה','שומעים ועונים',()=>quiz(pool(2,'listen'),{title:'האזנה',back:home})],['כתיבה','משפטים ומילים',()=>quiz(pool(2,'write'),{title:'כתיבה',back:home})],['תרגול לפי רמה','קל · בינוני · קשה',practice],['משחקים','כתיב וזיכרון',games],['הטעויות שלי',n?n+' לתיקון':'אין כרגע',mistakes],['המעבדה','שדרוגים לרובוט',()=>shop()]].forEach(([a,sub,f,off])=>{const b=btn(`<b>${a}</b><small>${sub}</small>`,f,'tile');b.disabled=!!off;t.appendChild(b)});
+ app.appendChild(btn(DB.mute?'הצלילים כבויים. להדליק?':'הצלילים דולקים. לכבות?',()=>{DB.mute=!DB.mute;save();home()},'opt'));
+ if(DB.hist.length)el('<h3>ההתקדמות שלי</h3><table>'+DB.hist.slice(0,8).map(h=>`<tr><td>${h.d}</td><td>${h.n}</td><td><b>${h.p}</b></td></tr>`).join('')+'</table>','card')};
+function bank(k){if(k==='voc')return [...W.map(w=>vq('eh',w)),...W.map(w=>vq('he',w)),...posWords.map(w=>vq('pos',w))];if(k==='spell')return SPELL.map(x=>vq('sp',W.find(w=>w[0]===x)));return G.filter(g=>g.t===k).map(gq)}
+function draw(k,n){const all=bank(k);let seen=DB.seen[k]||[];let fresh=sh(all.filter(q=>!seen.includes(q.id)));if(fresh.length<n){seen=[];fresh=[...fresh,...sh(all.filter(q=>!fresh.some(f=>f.id===q.id)))]}const out=fresh.slice(0,n);DB.seen[k]=[...seen,...out.map(q=>q.id)];save();return out}
+const HINT={pro:'בן אחד He, בת אחת She, דבר It, אני ועוד מישהו We, כמה They',have:'he / she / it: has. כל השאר: have. אחרי does או doesn\'t: have',there:'דבר אחד: is. כמה: are',be:'I am. he / she / it: is. you / we / they: are',voc:'שם עצם: דבר או אדם. פועל: פעולה. שם תואר: מתאר',spell:'לחצו להשמעה וחלקו את המילה לחלקים'};
+function station(k){const learnIt=()=>{DB.le[k]=1;save();if(k==='voc')cards(W);else if(k==='spell')cards(SPELL.map(x=>W.find(w=>w[0]===x)));else lesson(k)};
+ view(`<h2>${TOPICS[k]}</h2><div class="face">${monkey()}</div>`);const box=el('','steps');
+ const step=(i,title,sub,done,fn,off,next)=>{const b=btn(`<b>${done?'✓':i}</b><span>${title}<small>${sub}</small></span>`,fn,next?'pri':'');b.disabled=off;box.appendChild(b)};
+ const at=DB.pr[k]?3:DB.le[k]?2:1;
+ step(1,'לומדים','הסברים, דוגמאות והשמעה',DB.le[k],learnIt,false,at===1);
+ step(2,'מתרגלים','10 תרגילים, עם רמז',DB.pr[k],()=>quiz(draw(k,10),{title:'תרגול: '+TOPICS[k],back:()=>station(k),hint:HINT[k],onEnd:r=>{if(r>=.6){DB.pr[k]=1;save()}}}),false,at===2);
+ step(3,'משחקים',DB.pr[k]?'על כוכבים: '+starStr(DB.st[k]||0):'נפתח אחרי תרגול עם 6 תשובות נכונות',DB.st[k],()=>quiz(draw(k,10),{title:'משחק: '+TOPICS[k],back:()=>station(k),onEnd:r=>{const n=r===1?3:r>=.8?2:r>=.5?1:0;DB.st[k]=Math.max(DB.st[k]||0,n);save()}}),!DB.pr[k],at===3);
+ app.appendChild(btn('חזרה למפת החלל',home,'opt'))}
+let blitzT;
+function blitz(){let ok=0,q,last;const end=Date.now()+60000;
+ const nextQ=()=>{const k=sh(['pro','have','there','be','voc'])[0];do q=sh(bank(k))[0];while(q.id===last);last=q.id;
+  view(`<h2>60 שניות</h2><div class="big" id="clk"></div><p class="mut" style="text-align:center">נכונות: ${ok}</p>`);const c=el(q.q,'card');sh(q.o).forEach(o=>{const b=btn(T(o),()=>{c.querySelectorAll('button').forEach(x=>x.disabled=true);const good=o===q.o[0];record(q,good);reward(good);if(good)ok++;b.classList.add(good?'ok':'no');const mine=last;setTimeout(()=>{if(last===mine&&document.contains(c)&&Date.now()<end)nextQ()},good?300:900)},'opt');c.appendChild(b)});tick()};
+ const tick=()=>{const c=$('#clk');if(!c){clearInterval(blitzT);return}const l=Math.max(0,Math.ceil((end-Date.now())/1000));c.textContent=l;if(!l){clearInterval(blitzT);const rec=ok>DB.best;DB.best=Math.max(DB.best,ok);save();view(`<div class="card pop" style="text-align:center"><div class="face">${monkey('yes')}</div><h2>${rec?'שיא חדש!':'נגמר הזמן!'}</h2><div class="big">${ok}</div></div>`);app.appendChild(btn('עוד סיבוב',blitz,'pri opt'));app.appendChild(btn('חזרה למפת החלל',home,'opt'));if(rec)confetti(150)}};
+ clearInterval(blitzT);blitzT=setInterval(tick,250);nextQ()}
+function shop(msg=''){view(`<h2>המעבדה</h2><p>יש לך <b>${DB.coins}</b> גבישים. כל תשובה נכונה שווה 10.</p><p role="status"><b>${msg}</b></p>`);const t=el('','tiles');ITEMS.forEach(([k,n,c])=>{const b=btn(`<div class="face">${monkey('ok',k)}</div>${n}<small>${DB.on===k?'לבוש עכשיו':DB.own.includes(k)?'ללבוש':c+' גבישים'}</small>`,()=>{if(!DB.own.includes(k)){if(DB.coins<c)return shop(`חסרים עוד ${c-DB.coins} גבישים.`);DB.coins-=c;DB.own.push(k);beep(659,880,1175)}DB.on=k;save();shop()},'tile');t.appendChild(b)})}
+function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const p=Array.from({length:n},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.5,v:3+Math.random()*4,d:Math.random()*2-1,c:`hsl(${Math.random()*360},85%,55%)`}));let f=0;
+ (function a(){x.clearRect(0,0,c.width,c.height);if(++f>150)return;p.forEach(q=>{q.y+=q.v;q.x+=q.d;x.fillStyle=q.c;x.fillRect(q.x,q.y,7,11)});requestAnimationFrame(a)})()}
+
+$('#home').onclick=()=>home();save();home();
+</script>
+<a href="../index.html" aria-label="חזרה לכל האפליקציות" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1e1b3a;color:#fff;border-radius:999px;padding:10px 16px;font:600 14px system-ui;text-decoration:none;box-shadow:0 4px 12px #0004">⌂ כל האפליקציות</a>
+</body>
+</html>
