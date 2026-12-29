@@ -36,11 +36,27 @@ function pickGrade() {
     el("a", { href: "#הורים", className: "button parent", textContent: "👪 כניסה להורים" }));
 }
 
-function signIn(grade) {
+function welcomeBack(grade, players) {
   title(`כניסה לכיתה ${grade}׳`);
-  const saved = hub.read("hub.guest." + grade, null);
-  let character = saved?.character || CHARACTERS[0][0];
-  const name = el("input", { maxLength: 20, placeholder: "כינוי, לא שם מלא", value: saved?.nickname || "", ariaLabel: "כינוי" });
+  const other = el("button", { type: "button", textContent: "➕ ילד אחר" });
+  other.onclick = () => signIn(grade, true);
+  main.replaceChildren(el("div", { className: "box stack" },
+    el("b", { textContent: "מי נכנס?" }),
+    el("div", { className: "characters" }, ...players.map((player) => {
+      const b = el("button", { type: "button" }, el("img", { src: `avatars/avatar-${player.character}.svg`, alt: "" }), el("small", { textContent: player.nickname }));
+      b.onclick = async () => { hub.enter(player); render(); await hub.sync(); render(); };
+      return b;
+    })),
+    other,
+    el("a", { href: "#", textContent: "→ לכיתה אחרת", className: "muted" })));
+}
+
+function signIn(grade, someoneNew) {
+  const players = Object.values(hub.known(grade));
+  if (players.length && !someoneNew) return welcomeBack(grade, players);
+  title(`כניסה לכיתה ${grade}׳`);
+  let character = CHARACTERS[0][0];
+  const name = el("input", { maxLength: 20, placeholder: "כינוי, לא שם מלא", ariaLabel: "כינוי" });
   const error = el("p", { className: "error", role: "alert" });
   const characters = el("div", { className: "characters" }, ...CHARACTERS.map(([id, label]) => {
     const b = el("button", { type: "button" }, el("img", { src: `avatars/avatar-${id}.svg`, alt: "" }), el("small", { textContent: label }));
@@ -60,7 +76,7 @@ function signIn(grade) {
     event.preventDefault();
     const nickname = name.value.trim().replace(/\s+/g, " ");
     if (nickname.length < 2) return (error.textContent = "צריך כינוי של שתי אותיות לפחות");
-    let user = { grade, nickname, character, progress: saved?.nickname === nickname ? saved.progress : {} };
+    let user = { grade, nickname, character, progress: hub.known(grade)[nickname]?.progress || {} };
     if (server.enabled) {
       const answer = await hub.call({ action: "save", ...user });
       if (answer.status !== 200) return (error.textContent = answer.error === "invalid" ? "כינוי באותיות ומספרים בלבד" : "אין חיבור כרגע, נסו שוב");

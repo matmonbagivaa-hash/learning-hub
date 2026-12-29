@@ -55,6 +55,11 @@
 
   // Each child's app progress is put aside on leaving, so a shared device does not mix them.
   const stashKey = (user) => `hub.stash.${user.grade}.${user.nickname}`;
+  // Everyone who played on this device, so they come back with one tap.
+  function known(grade) {
+    const old = read("hub.guest." + grade, null);
+    return { ...(old ? { [old.nickname]: old } : {}), ...read("hub.known." + grade, {}) };
+  }
   function enter(user) {
     if (read("hub.parent", false)) {
       for (const k of APP_KEYS) localStorage.removeItem(k);
@@ -72,10 +77,10 @@
       if (v !== null) { stash[k] = v; localStorage.removeItem(k); }
     }
     write(stashKey(user), stash);
-    write("hub.guest." + user.grade, user);
+    write("hub.known." + user.grade, { ...known(user.grade), [user.nickname]: user });
     write("hub.me", null);
   }
 
-  window.hub = { me, collect, sync, call, enter, leave, read, write };
+  window.hub = { known, me, collect, sync, call, enter, leave, read, write };
   addEventListener("visibilitychange", () => document.visibilityState === "hidden" && sync());
 })();
