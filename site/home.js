@@ -109,6 +109,24 @@ function isNew(item, user) {
   return visit.get(item.id);
 }
 
+// The first page or frame of a file shared from Google Drive, Docs, Slides or YouTube.
+// A file that is not shared by link has no picture, and the card keeps its icon.
+function previewOf(address) {
+  let url;
+  try { url = new URL(address, location.href); } catch { return ""; }
+  const host = url.hostname.replace(/^www\.|^m\./, "");
+  const id = (pattern, text = url.pathname) => pattern.exec(text)?.[1];
+  if (host === "youtu.be" || host === "youtube.com") {
+    const video = host === "youtu.be" ? id(/^\/([\w-]{11})/) : url.searchParams.get("v") || id(/^\/(?:shorts|embed|live)\/([\w-]{11})/);
+    return /^[\w-]{11}$/.test(video || "") ? `https://i.ytimg.com/vi/${video}/hqdefault.jpg` : "";
+  }
+  if (host === "drive.google.com" || host === "docs.google.com") {
+    const file = id(/\/d\/([\w-]{20,})/) || id(/^([\w-]{20,})$/, url.searchParams.get("id") || "");
+    return file ? `https://drive.google.com/thumbnail?id=${file}&sz=w640` : "";
+  }
+  return "";
+}
+
 function card(item, test, note, extra, fresh) {
   const [icon, from, to] = LOOKS[test.subject] || ["⭐", "#e2e8f0", "#94a3b8"];
   const link = el("a", { href: item.url },
@@ -118,8 +136,13 @@ function card(item, test, note, extra, fresh) {
       el("small", { textContent: `${test.subject} · כיתה ${test.grade}׳` })));
   if (/^https:/.test(item.url) || item.url.startsWith("/")) Object.assign(link, { target: "_blank", rel: "noopener" });
   // Each card shows its own picture; the test's picture stays on the test's button.
-  const picture = item.thumb || (item.kind === "image" ? item.url : "");
-  if (picture) link.firstChild.replaceChildren(el("img", { src: picture, alt: "" }));
+  const picture = item.thumb || (item.kind === "image" ? item.url : previewOf(item.url));
+  if (picture) {
+    const art = link.firstChild, icon = art.textContent;
+    const img = el("img", { src: picture, alt: "", referrerPolicy: "no-referrer" });
+    img.onerror = () => { art.textContent = icon; };
+    art.replaceChildren(img);
+  }
   return el("div", { className: "card" }, link, (note || extra) && el("div", { className: "foot" }, note, extra));
 }
 
