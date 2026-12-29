@@ -18,7 +18,7 @@
       Math.max(0, ...(read("sci-app-v3", {}).profiles || []).map(
         (p) => Object.values(p.best || {}).filter((v) => v > 0).length * 30)),
   };
-  const APP_KEYS = ["engG6", "sci-app-v3", "hb4", "hb4m", "fr2", "fr1", "frac4", "mofet6-v1"];
+  const APP_KEYS = ["engG6", "goatx", "sci-app-v3", "hb4", "hb4m", "fr2", "fr1", "frac4", "mofet6-v1"];
   const me = () => read("hub.me", null);
 
   /** The saved progress, raised to what the apps now show. */
