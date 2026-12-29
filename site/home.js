@@ -117,7 +117,9 @@ function card(item, test, note, extra, fresh) {
       el("b", {}, fresh && el("span", { className: "new", textContent: "חדש" }), item.title),
       el("small", { textContent: `${test.subject} · כיתה ${test.grade}׳` })));
   if (/^https:/.test(item.url) || item.url.startsWith("/")) Object.assign(link, { target: "_blank", rel: "noopener" });
-  if (test.image) link.firstChild.replaceChildren(el("img", { src: test.image, alt: "" }));
+  // Each card shows its own picture; the test's picture stays on the test's button.
+  const picture = item.thumb || (item.kind === "image" ? item.url : "");
+  if (picture) link.firstChild.replaceChildren(el("img", { src: picture, alt: "" }));
   return el("div", { className: "card" }, link, (note || extra) && el("div", { className: "foot" }, note, extra));
 }
 
