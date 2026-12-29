@@ -41,6 +41,13 @@ test("only the parent edits content, and only safe addresses", async () => {
   assert.match(ok.body.content.items["geo-6"][0].added, /^\d{4}-/);
   const t = await handle({ action: "saveTest", password: "admin", test: { grade: "ו", subject: "מדעים", title: "x", type: "בוחן" } }, s, env);
   assert.equal(Object.values(t.body.content.tests)[0].type, "בוחן");
+  // A picture stays on the test until it is replaced or removed.
+  const save = (extra) => handle({ action: "saveTest", password: "admin", test: { id: "geo-6", grade: "ו", title: "x" }, ...extra }, s, env);
+  const withImage = await save({ image: "data:image/png;base64,AAAA" });
+  const url = withImage.body.content.tests["geo-6"].image;
+  assert.match(url, /img=[a-f0-9]{24}$/);
+  assert.equal((await save({})).body.content.tests["geo-6"].image, url);
+  assert.equal((await save({ removeImage: true })).body.content.tests["geo-6"].image, "");
   const svg = { ...add, password: "admin", image: "data:image/svg+xml;base64,AA==" };
   assert.equal((await handle(svg, s, env)).status, 400);
 });

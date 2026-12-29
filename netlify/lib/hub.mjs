@@ -55,6 +55,19 @@ async function failed(store, key) {
 const emptyContent = () => ({ tests: {}, items: {} });
 const content = async (store) => (await store.get("content", { type: "json" })) ?? emptyContent();
 
+/** Stores an uploaded picture and returns its address, or null if it is not an accepted one. */
+async function saveImage(store, dataUrl) {
+  const m = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+  if (!m || m[2].length > MAX_IMAGE) return null;
+  const id = randomBytes(12).toString("hex");
+  await store.setJSON(`img/${id}`, { type: m[1], data: m[2] });
+  return `/.netlify/functions/hub?img=${id}`;
+}
+async function deleteImage(store, url) {
+  const found = /\?img=([a-f0-9]{24})$/.exec(url ?? "");
+  if (found) await store.delete(`img/${found[1]}`);
+}
+
 async function admin(input, store, env) {
   if (await locked(store, "admin")) return reply(429, { error: "locked" });
   if (!same(input.password, env.ADMIN_PASSWORD)) {
@@ -72,7 +85,18 @@ async function admin(input, store, env) {
     const id = isId(t.id) ? t.id : `t-${randomBytes(4).toString("hex")}`;
     const title = text(t.title, 80);
     if (!GRADES.includes(t.grade) || !title) return reply(400, { error: "invalid" });
+    let image = data.tests[id]?.image ?? "";
+    if (input.image) {
+      const url = await saveImage(store, input.image);
+      if (!url) return reply(400, { error: "image" });
+      await deleteImage(store, image);
+      image = url;
+    } else if (input.removeImage) {
+      await deleteImage(store, image);
+      image = "";
+    }
     data.tests[id] = {
+      image,
       id,
       grade: t.grade,
       subject: text(t.subject, 30),
@@ -87,11 +111,8 @@ async function admin(input, store, env) {
     if (!isId(input.testId) || !KINDS.includes(item.kind) || !text(item.title, 80))
       return reply(400, { error: "invalid" });
     if (input.image) {
-      const m = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(input.image);
-      if (!m || m[2].length > MAX_IMAGE) return reply(400, { error: "image" });
-      const id = randomBytes(12).toString("hex");
-      await store.setJSON(`img/${id}`, { type: m[1], data: m[2] });
-      url = `/.netlify/functions/hub?img=${id}`;
+      url = await saveImage(store, input.image);
+      if (!url) return reply(400, { error: "image" });
     } else if (!/^https:\/\/[^\s"'<>]+$/.test(url)) {
       return reply(400, { error: "url" });
     }
@@ -105,8 +126,7 @@ async function admin(input, store, env) {
   } else if (action === "removeItem") {
     const list = data.items[input.testId] ?? [];
     const item = list.find((i) => i.id === input.itemId);
-    const image = item && /\?img=([a-f0-9]{24})$/.exec(item.url);
-    if (image) await store.delete(`img/${image[1]}`);
+    await deleteImage(store, item?.url);
     data.items[input.testId] = list.filter((i) => i.id !== input.itemId);
   } else if (action !== "table") {
     return reply(400, { error: "invalid" });

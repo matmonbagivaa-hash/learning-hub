@@ -29,6 +29,10 @@
     <input id="title" placeholder="נושא המבחן, למשל: שברים" aria-label="נושא המבחן">
     <input id="date" type="date" aria-label="תאריך">
     <textarea id="material" placeholder="החומר למבחן" aria-label="החומר למבחן"></textarea>
+    <label for="cover">תמונה למבחן (לא חובה)</label>
+    <input id="cover" type="file" accept="image/png,image/jpeg,image/webp">
+    <img id="preview" class="preview" alt="התמונה הנוכחית" hidden>
+    <label id="noCoverRow" class="row" hidden><input type="checkbox" id="noCover"> להסיר את התמונה</label>
     <button class="button primary">שמירה</button>
   </form>
   <form class="box stack" id="add">

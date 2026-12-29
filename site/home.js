@@ -117,6 +117,7 @@ function card(item, test, note, extra, fresh) {
       el("b", {}, fresh && el("span", { className: "new", textContent: "חדש" }), item.title),
       el("small", { textContent: `${test.subject} · כיתה ${test.grade}׳` })));
   if (/^https:/.test(item.url) || item.url.startsWith("/")) Object.assign(link, { target: "_blank", rel: "noopener" });
+  if (test.image) link.firstChild.replaceChildren(el("img", { src: test.image, alt: "" }));
   return el("div", { className: "card" }, link, (note || extra) && el("div", { className: "foot" }, note, extra));
 }
 
@@ -142,6 +143,7 @@ function catalog(tests, makeCard, hasNew = () => false) {
         // Each test is a button; its apps and materials show only once it is opened.
         const group = el("details", { className: "group", open: opened.has(t.id) || words.length > 0 },
           el("summary", {},
+            t.image && el("img", { className: "cover", src: t.image, alt: "" }),
             el("span", { className: "grow", textContent: heading(t) }),
             hasNew(t) && el("span", { className: "new", textContent: "חדש" }),
             rank(t) === 2 && el("span", { className: "tag past", textContent: "עבר" })),

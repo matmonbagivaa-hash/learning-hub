@@ -77,24 +77,35 @@ $("add").onsubmit = async (e) => {
   if (kind === "image" && file) body.image = await smaller(file);
   if (await send(body)) $("name").value = $("url").value = $("file").value = "";
 };
+function showCover(url) {
+  $("preview").hidden = $("noCoverRow").hidden = !url;
+  if (url) $("preview").src = url;
+  $("cover").value = "";
+  $("noCover").checked = false;
+}
 $("which").onchange = () => {
   const t = tests().find((x) => x.id === $("which").value) || { grade: "ד" };
   for (const key of ["grade", "subject", "title", "date", "material"]) $(key).value = t[key] || "";
   $("type").value = t.type || "מבחן";
+  showCover(t.image);
 };
-$("edit").onsubmit = (e) => {
+$("edit").onsubmit = async (e) => {
   e.preventDefault();
   const test = { id: $("which").value };
   for (const key of ["grade", "subject", "type", "title", "date", "material"]) test[key] = $(key).value;
   if (!test.subject.trim()) return ($("error").textContent = "חסר מקצוע");
   const before = new Set(tests().map((t) => t.id));
-  send({ action: "saveTest", test }).then((ok) => {
+  const file = $("cover").files[0];
+  const body = { action: "saveTest", test, removeImage: $("noCover").checked };
+  if (file) body.image = await smaller(file);
+  send(body).then((ok) => {
     if (!ok) return;
     // A new test is picked for the next step, adding its materials.
     const id = test.id || tests().find((t) => !before.has(t.id))?.id;
     $("test").value = id;
     $("which").value = id;
     drawAdded();
+    showCover(data.content.tests[id]?.image);
   });
 };
 hub.call({ action: "status" }).then((a) => ($("off").hidden = !!a.enabled));
