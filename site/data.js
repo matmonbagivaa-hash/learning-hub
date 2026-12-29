@@ -11,6 +11,7 @@ window.TESTS = [
   { id: "english-6", grade: "ו", subject: "אנגלית", title: "מבחן באנגלית", date: "2026-12-29",
     material: "כינויי גוף · Have / Has · There is / There are · הפועל To Be · אוצר מילים · כתיב",
     items: [{ id: "english-6", kind: "app", title: "מבצע היקום", url: "apps/english-6.html", goal: 40 },
+      { id: "english-unseen", kind: "app", title: "הכנה לאנסין: סיפורים באנגלית", url: "https://claude.ai/public/artifacts/33a58a11-46b4-422e-8897-e1a423ff5f49" },
       { id: "english-goat-more", kind: "app", title: "הר הגואט: עוד תרגול", url: "apps/goat-practice.html" },
       { id: "english-goat", kind: "app", title: "הר הגואט", url: "https://claude.ai/artifact/DBxXde31Li6Mx6AV2D6hXt" }] },
   { id: "math-6", grade: "ו", subject: "מתמטיקה", title: "מבחן במתמטיקה, מחצית א׳", date: "",
