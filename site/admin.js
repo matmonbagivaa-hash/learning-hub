@@ -69,6 +69,14 @@ $("door").onsubmit = (e) => {
   send({ action: "table" });
 };
 $("test").onchange = drawAdded;
+// Only pictures are uploaded as files; everything else is a link.
+const HINTS = { video: "סרטון מוסיפים כקישור: העלו ל-YouTube (לא רשום) או ל-Drive (כל מי שיש לו קישור) והדביקו כאן.", image: "בחרו קובץ תמונה, או הדביקו קישור לתמונה.", app: "הדביקו את כתובת האפליקציה.", link: "הדביקו קישור למסמך, למשל מ-Drive בשיתוף לכל מי שיש לו קישור." };
+function showKind() {
+  $("hint").textContent = HINTS[$("kind").value];
+  $("file").hidden = $("kind").value !== "image";
+}
+$("kind").onchange = showKind;
+showKind();
 $("add").onsubmit = async (e) => {
   e.preventDefault();
   const kind = $("kind").value;

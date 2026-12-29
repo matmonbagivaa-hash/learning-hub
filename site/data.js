@@ -7,6 +7,7 @@ window.TESTS = [
   { id: "geo-6", grade: "ו", subject: "גיאוגרפיה", type: "הערכה חלופית", title: "מישור החוף ואל ניניו", date: "2027-01-03",
     material: "תופעת אל ניניו · מישור החוף: גיאוגרפיה, אקלים וערים · התיישבות ואתגרים סביבתיים · גבולות ישראל והשכנות · מפת ישראל: ימים, אגמים וערים",
     items: [{ id: "geography-6", kind: "app", title: "משלחת אל ניניו", url: "https://hebrew-hero-learning-quest.lovable.app" },
+      { id: "geography-journey", added: "2026-12-29", kind: "app", title: "מסע למבחן בגיאוגרפיה", url: "https://claude.ai/artifact/M2UgjtGNDcmyqztcELQcaY" },
       { id: "geography-game-2", added: "2026-12-29", kind: "app", title: "משחק גיאוגרפיה נוסף", url: "https://claude.ai/artifact/DdrZy4M7vEuNURycsAdF1J" }] },
   { id: "english-6", grade: "ו", subject: "אנגלית", title: "אנגלית", date: "2026-12-29",
     material: "כינויי גוף · Have / Has · There is / There are · הפועל To Be · אוצר מילים · כתיב",
