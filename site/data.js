@@ -37,7 +37,7 @@ window.TESTS = [
     material: "שיחה בזוגות באנגלית", items: [] },
   { id: "lashon-4", grade: "ד", subject: "עברית", type: "בוחן", title: "בוחן בלשון", date: "2027-01-07",
     material: "פעלים וזמנים · שורשים · משפחות מילים · מילים נרדפות ומילים מנוגדות · מילות קישור",
-    items: [{ id: "lashon-4", added: "2026-12-29", kind: "app", title: "אלופת הלשון", url: "apps/lashon-4.html", goal: 150 }] },
+    items: [{ id: "lashon-4", added: "2026-12-29", kind: "app", thumb: "thumbs/lashon-4.jpg", title: "אלופת הלשון", url: "apps/lashon-4.html", goal: 150 }] },
   { id: "english-4", grade: "ד", subject: "אנגלית", title: "מבחן באנגלית", date: "2027-01-13",
     material: "", items: [] },
 ];
