@@ -41,8 +41,6 @@ function signIn(grade) {
   const saved = hub.read("hub.guest." + grade, null);
   let character = saved?.character || CHARACTERS[0][0];
   const name = el("input", { maxLength: 20, placeholder: "כינוי, לא שם מלא", value: saved?.nickname || "", ariaLabel: "כינוי" });
-  const code = el("input", { placeholder: "קוד כיתה", ariaLabel: "קוד כיתה" });
-  const pin = el("input", { type: "password", inputMode: "numeric", maxLength: 4, placeholder: "קוד אישי, 4 ספרות", ariaLabel: "קוד אישי" });
   const error = el("p", { className: "error", role: "alert" });
   const characters = el("div", { className: "characters" }, ...CHARACTERS.map(([id, label]) => {
     const b = el("button", { type: "button" }, el("img", { src: `avatars/avatar-${id}.svg`, alt: "" }), el("small", { textContent: label }));
@@ -54,7 +52,7 @@ function signIn(grade) {
     return b;
   }));
   const form = el("form", { className: "box stack" },
-    name, server.enabled && code, server.enabled && pin,
+    name,
     el("b", { textContent: "בוחרים דמות:" }), characters, error,
     el("button", { className: "button primary", textContent: "נכנסים" }),
     el("a", { href: "#", textContent: "→ לכיתה אחרת", className: "muted" }));
@@ -64,13 +62,9 @@ function signIn(grade) {
     if (nickname.length < 2) return (error.textContent = "צריך כינוי של שתי אותיות לפחות");
     let user = { grade, nickname, character, progress: saved?.nickname === nickname ? saved.progress : {} };
     if (server.enabled) {
-      const auth = { grade, nickname, character, code: code.value.trim(), pin: pin.value };
-      const answer = await hub.call({ action: "login", ...auth });
-      if (answer.status !== 200) {
-        const why = { code: "קוד הכיתה לא נכון", pin: "הכינוי תפוס או שהקוד האישי לא נכון", locked: "יותר מדי ניסיונות. נסו בעוד רבע שעה", invalid: "כינוי באותיות ומספרים, וקוד של 4 ספרות" };
-        return (error.textContent = why[answer.error] || "אין חיבור כרגע, נסו שוב");
-      }
-      user = { ...auth, progress: answer.progress };
+      const answer = await hub.call({ action: "save", ...user });
+      if (answer.status !== 200) return (error.textContent = answer.error === "invalid" ? "כינוי באותיות ומספרים בלבד" : "אין חיבור כרגע, נסו שוב");
+      user.progress = answer.progress;
     }
     hub.enter(user);
     render();

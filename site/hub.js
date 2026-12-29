@@ -46,9 +46,9 @@
 
   async function sync() {
     const user = collect();
-    if (!user?.pin) return user;
-    const { nickname, pin, code, grade, character, progress } = user;
-    const answer = await call({ action: "save", nickname, pin, code, grade, character, progress });
+    if (!user) return user;
+    const { nickname, grade, character, progress } = user;
+    const answer = await call({ action: "save", nickname, grade, character, progress });
     if (answer.status === 200) { user.progress = answer.progress; write("hub.me", user); }
     return user;
   }
@@ -72,7 +72,7 @@
       if (v !== null) { stash[k] = v; localStorage.removeItem(k); }
     }
     write(stashKey(user), stash);
-    write("hub.guest." + user.grade, user.pin ? null : user);
+    write("hub.guest." + user.grade, user);
     write("hub.me", null);
   }
 

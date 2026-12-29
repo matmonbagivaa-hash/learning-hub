@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { handle, merge } from "../netlify/lib/hub.mjs";
 
-const env = { CLASS_CODE: "class", ADMIN_PASSWORD: "admin" };
+const env = { ADMIN_PASSWORD: "admin" };
 function memory() {
   const m = new Map();
   return {
@@ -15,21 +15,19 @@ function memory() {
     }),
   };
 }
-const kid = { action: "login", code: "class", grade: "ד", nickname: "נמר", pin: "1234" };
+const kid = { action: "save", grade: "ד", nickname: "נמר" };
 
-test("off until both secrets are set", async () => {
+test("off until the admin password is set", async () => {
   assert.equal((await handle(kid, memory(), {})).status, 503);
 });
 
-test("sign in, keep the best score, refuse a wrong code and lock", async () => {
+test("a child signs in with a nickname alone and keeps the best score", async () => {
   const s = memory();
   assert.equal((await handle(kid, s, env)).status, 200);
-  await handle({ ...kid, action: "save", progress: { "math-6": { points: 30, done: true } } }, s, env);
-  const r = await handle({ ...kid, action: "save", progress: { "math-6": { points: 5 } } }, s, env);
+  await handle({ ...kid, progress: { "math-6": { points: 30, done: true } } }, s, env);
+  const r = await handle({ ...kid, progress: { "math-6": { points: 5 } } }, s, env);
   assert.equal(r.body.points, 80);
-  assert.equal((await handle({ ...kid, code: "no" }, s, env)).status, 401);
-  for (let i = 0; i < 5; i++) await handle({ ...kid, pin: "0000" }, s, env);
-  assert.equal((await handle(kid, s, env)).status, 429);
+  assert.equal((await handle({ action: "table", password: "no" }, s, env)).status, 401);
 });
 
 test("only the parent edits content, and only safe addresses", async () => {

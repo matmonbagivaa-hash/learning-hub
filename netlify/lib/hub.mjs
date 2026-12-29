@@ -1,5 +1,5 @@
-// Children's progress and the parent's additions. A child is a nickname and a 4-digit code.
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+// Children's progress and the parent's additions. A child is a nickname; only the parent has a password.
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 const LOCK_AFTER = 5;
 const LOCK_MS = 15 * 60 * 1000;
@@ -11,7 +11,7 @@ const TYPES = ["מבחן", "בוחן", "הערכה חלופית"];
 const reply = (status, body) => ({ status, body });
 const sha = (v) => createHash("sha256").update(String(v)).digest();
 const same = (a, b) => timingSafeEqual(sha(a), sha(b));
-const hashPin = (pin, salt) => scryptSync(pin, salt, 32).toString("hex");
+const MAX_KIDS = 500; // the site is public, so the table has a ceiling
 const text = (v, max) => String(v ?? "").trim().slice(0, max);
 const isId = (v) => typeof v === "string" && /^[a-z0-9-]{1,40}$/.test(v);
 
@@ -130,34 +130,26 @@ async function admin(input, store, env) {
 }
 
 export async function handle(input, store, env) {
-  const enabled = !!(env.CLASS_CODE && env.ADMIN_PASSWORD);
+  const enabled = !!env.ADMIN_PASSWORD;
   const action = input?.action;
   if (action === "status") return reply(200, { enabled, content: await content(store) });
   if (!enabled) return reply(503, { error: "off" });
   if (["table", "remove", "saveTest", "addItem", "removeItem"].includes(action))
     return admin(input, store, env);
-  if (action !== "login" && action !== "save") return reply(400, { error: "invalid" });
+  if (action !== "save") return reply(400, { error: "invalid" });
 
   const nickname = cleanNickname(input.nickname);
-  const pin = String(input.pin ?? "");
   const grade = input.grade;
-  if (!nickname || !/^\d{4}$/.test(pin) || !GRADES.includes(grade))
-    return reply(400, { error: "invalid" });
-  if (!same(input.code, env.CLASS_CODE)) return reply(401, { error: "code" });
+  if (!nickname || !GRADES.includes(grade)) return reply(400, { error: "invalid" });
   const key = `kid/${grade}/${nickname}`;
-  if (await locked(store, key)) return reply(429, { error: "locked" });
 
   let kid = await store.get(key, { type: "json" });
-  if (kid && !same(hashPin(pin, kid.salt), kid.hash)) {
-    await failed(store, key);
-    return reply(401, { error: "pin" });
-  }
   if (!kid) {
-    const salt = randomBytes(16).toString("hex");
-    kid = { nickname, grade, salt, hash: hashPin(pin, salt), progress: {} };
+    if ((await store.list({ prefix: "kid/" })).blobs.length >= MAX_KIDS) return reply(429, { error: "full" });
+    kid = { nickname, grade, progress: {} };
   }
   if (isId(input.character)) kid.character = input.character;
-  if (action === "save") kid.progress = merge(kid.progress, input.progress);
+  kid.progress = merge(kid.progress, input.progress);
   kid.updated = new Date().toISOString();
   await store.setJSON(key, kid);
   return reply(200, { progress: kid.progress, character: kid.character, ...score(kid.progress) });
