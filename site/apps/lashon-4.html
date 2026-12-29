@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלופת הלשון</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,Arial,sans-serif;color:#24213f;background:linear-gradient(170deg,#fff4e6,#f3f0ff 45%,#e7f5ff);min-height:100vh;font-size:19px;line-height:1.55}
+#app{max-width:760px;margin:auto;padding:16px 14px 80px}
+h1{font-size:34px;margin:4px 0;text-align:center}h2{margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 18px;background:#fff;color:inherit;box-shadow:0 3px 0 #0002}
+button:focus-visible{outline:3px solid #1c7ed6}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:#fff3bf;border-radius:99px;padding:6px 14px;font-weight:700}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 8px 24px #4c3d8a1a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.topic{display:flex;gap:12px;align-items:center;text-align:start;color:#fff;background:var(--c);padding:16px}
+.topic svg{width:62px;height:62px;flex:none;background:#ffffffee;border-radius:50%;padding:8px}
+.topic b{display:block;font-size:22px}
+.main{background:var(--c);color:#fff;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.opts{display:grid;gap:10px}.opts button{border:3px solid #e9e7f5;text-align:start}
+.opts button.right{background:#d3f9d8;border-color:#2f9e44}.opts button.wrong{background:#ffe3e3;border-color:#e03131}
+.blank{display:inline-block;min-width:90px;border-bottom:4px dotted var(--c);text-align:center;font-weight:700}
+table{width:100%;border-collapse:collapse}td{border-bottom:2px solid #eee;padding:8px}td:first-child{font-weight:800;color:var(--c)}
+.bins{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.bin{border:3px dashed var(--c);border-radius:18px;min-height:150px;padding:8px;text-align:center;background:#fafaff}
+.bin h3{margin:0 0 6px;font-size:19px;color:var(--c)}
+.chip{display:inline-block;margin:5px;touch-action:none;user-select:none;background:#fff;border:3px solid var(--c)}
+.chip.sel{background:#fff3bf;transform:scale(1.07)}
+.bin .chip{display:block;background:#d3f9d8;border-color:#2f9e44;font-size:17px;padding:6px}
+.fb{border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:500}.ok{background:#d3f9d8}.no{background:#ffe3e3}
+.bar{height:10px;background:#eee;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,#7048e8)}
+.hero{width:120px;display:block;margin:auto}
+.banner{position:relative;height:170px;border-radius:26px;overflow:hidden;background:linear-gradient(#a5d8ff,#e7f5ff);margin-top:10px}
+.scene{position:absolute;bottom:0;width:100%;height:100%}.banner .hero{position:absolute;bottom:8px;left:calc(50% - 62px);width:124px;animation:bob 2.4s ease-in-out infinite}
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.heroes svg{width:100px;display:block;margin:auto}.heroes .on{background:#fff3bf}
+.buddy{display:flex;align-items:center;gap:12px;margin-top:8px}.buddy .hero{width:76px;margin:0}
+.buddy span{background:#fff;border:3px solid var(--c);border-radius:20px;padding:8px 16px;font-weight:700}
+.title{display:flex;align-items:center;gap:12px}.title>svg{width:60px;height:60px;background:#fff;border-radius:50%;padding:8px}.title .hero{width:74px;margin-inline-start:auto;margin-inline-end:0}
+.q{border-top:10px solid var(--c)}.opts button:nth-child(1){background:#fff9db}.opts button:nth-child(2){background:#e7f5ff}.opts button:nth-child(3){background:#fff0f6}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.confetti{display:none}}
+ol li{margin-bottom:14px}.line{border-bottom:1px solid #999;height:34px}
+small{color:#6b6790}.topic small{color:#fff}
+@media print{body{background:#fff;font-size:15px}.noprint,a[aria-label]{display:none!important}.card{box-shadow:none;padding:0}li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// mc: [question, right, wrong, wrong, why] · fill: [sentence, right, wrong, wrong] · drag: [task, [bins], [[word, bin]]]
+const TOPICS = [
+{ id:"verbs", name:"פעלים וזמנים", color:"#e8590c",
+ learn:["<b>פועל</b> היא מילה שמספרת מה עושים: רצה, כתב, אשחק.","לכל פועל יש <b>זמן</b>:"],
+ table:[["עבר","כבר קרה","אתמול <b>ציירתי</b>"],["הווה","קורה עכשיו","עכשיו אני <b>מציירת</b>"],["עתיד","עוד יקרה","מחר <b>אצייר</b>"]],
+ tip:"מילים כמו אתמול, עכשיו ומחר עוזרות לגלות את הזמן.",
+ levels:[
+ { mc:[["באיזו מילה יש פעולה?","קופצת","שולחן","ירוק","קופצת זו פעולה שעושים."],
+   ["באיזה זמן הפועל: <b>שיחקתי</b>","עבר","הווה","עתיד","שיחקתי, זה כבר קרה."],
+   ["באיזה זמן הפועל: <b>תלמד</b>","עתיד","עבר","הווה","תלמד, זה עוד יקרה."],
+   ["באיזה זמן הפועל: <b>כותבת</b>","הווה","עבר","עתיד","זה קורה עכשיו."],
+   ["מה הפועל במשפט: ״הילדה שותה מים.״","שותה","הילדה","מים","שותה היא הפעולה."]],
+  fill:[["אתמול נועה ___ ספר.","קראה","קוראת","תקרא"],["עכשיו הכלב ___ בחצר.","רץ","ירוץ","ירוצו"],
+   ["מחר אני ___ לסבתא.","אלך","הלכתי","הלכה"],["בשבוע שעבר ___ בים.","שחינו","נשחה","שוחים"]],
+  drag:["גררי כל פועל לזמן שלו",["עבר","הווה","עתיד"],[["אכלתי",0],["הלכנו",0],["צוחקת",1],["רוקדים",1],["אפתח",2],["נשיר",2]]] },
+ { mc:[["מה צורת העבר של <b>אני כותבת</b>?","כתבתי","אכתוב","כותבות","בעבר: אני כתבתי."],
+   ["מה צורת העתיד של <b>הוא שומר</b>?","ישמור","שמר","שומרים","בעתיד: הוא ישמור."],
+   ["מה צורת ההווה של <b>הן למדו</b>?","לומדות","ילמדו","למדנו","בהווה: הן לומדות."],
+   ["איזה פועל <b>לא</b> בזמן עבר?","אסגור","סגרתי","סגרנו","אסגור הוא בעתיד."],
+   ["מי עשה את הפעולה בפועל <b>ציירנו</b>?","אנחנו","אני","הם","הסיומת ־נו מתאימה לאנחנו."]],
+  fill:[["מחר אנחנו ___ עוגה.","נאפה","אפינו","אופים"],["אתמול הבנות ___ בחבל.","קפצו","קופצות","יקפצו"],
+   ["עכשיו אמא ___ ארוחת ערב.","מבשלת","בישלה","תבשל"],["בעוד שעה את ___ את החדר.","תסדרי","סידרת","מסדרים"]],
+  drag:["מי עשה? גררי כל פועל למילה המתאימה",["אני","אנחנו","הם"],[["רקדתי",0],["אלמד",0],["רקדנו",1],["נלמד",1],["רקדו",2],["ילמדו",2]]] },
+ { mc:[["באיזה משפט הפועל בעתיד?","דנה תפתח את החלון.","דנה פתחה את החלון.","דנה פותחת את החלון.","תפתח, זה עוד יקרה."],
+   ["העבירי לעבר: ״הילדים בונים ארמון.״","הילדים בנו ארמון.","הילדים יבנו ארמון.","הילדים בונות ארמון.","בנו הוא העבר של בונים."],
+   ["העבירי לעתיד: ״אני רוכבת על אופניים.״","אני ארכב על אופניים.","אני רכבתי על אופניים.","אני רוכבות על אופניים.","ארכב הוא עתיד."],
+   ["כמה פעלים יש במשפט: ״רוני קמה, התלבשה ויצאה.״","3","2","4","קמה, התלבשה, יצאה."],
+   ["איזו מילה היא <b>לא</b> פועל?","ריצה","רצה","ארוץ","ריצה היא שם של דבר, ואין לה זמן."]],
+  fill:[["כשהייתי קטנה ___ עם בובות.","שיחקתי","אשחק","משחקות"],["בקיץ הבא המשפחה שלנו ___ לטיול.","תיסע","נסעה","נוסעים"],
+   ["בכל בוקר אבא ___ קפה.","שותה","שותים","תשתו"],["אם תתאמנו, אתן ___.","תצליחו","הצלחתן","מצליחה"]],
+  drag:["מה הזמן? גררי כל משפט",["עבר","הווה","עתיד"],[["הגשם ירד בלילה",0],["מצאנו צדף יפה",0],["החתול מטפס על העץ",1],["אנחנו אוכלות תות",1],["אספר לך סוד",2],["הם יחזרו בערב",2]]] } ]},
+{ id:"roots", name:"שורשים", color:"#2f9e44",
+ learn:["<b>שורש</b> הוא שלוש אותיות שחוזרות במילים קשורות, לפי אותו סדר.","בַּמילים <b>כותב, מכתב, כתובת</b> השורש הוא <b>כ-ת-ב</b>."],
+ table:[["ס-פ-ר","ספר, סיפור, ספרייה",""],["ל-מ-ד","לומד, תלמיד, לימוד",""],["ש-מ-ר","שומר, משמרת, שמירה",""]],
+ tip:"חפשי את האותיות שמופיעות בכל המילים.",
+ levels:[
+ { mc:[["מה השורש של <b>כתבתי</b>?","כ-ת-ב","ת-ב-ת","ב-ת-י","־תי היא סיומת."],
+   ["מה השורש של <b>שומרת</b>?","ש-מ-ר","מ-ר-ת","ש-ו-מ","ו׳ ו־ת׳ נוספו לשורש."],
+   ["מה השורש של <b>לומדים</b>?","ל-מ-ד","מ-ד-ם","ל-ו-מ","־ים היא סיומת."],
+   ["מה השורש של <b>סגרנו</b>?","ס-ג-ר","ג-ר-נ","ר-נ-ו","־נו היא סיומת."],
+   ["באיזו מילה יש את השורש <b>ר-ק-ד</b>?","רקדנית","ריק","דקה","ר, ק, ד לפי הסדר."]],
+  fill:[["השורש של המילה ״צוחק״ הוא ___.","צ-ח-ק","צ-ו-ח","ח-ק-ק"],["השורש של המילה ״פתחה״ הוא ___.","פ-ת-ח","ת-ח-ה","פ-ת-ה"],
+   ["השורש של המילה ״גדולה״ הוא ___.","ג-ד-ל","ד-ו-ל","ג-ו-ה"],["השורש של המילה ״זוכרים״ הוא ___.","ז-כ-ר","כ-ר-ם","ז-ו-כ"]],
+  drag:["גררי כל מילה לשורש שלה",["כ-ת-ב","ס-פ-ר"],[["מכתב",0],["כתובת",0],["כתיבה",0],["סיפור",1],["ספרייה",1],["מספרת",1]]] },
+ { mc:[["מה השורש של <b>מחברת</b>?","ח-ב-ר","מ-ח-ב","ב-ר-ת","מ׳ ו־ת׳ נוספו."],
+   ["מה השורש של <b>תזמורת</b>?","ז-מ-ר","ת-ז-מ","מ-ר-ת","כמו זמר וזמרת."],
+   ["מה השורש של <b>מלבוש</b>?","ל-ב-ש","מ-ל-ב","ב-ו-ש","כמו לובש."],
+   ["איזו מילה <b>לא</b> שייכת לשורש ש-מ-ר?","שמן","שומר","משמרת","בשמן אין ר׳."],
+   ["מה השורש של <b>הדלקה</b>?","ד-ל-ק","ה-ד-ל","ל-ק-ה","כמו דולק."]],
+  fill:[["בערב אבא ___ מרק. (שורש ב-ש-ל)","בישל","שתה","בלש"],["הכלב ___ על הבית. (שורש ש-מ-ר)","שומר","שוכב","שותה"],
+   ["היום התחלנו את ה___ בחשבון. (שורש ל-מ-ד)","לימוד","לימון","לילה"],["חזרנו מהים ו___ חולצה נקייה. (שורש ל-ב-ש)","לבשנו","לקחנו","כיבסנו"]],
+  drag:["גררי כל מילה לשורש שלה",["ג-ד-ל","ב-ש-ל","ר-ק-ד"],[["מגדל",0],["גדולים",0],["תבשיל",1],["מבשלת",1],["ריקוד",2],["רקדן",2]]] },
+ { mc:[["לאיזה זוג מילים יש אותו שורש?","מטבח, טבחית","מטבע, טבעת","מלון, מלח","מטבח וטבחית: ט-ב-ח."],
+   ["מה השורש של <b>התלבשנו</b>?","ל-ב-ש","ת-ל-ב","ה-ת-ל","הת־ ו־נו נוספו."],
+   ["מה השורש של <b>משקפיים</b>?","ש-ק-ף","מ-ש-ק","ק-פ-ם","כמו שקוף."],
+   ["מה השורש של <b>תחפושת</b>?","ח-פ-ש","ת-ח-פ","פ-ש-ת","כמו מתחפשת."],
+   ["איזו מילה <b>לא</b> שייכת לשורש ס-ד-ר?","סדין","מסודר","סידור","בסדין אין ר׳."]],
+  fill:[["השורש של ״מזכרת״ הוא ___.","ז-כ-ר","מ-ז-כ","כ-ר-ת"],["השורש של ״הרגשה״ הוא ___.","ר-ג-ש","ה-ר-ג","ג-ש-ה"],
+   ["השורש של ״מספריים״ הוא ___.","ס-פ-ר","מ-ס-פ","ר-י-ם"],["השורש של ״תקליט״ הוא ___.","ק-ל-ט","ת-ק-ל","ל-י-ט"]],
+  drag:["גררי כל מילה לשורש שלה",["ס-ג-ר","ק-ש-ר","צ-ל-ם"],[["מסגרת",0],["סוגריים",0],["תקשורת",1],["קשרים",1],["מצלמה",2],["צלמת",2]]] } ]},
+{ id:"family", name:"משפחות מילים", color:"#7048e8",
+ learn:["<b>משפחת מילים</b> היא קבוצה של מילים עם <b>אותו שורש</b> ומשמעות קשורה.","למשל: <b>אופה, מאפייה, מאפה</b> (שורש א-פ-ה)."],
+ table:[["משפחת ק-ר-א","קורא, קריאה, מקרא",""],["משפחת צ-י-ר","ציור, צייר, מציירת",""]],
+ tip:"מילים שנשמעות דומה אינן תמיד מאותה משפחה.",
+ levels:[
+ { mc:[["איזו מילה שייכת למשפחה: ספר, סיפור?","ספרנית","ספסל","ספינה","ספרנית: ס-פ-ר."],
+   ["איזו מילה שייכת למשפחה: משחק, שחקנית?","משחקייה","שחייה","שחור","ש-ח-ק."],
+   ["איזו מילה שייכת למשפחה: לומדת, לימוד?","תלמידה","לימון","מדורה","ל-מ-ד."],
+   ["איזו מילה <b>לא</b> שייכת: כתב, כתיבה, כלב, מכתב?","כלב","כתב","מכתב","בכלב אין ת׳."],
+   ["איזו מילה <b>לא</b> שייכת: גדול, מגדל, גדר, גידול?","גדר","מגדל","גידול","גדר: ג-ד-ר."]],
+  fill:[["בעזרת מכחול וצבעים אפשר ___.","לצייר","לצעוד","לצפצף"],["ב___ אופים לחם.","מאפייה","מספרה","מאוורר"],
+   ["בהופעה הזמרת ___ בקול יפה.","זימרה","זרקה","זזה"],["הרקדנית למדה ___ חדש.","ריקוד","רקע","קרדום"]],
+  drag:["גררי כל מילה למשפחה שלה",["משפחת ספר","משפחת שמר"],[["ספרייה",0],["סיפורת",0],["מספר סיפורים",0],["שומרת",1],["שמירה",1],["משמר",1]]] },
+ { mc:[["איזו קבוצה היא משפחת מילים?","מכתב, כתובת, כתבה","ספר, מחברת, עפרון","חם, חלב, חלון","כולן מהשורש כ-ת-ב."],
+   ["איזו מילה שייכת למשפחה: מטבח, טבח?","טבחית","טבעת","טבלה","ט-ב-ח."],
+   ["איזו מילה שייכת למשפחה: זמר, זמרת?","תזמורת","זמן","מזמן","ז-מ-ר."],
+   ["איזו מילה <b>לא</b> שייכת: לבוש, מלבוש, לביבה, לובשת?","לביבה","מלבוש","לובשת","בלביבה אין ש׳."],
+   ["מה משותף למילים במשפחת מילים?","שורש ומשמעות קשורה","אותה אות ראשונה","אותו מספר אותיות","זה מה שקושר ביניהן."]],
+  fill:[["תליתי את ה___ על החבל.","כביסה","כניסה","כיפה"],["ה___ תיקן את המנעול.","מסגר","מספר","משגר"],
+   ["שמנו את התמונה בתוך ___.","מסגרת","מגירה","מברשת"],["אחרי הגשם ___ את הדלת.","סגרנו","סידרנו","סיפרנו"]],
+  drag:["גררי כל מילה למשפחה שלה",["משפחת רקד","משפחת גדל","משפחת בשל"],[["רקדנית",0],["ריקודים",0],["מגדלים",1],["הגדלה",1],["בישול",2],["תבשיל",2]]] },
+ { mc:[["איזו מילה שייכת למשפחה: חשבון, מחשבה?","מחשב","חשמל","חושך","ח-ש-ב."],
+   ["איזו מילה שייכת למשפחה: פתח, מפתח?","פתיחה","פתית","תפוח","פ-ת-ח."],
+   ["איזו מילה <b>לא</b> שייכת: דלק, הדלקה, דלת, מדליק?","דלת","הדלקה","מדליק","בדלת אין ק׳."],
+   ["איזו מילה <b>לא</b> שייכת: חלון, חלום, חולמת, חלומות?","חלון","חולמת","חלומות","חלון לא קשור לחלום."],
+   ["מה השורש של המשפחה: צלם, מצלמה, צילום?","צ-ל-ם","מ-צ-ל","צ-ל-ל","צ, ל, ם בכולן."]],
+  fill:[["ה___ צילמה אותנו.","צלמת","צלחת","צללית"],["פתרנו תרגיל ב___.","חשבון","חשמל","שבועון"],
+   ["את הדלת פותחים בעזרת ___.","מפתח","מטפחת","מפית"],["לילה טוב ו___ נעימים!","חלומות","חלונות","חלבונים"]],
+  drag:["גררי כל מילה למשפחה שלה",["משפחת חשב","משפחת חבר","משפחת פתח"],[["מחשבון",0],["מחשבה",0],["חברות",1],["מחברת",1],["פתיחה",2],["מפתחות",2]]] } ]},
+{ id:"words", name:"נרדפות ומנוגדות", color:"#d6336c",
+ learn:["<b>מילים נרדפות</b>: מילים שונות עם משמעות דומה. <b>שמחה = עליזה</b>.","<b>מילים מנוגדות</b>: מילים עם משמעות הפוכה. <b>חם ≠ קר</b>."],
+ table:[["נרדפות","בית = מעון","התחיל = החל"],["מנוגדות","יום ≠ לילה","עלה ≠ ירד"]],
+ tip:"נסי להחליף מילה במילה במשפט ולבדוק אם המשמעות נשמרת.",
+ levels:[
+ { mc:[["מילה נרדפת ל<b>שמח</b>:","עליז","עצוב","עייף","עליז = שמח."],
+   ["מילה נרדפת ל<b>מהר</b>:","במהירות","לאט","מחר","במהירות = מהר."],
+   ["ההפך מ<b>גדול</b>:","קטן","ענק","רחב","גדול ≠ קטן."],
+   ["ההפך מ<b>פתוח</b>:","סגור","רחב","מואר","פתוח ≠ סגור."],
+   ["מילה נרדפת ל<b>יפה</b>:","נאה","ישן","קצר","נאה = יפה."]],
+  fill:[["בקיץ חם, ובחורף ___.","קר","חמים","יבש"],["ביום אור, ובלילה ___.","חושך","זריחה","שמש"],
+   ["הארנב מהיר, והצב ___.","איטי","זריז","מהר"],["הילדה שמחה, כלומר היא ___.","עליזה","כועסת","רעבה"]],
+  drag:["האם המילים בזוג דומות או הפוכות? גררי כל זוג",["דומה","הפוך"],[["גדול – ענק",0],["גדול – קטן",1],["גדול – זעיר",1],["שמח – עליז",0],["שמח – עצוב",1],["שמח – מאושר",0]]] },
+ { mc:[["מילה נרדפת ל<b>חכם</b>:","נבון","חזק","שקט","נבון = חכם."],
+   ["מילה נרדפת ל<b>התחיל</b>:","החל","סיים","עצר","החל = התחיל."],
+   ["ההפך מ<b>נקי</b>:","מלוכלך","מסודר","חדש","נקי ≠ מלוכלך."],
+   ["ההפך מ<b>מוקדם</b>:","מאוחר","בבוקר","מהר","מוקדם ≠ מאוחר."],
+   ["איזה זוג הוא זוג מילים <b>נרדפות</b>?","פחד – חשש","מלא – ריק","קל – כבד","פחד וחשש דומים."]],
+  fill:[["הדלי לא ריק, הוא ___.","מלא","קל","קטן"],["התיק לא כבד, הוא ___.","קל","גדול","ישן"],
+   ["האיש עשיר, ושכנו ___.","עני","זקן","גבוה"],["סיימנו, או במילה אחרת: ___.","גמרנו","התחלנו","המשכנו"]],
+  drag:["גררי כל זוג",["נרדפות","מנוגדות"],[["מתנה – שי",0],["דרך – שביל",0],["שקט – דממה",0],["רחוק – קרוב",1],["עלה – ירד",1],["ישן – חדש",1]]] },
+ { mc:[["״הטיול היה <b>מהנה</b>.״ מילה נרדפת:","כיפי","מעייף","ארוך","מהנה = כיפי."],
+   ["״סבתא <b>העניקה</b> לי ספר.״ מילה נרדפת:","נתנה","לקחה","קראה","העניקה = נתנה."],
+   ["ההפך מ<b>אומץ</b>:","פחדנות","גבורה","כוח","אומץ ≠ פחדנות."],
+   ["ההפך מ<b>הצלחה</b>:","כישלון","ניצחון","ניסיון","הצלחה ≠ כישלון."],
+   ["איזו מילה <b>לא</b> נרדפת לשאר?","עצוב","שמח","עליז","עצוב הוא ההפך."]],
+  fill:[["הכיתה לא הייתה רועשת אלא ___.","שקטה","גדולה","מלאה"],["במקום להיפרד, הם דווקא ___.","נפגשו","הלכו","התרחקו"],
+   ["הנער אדיב, כלומר ___.","מנומס","כועס","ממהר"],["המשימה לא הייתה קשה אלא ___.","קלה","ארוכה","חשובה"]],
+  drag:["גררי כל זוג",["נרדפות","מנוגדות"],[["כעס – רוגז",0],["לפתע – פתאום",0],["עזר – סייע",0],["תמיד – אף פעם",1],["לפני – אחרי",1],["הסכים – סירב",1]]] } ]},
+{ id:"links", name:"מילות קישור", color:"#1c7ed6",
+ learn:["<b>מילות קישור</b> מחברות בין חלקים של משפט ומראות מה הקשר ביניהם."],
+ table:[["סיבה","כי, מפני ש","לבשתי מעיל <b>כי</b> קר."],["תוצאה","לכן","קר, <b>לכן</b> לבשתי מעיל."],["ניגוד","אבל, אך, למרות ש","קר, <b>אבל</b> יצאנו."],["זמן","אחר כך, לפני ש","אכלנו ו<b>אחר כך</b> שיחקנו."],["תוספת","וגם","אני שרה <b>וגם</b> רוקדת."]],
+ tip:"שאלי את עצמך: זו סיבה, תוצאה, ניגוד, זמן או תוספת?",
+ levels:[
+ { mc:[["איזו מילה מסבירה <b>סיבה</b>?","כי","אבל","או","״כי״ פותחת הסבר."],
+   ["איזו מילה מראה <b>ניגוד</b>?","אבל","לכן","וגם","״אבל״ מביאה דבר הפוך."],
+   ["מה מילת הקישור: ״רציתי לצאת, אבל ירד גשם.״","אבל","רציתי","גשם","אבל מחברת בין שני החלקים."],
+   ["איזו מילה מראה <b>בחירה</b>?","או","כי","לכן","״תפוח או אגס״."],
+   ["איזו מילה מראה <b>תוצאה</b>?","לכן","אבל","או","״לכן״ מספרת מה קרה בגלל זה."]],
+  fill:[["שתיתי מים ___ הייתי צמאה.","כי","אבל","או"],["רציתי לשחק, ___ היה מאוחר.","אבל","כי","או"],
+   ["רוצה גלידה ___ ארטיק?","או","כי","לכן"],["ירד גשם, ___ לקחנו מטרייה.","לכן","או","אבל"]],
+  drag:["גררי כל מילה לקשר שהיא מראה",["סיבה","ניגוד","תוספת"],[["כי",0],["מפני ש",0],["אבל",1],["אך",1],["וגם",2],["בנוסף",2]]] },
+ { mc:[["״נרדמתי <b>אחרי ש</b>קראתי.״ איזה קשר?","זמן","ניגוד","בחירה","מספר מה קרה קודם."],
+   ["״למדתי הרבה, <b>לכן</b> הצלחתי.״ איזה קשר?","תוצאה","ניגוד","בחירה","ההצלחה היא התוצאה."],
+   ["איזו מילה יכולה להחליף את <b>אבל</b>?","אך","כי","לכן","אך = אבל."],
+   ["איזו מילה יכולה להחליף את <b>כי</b>?","מפני ש","לעומת זאת","אחר כך","מפני ש = כי."],
+   ["איזה משפט נכון?","עייפתי, לכן הלכתי לישון.","עייפתי, או הלכתי לישון.","עייפתי כי לכן ישנתי.","לכן מראה תוצאה."]],
+  fill:[["צחצחתי שיניים ___ הלכתי לישון.","לפני ש","אבל","למרות ש"],["___ תסיימי את השיעורים, תוכלי לשחק.","אם","או","לכן"],
+   ["קודם התלבשתי ו___ אכלתי.","אחר כך","מפני ש","לעומת זאת"],["אני אוהבת תות ___ בננה.","וגם","כי","לכן"]],
+  drag:["גררי כל מילה לקשר שהיא מראה",["זמן","סיבה","תוצאה"],[["אחר כך",0],["לפני ש",0],["כי",1],["בגלל ש",1],["לכן",2],["ולכן",2]]] },
+ { mc:[["״<b>למרות ש</b>ירד גשם, יצאנו לטייל.״ איזה קשר?","ניגוד","סיבה","תוצאה","יצאנו אף שלא ציפו לזה."],
+   ["איזה משפט נכון?","למרות שהייתי עייפה, סיימתי.","מפני שהייתי עייפה, אבל סיימתי.","לכן הייתי עייפה או סיימתי.","למרות ש מראה ניגוד."],
+   ["אחדי: ״נשארתי בבית. הייתי חולה.״","נשארתי בבית כי הייתי חולה.","נשארתי בבית אבל הייתי חולה.","נשארתי בבית או הייתי חולה.","המחלה היא הסיבה."],
+   ["״יש הרבה פירות בקיץ, <b>לדוגמה</b> אבטיח.״ מה תפקיד המילה?","לתת דוגמה","להראות ניגוד","לספר על זמן","אבטיח הוא דוגמה."],
+   ["איזו מילה מתאימה: ״התאמנתי ___ להשתפר.״","כדי","אבל","או","כדי מראה מטרה."]],
+  fill:[["___ התאמצה, לא הצליחה בפעם הראשונה.","למרות ש","מפני ש","לכן"],["אחי אוהב כדורגל, ___ אני אוהבת לשחות.","לעומת זאת","מפני ש","לדוגמה"],
+   ["לקחתי כובע ___ לא אשרף בשמש.","כדי ש","למרות ש","אבל"],["הטיול בוטל ___ הגשם.","בגלל","כדי","לכן"]],
+  drag:["גררי כל משפט לפי הקשר",["סיבה","ניגוד","זמן"],[["שמחתי כי באת",0],["ישנתי מפני שהתעייפתי",0],["קטן אבל חזק",1],["למרות הקור שחינו",1],["אכלנו ואחר כך ניקינו",2],["התקשרי לפני שתצאי",2]]] } ]}
+];
+// Extra questions per topic and level: 3 choice, then 2 completion.
+const MORE=[
+[ /* verbs */
+ [[["באיזה זמן הפועל: <b>ציירה</b>","עבר","הווה","עתיד","ציירה, זה כבר קרה."],["באיזה זמן הפועל: <b>נטייל</b>","עתיד","עבר","הווה","נטייל, זה עוד יקרה."],["איזו מילה היא פועל?","ישן","כרית","מיטה","לישון זו פעולה."]],
+  [["אתמול סבא ___ סיפור.","סיפר","מספר","יספר"],["מחר הילדים ___ בפארק.","ישחקו","שיחקו","משחקים"]]],
+ [[["מה צורת העבר של <b>אנחנו לומדים</b>?","למדנו","נלמד","למדתי","בעבר: אנחנו למדנו."],["מה צורת העתיד של <b>אני שומעת</b>?","אשמע","שמעתי","שומעות","בעתיד: אני אשמע."],["איזה פועל בזמן <b>הווה</b>?","מציירות","ציירו","יציירו","מציירות, זה קורה עכשיו."]],
+  [["לפני שנה אני ___ לשחות.","למדתי","אלמד","לומדים"],["עכשיו החתולים ___ על הספה.","ישנים","ישנו","יישנו"]]],
+ [[["העבירי לעבר: ״אמא קוראת עיתון.״","אמא קראה עיתון.","אמא תקרא עיתון.","אמא קוראות עיתון.","קראה הוא העבר של קוראת."],["העבירי לעתיד: ״הם שרו בטקס.״","הם ישירו בטקס.","הם שרים בטקס.","הם שרנו בטקס.","ישירו הוא עתיד."],["כמה פעלים יש במשפט: ״אכלנו, שתינו, צחקנו וחזרנו.״","4","3","5","אכלנו, שתינו, צחקנו, חזרנו."]],
+  [["בשנה הבאה אני ___ בכיתה ה׳.","אלמד","למדתי","לומדות"],["כשהגענו, הסרט כבר ___.","התחיל","יתחיל","מתחילים"]]]],
+[ /* roots */
+ [[["מה השורש של <b>רוקדת</b>?","ר-ק-ד","ו-ק-ד","ק-ד-ת","ו׳ ו־ת׳ נוספו."],["מה השורש של <b>צחקנו</b>?","צ-ח-ק","ח-ק-נ","ק-נ-ו","־נו היא סיומת."],["באיזו מילה יש את השורש <b>ס-ג-ר</b>?","סגירה","סירה","גרב","ס, ג, ר לפי הסדר."]],
+  [["השורש של המילה ״שחקנים״ הוא ___.","ש-ח-ק","ח-ק-ן","ק-נ-ם"],["השורש של המילה ״לובשת״ הוא ___.","ל-ב-ש","ל-ו-ב","ב-ש-ת"]]],
+ [[["מה השורש של <b>מקרר</b>?","ק-ר-ר","מ-ק-ר","מ-ר-ר","מ׳ בהתחלה נוספה."],["מה השורש של <b>כניסה</b>?","כ-נ-ס","נ-ס-ה","כ-י-ס","כמו נכנס."],["איזו מילה <b>לא</b> שייכת לשורש ס-פ-ר?","ספסל","מספרה","סופרת","בספסל אין ר׳."]],
+  [["השורש של המילה ״משלוח״ הוא ___.","ש-ל-ח","מ-ש-ל","ל-ו-ח"],["השורש של המילה ״תלבושת״ הוא ___.","ל-ב-ש","ת-ל-ב","ו-ש-ת"]]],
+ [[["לאיזה זוג מילים יש אותו שורש?","מקלט, תקליט","מקל, מקלחת","גזר, גזע","מקלט ותקליט: ק-ל-ט."],["מה השורש של <b>התרגשות</b>?","ר-ג-ש","ת-ר-ג","ג-ש-ת","כמו מרגש."],["איזו מילה <b>לא</b> שייכת לשורש ק-ש-ר?","קשת","קשרים","מתקשרת","בקשת אין ר׳."]],
+  [["השורש של ״מפרשית״ הוא ___.","פ-ר-ש","מ-פ-ר","ר-ש-ת"],["השורש של ״משמעת״ הוא ___.","ש-מ-ע","מ-ש-מ","מ-ע-ת"]]]],
+[ /* family */
+ [[["איזו מילה שייכת למשפחה: ציור, ציירת?","צייר","ציפור","ציר","צ-י-ר."],["איזו מילה שייכת למשפחה: סגור, סגירה?","מסגרת","סוכר","גזר","ס-ג-ר."],["איזו מילה <b>לא</b> שייכת: צחוק, צוחקת, צחקנו, צהוב?","צהוב","צוחקת","צחוק","בצהוב אין ח׳."]],
+  [["ה___ על הבמה שיחק יפה.","שחקן","שחף","שחר"],["ליד הבניין עומד ___ ששומר עליו.","שומר","שמן","שמיכה"]]],
+ [[["איזו מילה שייכת למשפחה: מכתב, כתבה?","כתובת","כפתור","כביש","כ-ת-ב."],["איזו מילה שייכת למשפחה: לבוש, לובש?","מלבוש","לביבה","לבן","ל-ב-ש."],["איזו מילה <b>לא</b> שייכת: פתח, מפתח, פתיחה, פחית?","פחית","מפתח","פתיחה","בפחית אין ת׳ של השורש פ-ת-ח."]],
+  [["סבתא אופה ב___ חם.","מטבח","מטבע","מטוס"],["רשמתי על המעטפה את ה___.","כתובת","כותרת","כוורת"]]],
+ [[["איזו מילה שייכת למשפחה: זיכרון, מזכרת?","תזכורת","זכוכית","תזמורת","ז-כ-ר."],["איזו מילה <b>לא</b> שייכת: קשר, תקשורת, קשת, התקשרות?","קשת","תקשורת","התקשרות","בקשת אין ר׳."],["מה השורש של המשפחה: הרגשה, מרגש, התרגשות?","ר-ג-ש","ה-ר-ג","ג-ש-ה","ר, ג, ש בכולן."]],
+  [["קנינו בטיול ___ קטנה.","מזכרת","מזוודה","מזרקה"],["מרוב ___ לא הצלחתי להירדם.","התרגשות","התלבשות","התקלחות"]]]],
+[ /* words */
+ [[["מילה נרדפת ל<b>עצוב</b>:","נוגה","שמח","רעב","נוגה = עצוב."],["ההפך מ<b>ארוך</b>:","קצר","גבוה","דק","ארוך ≠ קצר."],["ההפך מ<b>למעלה</b>:","למטה","בצד","קדימה","למעלה ≠ למטה."]],
+  [["הנוצה קלה, והאבן ___.","כבדה","רכה","קטנה"],["הילד עייף, כלומר הוא ___.","לאה","ער","צמא"]]],
+ [[["מילה נרדפת ל<b>רָצָה</b>:","חפץ","סירב","שכח","חפץ = רצה."],["ההפך מ<b>לזכור</b>:","לשכוח","לחשוב","ללמוד","לזכור ≠ לשכוח."],["איזה זוג הוא זוג מילים <b>מנוגדות</b>?","קנה – מכר","רץ – דהר","אמר – דיבר","קנייה ומכירה הן הפוכות."]],
+  [["החדר לא חשוך, הוא ___.","מואר","צר","שקט"],["במקום ״הסתכלתי״ אפשר לומר ___.","הבטתי","הקשבתי","הלכתי"]]],
+ [[["״הילדה <b>נבוכה</b>.״ מילה נרדפת:","מתביישת","רעבה","עייפה","נבוכה = מתביישת."],["ההפך מ<b>נדיב</b>:","קמצן","אדיב","עשיר","נדיב ≠ קמצן."],["״<b>לפתע</b> כבה האור.״ מילה נרדפת:","פתאום","לאט","תמיד","לפתע = פתאום."]],
+  [["הוא לא התעצל אלא היה ___.","חרוץ","איטי","עייף"],["במקום לריב, הם ___.","השלימו","צעקו","כעסו"]]]],
+[ /* links */
+ [[["איזו מילה מראה <b>תוספת</b>?","וגם","אבל","או","״וגם״ מוסיפה עוד דבר."],["איזו מילה מספרת על <b>זמן</b>?","אחר כך","כי","אבל","אחר כך, מה קרה אחרי."],["מה מילת הקישור: ״חייכתי כי קיבלתי מתנה.״","כי","חייכתי","מתנה","כי מסבירה את הסיבה."]],
+  [["הלכתי לישון ___ הייתי עייפה.","כי","אבל","או"],["חיפשתי את הכדור, ___ לא מצאתי.","אבל","כי","או"]]],
+ [[["״קראתי ספר <b>בזמן ש</b>חיכיתי.״ איזה קשר?","זמן","ניגוד","תוצאה","מספר מתי זה קרה."],["איזו מילה יכולה להחליף את <b>לכן</b>?","משום כך","אבל","לפני ש","משום כך = לכן."],["איזה משפט נכון?","לא באתי כי הייתי חולה.","לא באתי או הייתי חולה.","לא באתי אבל לכן חולה.","כי מסבירה סיבה."]],
+  [["נשארנו בבית ___ היה קר מאוד.","מפני ש","אבל","לכן"],["___ הגענו לים, בנינו ארמון.","כאשר","אבל","או"]]],
+ [[["״<b>אף על פי ש</b>התעייפה, המשיכה לרוץ.״ איזה קשר?","ניגוד","סיבה","בחירה","המשיכה למרות העייפות."],["איזו מילה מתאימה: ״הוא קטן, ___ חזק מאוד.״","אך","לכן","כי","יש כאן ניגוד."],["אחדי: ״ירד שלג. לא הלכנו לבית הספר.״","ירד שלג, לכן לא הלכנו לבית הספר.","ירד שלג, אבל לא הלכנו לבית הספר.","ירד שלג או לא הלכנו לבית הספר.","השלג גרם לתוצאה."]],
+  [["הקשבתי היטב ___ להבין.","כדי","כי","אבל"],["יש חיות שפעילות בלילה, ___ ינשוף.","לדוגמה","לעומת זאת","למרות ש"]]]]
+];
+MORE.forEach((t,i)=>t.forEach(([mc,fill],l)=>{TOPICS[i].levels[l].mc.push(...mc);TOPICS[i].levels[l].fill.push(...fill)}));
+
+const LV=["קל","בינוני","קשה"], PTS=2, app=document.getElementById("app");
+const ICONS={
+verbs:'<circle cx="24" cy="24" r="19" fill="#ffd8a8" stroke="#e8590c" stroke-width="3"/><path d="M24 13v11l8 6" stroke="#24213f" stroke-width="4" fill="none" stroke-linecap="round"/>',
+roots:'<circle cx="24" cy="13" r="10" fill="#8ce99a"/><path d="M24 20v10M24 30L12 43M24 30v14M24 30l12 13" stroke="#8d5524" stroke-width="4" fill="none" stroke-linecap="round"/>',
+family:'<path d="M5 22L24 6l19 16v21H5z" fill="#d0bfff" stroke="#7048e8" stroke-width="3"/><circle cx="16" cy="29" r="4" fill="#24213f"/><circle cx="32" cy="29" r="4" fill="#24213f"/><circle cx="24" cy="35" r="3" fill="#d6336c"/>',
+words:'<path d="M6 16h30l-8-9M42 32H12l8 9" stroke="#d6336c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+links:'<rect x="4" y="16" width="25" height="16" rx="8" fill="none" stroke="#1c7ed6" stroke-width="5"/><rect x="19" y="16" width="25" height="16" rx="8" fill="none" stroke="#f59f00" stroke-width="5"/>'};
+const HEROES=[["חתולה","#ffb454","cat"],["כלבלב","#c99064","dog"],["ארנבת","#f3a6c8","bunny"],["פנדה","#ffffff","panda"],["שועל","#ff8a4c","fox"],["קואלה","#adb5bd","koala"],["צפרדע","#69db7c","frog"],["אריה","#ffd43b","lion"]];
+/** An original cute animal face, drawn by kind. */
+function face(i,cls){
+  const [name,c,k]=HEROES[i], dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const tri=(d)=>`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/>`;
+  const ears={cat:tri("M22 48L26 14l26 18z")+tri("M98 48L94 14 68 32z"),fox:tri("M18 52L18 10l34 22z")+tri("M102 52L102 10 68 32z"),
+    dog:`<ellipse cx="20" cy="56" rx="14" ry="30" fill="#8d5a34"/><ellipse cx="100" cy="56" rx="14" ry="30" fill="#8d5a34"/>`,
+    bunny:`<ellipse cx="42" cy="24" rx="12" ry="30" fill="${c}"/><ellipse cx="78" cy="24" rx="12" ry="30" fill="${c}"/><ellipse cx="42" cy="22" rx="5" ry="20" fill="#ffdeeb"/><ellipse cx="78" cy="22" rx="5" ry="20" fill="#ffdeeb"/>`,
+    panda:dot(28,30,17,"#343a40")+dot(92,30,17,"#343a40"),koala:dot(22,42,22,c)+dot(98,42,22,c)+dot(22,42,11,"#ffdeeb")+dot(98,42,11,"#ffdeeb"),
+    frog:dot(36,34,20,c)+dot(84,34,20,c),lion:dot(60,68,56,"#f76707")}[k];
+  const patch=k==="panda"?`<ellipse cx="42" cy="62" rx="14" ry="17" fill="#343a40"/><ellipse cx="78" cy="62" rx="14" ry="17" fill="#343a40"/>`:"";
+  const ey=k==="frog"?38:62, ex=k==="frog"?36:42;
+  const eyes=[ex,120-ex].map(x=>dot(x,ey,9,"#fff")+dot(x,ey+1,6.5,"#24213f")+dot(x+2.5,ey-2,2.3,"#fff")).join("");
+  return `<svg class="${cls}" viewBox="0 -8 120 132" role="img" aria-label="${name}">${ears}<ellipse cx="60" cy="70" rx="46" ry="42" fill="${c}" stroke="#0001" stroke-width="2"/>${patch}${eyes}
+  ${dot(30,80,7,"#ff6b9d66")}${dot(90,80,7,"#ff6b9d66")}<ellipse cx="60" cy="76" rx="${k==="koala"?11:6}" ry="${k==="koala"?13:4.5}" fill="#4a2f2f"/>
+  <path d="M46 ${k==="koala"?94:86}q7 9 14 0q7 9 14 0" fill="none" stroke="#4a2f2f" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+const me=()=>face(S.hero??0,"hero");
+const SCENE=`<svg class="scene" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="345" cy="26" r="18" fill="#ffd43b"/><g fill="#fff"><ellipse cx="80" cy="26" rx="34" ry="13"/><ellipse cx="104" cy="20" rx="20" ry="12"/><ellipse cx="240" cy="34" rx="28" ry="10"/></g><path d="M0 90V62q70-34 150-4t250-12v44z" fill="#8ce99a"/><path d="M0 90V76q100-24 200-2t200-8v24z" fill="#51cf66"/><g fill="#ff6b9d"><circle cx="40" cy="78" r="4"/><circle cx="170" cy="82" r="4"/><circle cx="330" cy="74" r="4"/></g><g fill="#fff"><circle cx="90" cy="82" r="3"/><circle cx="270" cy="80" r="3"/></g></svg>`;
+function pick(){
+  show(`<h1>עם מי נלמד היום?</h1><p style="text-align:center">בחרי דמות</p><div class="heroes">${HEROES.map((h,i)=>`<button data-h="${i}" class="${S.hero===i?"on":""}">${face(i,"")}<b>${h[0]}</b></button>`).join("")}</div>`);
+  $$("[data-h]").forEach(b=>b.onclick=()=>{S.hero=+b.dataset.h;save();home()});
+}
+function party(){
+  const c=["#ff6b9d","#ffd43b","#51cf66","#4dabf7","#9775fa"];
+  for(let i=0;i<40;i++){const d=document.createElement("i");d.className="confetti noprint";d.style.cssText=`left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${Math.random()*.6}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+}
+const svg=id=>`<svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[id]}</svg>`;
+
+let S={done:{},miss:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("lashon4")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("lashon4",JSON.stringify(S))}catch(e){}};
+const strip=h=>h.replace(/<[^>]+>/g,"");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/** The scored units of one level: 5 choice, 4 completion, 6 drag items. */
+function units(t,l){
+  const L=t.levels[l], k=(s)=>`${t.id}.${l}.${s}`;
+  return [...L.mc.map((q,i)=>({id:k("m"+i),text:q[0],ans:q[1]})),
+    ...L.fill.map((q,i)=>({id:k("f"+i),text:q[0],ans:q[1]})),
+    ...L.drag[2].map((q,i)=>({id:k("d"+i),text:q[0],ans:L.drag[1][q[1]]}))];
+}
+const count=(t,l)=>units(t,l).filter(u=>S.done[u.id]).length;
+const points=()=>Object.keys(S.done).length*PTS;
+function mark(id,good){
+  if(good)S.done[id]=1;else S.miss[id]=(S.miss[id]||0)+1;
+  save();
+  const p=document.getElementById("pts");if(p)p.textContent="⭐ "+points()+" נקודות";
+}
+const PRAISE=["כל הכבוד! 😊","מעולה! 🌟","יופי של תשובה! 🎉","את אלופה! 💪"];
+const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+const head=(back)=>`<div class="top noprint"><button id="back">→ ${back}</button><span class="pill" id="pts">⭐ ${points()} נקודות</span></div>`;
+const $=s=>app.querySelector(s), $$=s=>[...app.querySelectorAll(s)];
+function show(html,color){app.style.setProperty("--c",color||"#7048e8");app.innerHTML=html;scrollTo(0,0)}
+
+function home(){
+  show(`<div class="top"><span></span><span class="pill">⭐ ${points()} נקודות</span></div><div class="banner">${SCENE}${me()}</div>
+  <h1>אלופת הלשון</h1><p style="text-align:center">בוחן בלשון · כיתה ד׳ · יום חמישי 7.1</p>
+  <div class="grid">${TOPICS.map((t,i)=>{const n=[0,1,2].reduce((a,l)=>a+count(t,l),0);
+    return `<button class="topic" style="--c:${t.color}" data-t="${i}">${svg(t.id)}<span><b>${t.name}</b><small>${n} מתוך 60</small></span></button>`}).join("")}</div>
+  <div class="row"><button id="swap">🐾 להחליף דמות</button><button id="parent">👪 להורים</button></div>`);
+  $$("[data-t]").forEach(b=>b.onclick=()=>topic(TOPICS[b.dataset.t]));
+  $("#parent").onclick=parent;$("#swap").onclick=pick;
+}
+function topic(t){
+  show(`${head("לכל הנושאים")}<div class="title">${svg(t.id)}<h2>${t.name}</h2>${me()}</div>
+  <div class="card">${t.learn.map(p=>`<p>${p}</p>`).join("")}<table>${t.table.map(r=>`<tr>${r.filter(Boolean).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table><p>💡 ${t.tip}</p></div>
+  <div class="card"><h2>בחרי רמה</h2>${LV.map((n,l)=>`<p><b>${n}</b> · ${count(t,l)} מתוך 20 ${"⭐".repeat(Math.floor(count(t,l)/20*3))}</p><div class="bar"><i style="width:${count(t,l)/20*100}%"></i></div>
+    <div class="row"><button class="main" data-p="${l}">תרגול</button><button data-n="${l}">📓 מחברת והדפסה</button></div>`).join("")}</div>`,t.color);
+  $("#back").onclick=home;
+  $$("[data-p]").forEach(b=>b.onclick=()=>practice(t,+b.dataset.p));
+  $$("[data-n]").forEach(b=>b.onclick=()=>notebook(t,+b.dataset.n));
+}
+function practice(t,l){
+  const L=t.levels[l];
+  const steps=[...L.mc.map((q,i)=>({type:"m",q,i})),...L.fill.map((q,i)=>({type:"f",q,i})),{type:"d",q:L.drag}];
+  let n=0,right=0,total=0;
+  const next=()=>{ if(++n<steps.length)ask();else end(); };
+  function ask(){
+    const s=steps[n];
+    if(s.type==="d")return drag(s.q);
+    const [text,ans,w1,w2,why]=s.q, id=`${t.id}.${l}.${s.type}${s.i}`;
+    const q=s.type==="f"?text.replace("___",'<span class="blank" id="blank">&nbsp;</span>'):text;
+    show(`${head(t.name)}<p><small>${LV[l]} · שאלה ${n+1} מתוך ${steps.length}${s.type==="f"?" · השלמת משפט":""}</small></p>
+    <div class="bar"><i style="width:${n/steps.length*100}%"></i></div><div class="buddy">${me()}<span>${["את יכולה!","קוראים לאט ובודקים 🔎","אני איתך 💜","עוד צעד קדימה!"][n%4]}</span></div>
+    <div class="card q"><h2>${q}</h2><div class="opts">${shuffle([ans,w1,w2]).map(o=>`<button>${o}</button>`).join("")}</div><div id="fb" aria-live="polite"></div></div>`,t.color);
+    $("#back").onclick=()=>topic(t);
+    $$(".opts button").forEach(b=>b.onclick=()=>{
+      const good=b.textContent===ans;total++;if(good)right++;
+      $$(".opts button").forEach(x=>{x.disabled=true;if(x.textContent===ans)x.classList.add("right")});
+      if(!good)b.classList.add("wrong");
+      if(s.type==="f")$("#blank").textContent=ans;
+      mark(id,good);
+      $("#fb").innerHTML=`<div class="fb ${good?"ok":"no"}">${good?praise():"כמעט! התשובה הנכונה היא: <b>"+ans+"</b>"}${why?"<br>"+why:""}</div><div class="row"><button class="main" id="nx">להמשך</button></div>`;
+      $("#nx").onclick=next;
+    });
+  }
+  function drag([task,bins,items]){
+    let left=items.length,sel=null;
+    const missed=new Set();
+    show(`${head(t.name)}<p><small>${LV[l]} · שאלה ${n+1} מתוך ${steps.length} · גרירה</small></p>
+    <div class="card"><h2>${task}</h2><p><small>אפשר לגרור, או ללחוץ על מילה ואז על הקבוצה.</small></p>
+    <div id="pool" style="text-align:center">${shuffle(items.map((_,i)=>i)).map(i=>`<button class="chip" data-i="${i}">${items[i][0]}</button>`).join("")}</div>
+    <div class="bins">${bins.map((b,i)=>`<div class="bin" data-b="${i}" tabindex="0" role="button"><h3>${b}</h3></div>`).join("")}</div><div id="fb" aria-live="polite"></div></div>`,t.color);
+    $("#back").onclick=()=>topic(t);
+    function drop(chip,bin){
+      if(!chip||!bin||chip.disabled)return;
+      const i=+chip.dataset.i, good=+bin.dataset.b===items[i][1];
+      chip.classList.remove("sel");sel=null;
+      if(!good){missed.add(i);mark(`${t.id}.${l}.d${i}`,false);$("#fb").innerHTML=`<div class="fb no">לא לשם. נסי קבוצה אחרת 🙂</div>`;return}
+      if(!missed.has(i))right++; total++;
+      mark(`${t.id}.${l}.d${i}`,true);
+      chip.disabled=true;bin.appendChild(chip);
+      $("#fb").innerHTML=`<div class="fb ok">${praise()}</div>`;
+      if(!--left){$("#fb").innerHTML+=`<div class="row"><button class="main" id="nx">להמשך</button></div>`;$("#nx").onclick=next}
+    }
+    $$(".chip").forEach(c=>{
+      let x0,y0,moved;
+      c.onpointerdown=e=>{if(c.disabled)return;x0=e.clientX;y0=e.clientY;moved=false;c.setPointerCapture(e.pointerId)};
+      c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId))return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;if(moved)c.style.transform=`translate(${dx}px,${dy}px)`};
+      c.onpointerup=e=>{if(!moved)return;c.style.pointerEvents="none";const under=document.elementFromPoint(e.clientX,e.clientY);c.style.pointerEvents="";c.style.transform="";drop(c,under&&under.closest(".bin"))};
+      c.onpointercancel=()=>c.style.transform="";
+      c.onclick=e=>{e.stopPropagation();if(moved){moved=false;return}$$(".chip").forEach(x=>x.classList.remove("sel"));sel=c;c.classList.add("sel")};
+    });
+    $$(".bin").forEach(b=>{b.onclick=()=>drop(sel,b);b.onkeydown=e=>{if(e.key==="Enter")drop(sel,b)}});
+  }
+  function end(){
+    const p=right/total;
+    show(`${head(t.name)}<div class="card" style="text-align:center">${me()}<h2>${p>=.9?"וואו, אלופה! 🏆":p>=.7?"כל הכבוד! 🌟":"יפה שהתאמנת! 💪"}</h2>
+    <p>ענית נכון בניסיון הראשון על <b>${right} מתוך ${total}</b></p><div class="row"><button class="main" id="ag">עוד פעם</button><button id="hm">לכל הנושאים</button></div></div>`,t.color);
+    party();$("#back").onclick=()=>topic(t);$("#ag").onclick=()=>practice(t,l);$("#hm").onclick=home;
+  }
+  ask();
+}
+/** One sheet for answering in a notebook or on paper. */
+function notebook(t,l){
+  const L=t.levels[l], order=L.mc.map(q=>shuffle(q.slice(1,4))), forder=L.fill.map(q=>shuffle(q.slice(1,4)));
+  show(`${head(t.name)}<div class="card"><h2>${t.name} · ${LV[l]}</h2><p>שם: ______________ &nbsp; תאריך: ________</p>
+  <ol>${L.mc.map((q,i)=>`<li>${q[0]}<br>${order[i].join(" &nbsp;/&nbsp; ")}<div class="line"></div></li>`).join("")}
+  ${L.fill.map((q,i)=>`<li>השלימי: ${q[0].replace("___","________")}<br><small>(${forder[i].join(" / ")})</small></li>`).join("")}
+  <li>${L.drag[0].replace("גררי","מייני")}<br><small>${shuffle(L.drag[2].map(x=>x[0])).join(" · ")}</small>${L.drag[1].map(b=>`<div class="line">${b}:</div>`).join("")}</li></ol></div>
+  <div class="row noprint"><button class="main" id="pr">🖨️ הדפסה</button><button id="key">הצגת תשובות</button></div><div class="card noprint" id="ans" hidden><ol>${[...L.mc,...L.fill].map(q=>`<li>${q[1]}</li>`).join("")}<li>${L.drag[1].map((b,i)=>`<b>${b}:</b> ${L.drag[2].filter(x=>x[1]===i).map(x=>x[0]).join(", ")}`).join("<br>")}</li></ol></div>`,t.color);
+  $("#back").onclick=()=>topic(t);$("#pr").onclick=()=>print();$("#key").onclick=()=>$("#ans").hidden=!$("#ans").hidden;
+}
+function parent(){
+  show(`${head("חזרה")}<h2>👪 סיכום להורים</h2><p>מה תורגל ואיפה היו טעויות, לפי נושא (במכשיר הזה).</p>${TOPICS.map(t=>{
+    const all=[0,1,2].flatMap(l=>units(t,l).map(u=>({...u,l}))), bad=all.filter(u=>S.miss[u.id]), times=bad.reduce((a,u)=>a+S.miss[u.id],0);
+    return `<div class="card" style="--c:${t.color}"><h2>${t.name}</h2><p>${[0,1,2].map(l=>`${LV[l]}: ${count(t,l)}/20`).join(" · ")}</p>
+    ${bad.length?`<p><b>${times} טעויות ב־${bad.length} שאלות</b></p><ul>${bad.map(u=>`<li>${strip(u.text)} → <b>${u.ans}</b> <small>(${LV[u.l]}, ${S.done[u.id]?"תוקן ✅":"עוד לא תוקן"})</small></li>`).join("")}</ul>`:"<p>אין טעויות.</p>"}</div>`}).join("")}`);
+  $("#back").onclick=home;
+}
+S.hero===undefined?pick():home();
+</script>
+<a href="../index.html" aria-label="חזרה לכל האפליקציות" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1e1b3a;color:#fff;border-radius:99px;padding:8px 14px;text-decoration:none;font-size:15px">🏠 לכל האפליקציות</a>
+<script src="../hub.js"></script>
+</body>
+</html>

@@ -14,11 +14,12 @@
     "fractions-kingdom": () => read("frac4", {}).coins,
     "fractions-champ": () => read("fr2", {}).coins,
     hebrew: () => sum(Object.values(read("hb4", {}))) * 20,
+    "lashon-4": () => Object.keys(read("lashon4", {}).done || {}).length * 2,
     "science-4": () =>
       Math.max(0, ...(read("sci-app-v3", {}).profiles || []).map(
         (p) => Object.values(p.best || {}).filter((v) => v > 0).length * 30)),
   };
-  const APP_KEYS = ["engG6", "goatx", "sci-app-v3", "hb4", "hb4m", "fr2", "fr1", "frac4", "mofet6-v1"];
+  const APP_KEYS = ["engG6", "goatx", "sci-app-v3", "hb4", "hb4m", "fr2", "fr1", "frac4", "mofet6-v1", "lashon4"];
   const me = () => read("hub.me", null);
 
   /** The saved progress, raised to what the apps now show. */
