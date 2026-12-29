@@ -97,6 +97,7 @@ const byDate = (a, b) => rank(a) - rank(b) || (rank(a) === 2 ? -1 : 1) * (a.date
 
 // "New" stays beside an added item for the child's first two visits after it appeared.
 const visit = new Map();
+const opened = new Set(); // tests the child has open, kept while the page redraws
 function isNew(item, user) {
   if (!item.added) return false;
   if (!visit.has(item.id)) {
@@ -119,7 +120,7 @@ function card(item, test, note, extra, fresh) {
   return el("div", { className: "card" }, link, (note || extra) && el("div", { className: "foot" }, note, extra));
 }
 
-function catalog(tests, makeCard) {
+function catalog(tests, makeCard, hasNew = () => false) {
   const subjects = [...new Set([...tests].sort(byDate).map((t) => t.subject))];
   if (!subjects.includes(chosen)) chosen = "הכול";
   const search = el("input", { type: "search", className: "search", placeholder: "🔎 חיפוש לפי נושא, למשל: שברים", ariaLabel: "חיפוש" });
@@ -138,14 +139,21 @@ function catalog(tests, makeCard) {
       const groups = tests.filter((t) => t.subject === subject).sort(byDate).flatMap((t) => {
         const items = t.items.filter((i) => has(t, i));
         if (!items.length && (t.items.length || !has(t))) return [];
-        return [el("section", { className: "group" },
-          el("h3", {}, heading(t), rank(t) === 2 && el("span", { className: "tag past", textContent: "עבר" })),
+        // Each test is a button; its apps and materials show only once it is opened.
+        const group = el("details", { className: "group", open: opened.has(t.id) || words.length > 0 },
+          el("summary", {},
+            el("span", { className: "grow", textContent: heading(t) }),
+            hasNew(t) && el("span", { className: "new", textContent: "חדש" }),
+            rank(t) === 2 && el("span", { className: "tag past", textContent: "עבר" })),
           el("p", { className: "muted", textContent: [t.title, t.material].filter(Boolean).join(" — ") }),
           ...SECTIONS.flatMap(([name, kinds]) => {
             const mine = items.filter((i) => kinds.includes(i.kind));
             return mine.length ? [el("h4", { textContent: name }), el("div", { className: "cards" }, ...mine.map((i) => makeCard(i, t)))] : [];
           }),
-          !items.length && el("p", { textContent: "בקרוב יתווספו חומרים." }))];
+          !items.length && el("p", { textContent: "בקרוב יתווספו חומרים." }));
+        // A search opens tests by itself, which should not be remembered.
+        group.ontoggle = () => !words.length && opened[group.open ? "add" : "delete"](t.id);
+        return [group];
       });
       return groups.length ? [el("h2", { className: "subject", textContent: `${LOOKS[subject]?.[0] || "⭐"} ${subject}` }), ...groups] : [];
     });
@@ -184,7 +192,7 @@ function classPage(grade, user) {
   const done = items.filter(isDone).length;
   const bar = (value) => el("div", { className: "bar" }, el("i", { style: `width:${Math.round(value * 100)}%` }));
   const leave = el("button", { textContent: "יציאה" });
-  leave.onclick = async () => { await hub.sync(); hub.leave(); visit.clear(); chosen = "הכול"; render(); };
+  leave.onclick = async () => { await hub.sync(); hub.leave(); visit.clear(); opened.clear(); chosen = "הכול"; render(); };
 
   const itemCard = (item, test) => {
     const mine = progress[item.id] || {};
@@ -209,7 +217,7 @@ function classPage(grade, user) {
         el("div", { className: "grow" }, el("b", { textContent: user.nickname }), el("div", { textContent: `⭐ ${points} נקודות · ✅ ${done} מתוך ${items.length}` })),
         leave),
       bar(items.length ? done / items.length : 0)),
-    ...catalog(tests, itemCard));
+    ...catalog(tests, itemCard, (t) => t.items.map((i) => isNew(i, user)).includes(true)));
 }
 
 function render() {

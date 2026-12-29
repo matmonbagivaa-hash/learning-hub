@@ -52,9 +52,12 @@ main{max-width:900px}
 .links{margin-bottom:12px}
 .links .button{background:#fff}
 .subject{margin:28px 0 4px;font-size:26px}
-.group h3{display:flex;align-items:center;gap:10px;margin:16px 0 2px;font-size:19px}
-.group p{margin:0 0 10px}
-.new{display:inline-block;background:#e11d48;color:#fff;border-radius:999px;padding:0 10px;margin-inline-end:8px;font-size:13px}
+.group{margin:10px 0}
+.group summary{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 20px;background:#fff;border-radius:20px;box-shadow:0 4px 14px #1e1b3a1a;font-size:19px;font-weight:800;cursor:pointer;list-style:none}
+.group summary::-webkit-details-marker{display:none}
+.group summary::after{content:"▾";font-size:22px;color:#4f46e5}
+.group[open] summary::after{content:"▴"}
+.group p{margin:10px 0}
 .group h4{margin:12px 0 8px;font-size:16px;color:#4f46e5}
 footer{text-align:center;padding:0 16px 80px}
 footer a{color:#5b5880;display:inline-block;padding:12px}
