@@ -40,6 +40,9 @@ test("only the parent edits content, and only safe addresses", async () => {
   assert.equal((await handle(bad, s, env)).status, 400);
   const ok = await handle({ ...add, password: "admin" }, s, env);
   assert.equal(ok.body.content.items["geo-6"].length, 1);
+  assert.match(ok.body.content.items["geo-6"][0].added, /^\d{4}-/);
+  const t = await handle({ action: "saveTest", password: "admin", test: { grade: "ו", subject: "מדעים", title: "x", type: "בוחן" } }, s, env);
+  assert.equal(Object.values(t.body.content.tests)[0].type, "בוחן");
   const svg = { ...add, password: "admin", image: "data:image/svg+xml;base64,AA==" };
   assert.equal((await handle(svg, s, env)).status, 400);
 });

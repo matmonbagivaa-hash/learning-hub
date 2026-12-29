@@ -6,6 +6,7 @@ const LOCK_MS = 15 * 60 * 1000;
 const MAX_IMAGE = 2_000_000; // base64 characters, about 1.5 MB
 const GRADES = ["ד", "ו"];
 const KINDS = ["app", "video", "image", "link"];
+const TYPES = ["מבחן", "בוחן", "הערכה חלופית"];
 
 const reply = (status, body) => ({ status, body });
 const sha = (v) => createHash("sha256").update(String(v)).digest();
@@ -76,6 +77,7 @@ async function admin(input, store, env) {
       grade: t.grade,
       subject: text(t.subject, 30),
       title,
+      type: TYPES.includes(t.type) ? t.type : TYPES[0],
       date: /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : "",
       material: text(t.material, 600),
     };
@@ -98,6 +100,7 @@ async function admin(input, store, env) {
       kind: item.kind,
       title: text(item.title, 80),
       url,
+      added: new Date().toISOString().slice(0, 10),
     });
   } else if (action === "removeItem") {
     const list = data.items[input.testId] ?? [];

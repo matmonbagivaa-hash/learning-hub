@@ -80,11 +80,21 @@ $("add").onsubmit = async (e) => {
 $("which").onchange = () => {
   const t = tests().find((x) => x.id === $("which").value) || { grade: "ד" };
   for (const key of ["grade", "subject", "title", "date", "material"]) $(key).value = t[key] || "";
+  $("type").value = t.type || "מבחן";
 };
 $("edit").onsubmit = (e) => {
   e.preventDefault();
   const test = { id: $("which").value };
-  for (const key of ["grade", "subject", "title", "date", "material"]) test[key] = $(key).value;
-  send({ action: "saveTest", test });
+  for (const key of ["grade", "subject", "type", "title", "date", "material"]) test[key] = $(key).value;
+  if (!test.subject.trim()) return ($("error").textContent = "חסר מקצוע");
+  const before = new Set(tests().map((t) => t.id));
+  send({ action: "saveTest", test }).then((ok) => {
+    if (!ok) return;
+    // A new test is picked for the next step, adding its materials.
+    const id = test.id || tests().find((t) => !before.has(t.id))?.id;
+    $("test").value = id;
+    $("which").value = id;
+    drawAdded();
+  });
 };
 hub.call({ action: "status" }).then((a) => ($("off").hidden = !!a.enabled));

@@ -51,3 +51,8 @@ main{max-width:900px}
 .parent{display:flex;width:fit-content;margin:20px auto;background:#fff;min-height:52px}
 .links{margin-bottom:12px}
 .links .button{background:#fff}
+.subject{margin:28px 0 4px;font-size:26px}
+.group h3{display:flex;align-items:center;gap:10px;margin:16px 0 2px;font-size:19px}
+.group p{margin:0 0 10px}
+.new{display:inline-block;background:#e11d48;color:#fff;border-radius:999px;padding:0 10px;margin-inline-end:8px;font-size:13px}
+.group h4{margin:12px 0 8px;font-size:16px;color:#4f46e5}

@@ -78,47 +78,72 @@ function signIn(grade) {
   main.replaceChildren(form);
 }
 
-const testLine = (t) => [t.title, t.date && `📅 ${shortDate(t.date)}`].filter(Boolean).join(" · ");
+const SECTIONS = [["🎮 אפליקציות", ["app"]], ["🎬 סרטוני הסבר", ["video"]], ["📄 דפים ומסמכים", ["image", "link"]]];
+const heading = (t) => `הכנה ${t.type === "הערכה חלופית" ? "להערכה חלופית" : t.type === "בוחן" ? "לבוחן" : "למבחן"} · ${t.date ? shortDate(t.date) : "תאריך יתעדכן"}`;
+const today = () => new Date().toLocaleDateString("sv");
+// Coming tests first by date, then those without a date, then past ones (latest first).
+const rank = (t) => (!t.date ? 1 : t.date >= today() ? 0 : 2);
+const byDate = (a, b) => rank(a) - rank(b) || (rank(a) === 2 ? -1 : 1) * (a.date || "").localeCompare(b.date || "");
 
-function card(item, test, note, extra) {
+// "New" stays beside an added item for the child's first two visits after it appeared.
+const visit = new Map();
+function isNew(item, user) {
+  if (!item.added) return false;
+  if (!visit.has(item.id)) {
+    const key = `hub.seen.${user.grade}.${user.nickname}`;
+    const seen = hub.read(key, {});
+    visit.set(item.id, (seen[item.id] || 0) < 2);
+    hub.write(key, { ...seen, [item.id]: (seen[item.id] || 0) + 1 });
+  }
+  return visit.get(item.id);
+}
+
+function card(item, test, note, extra, fresh) {
   const [icon, from, to] = LOOKS[test.subject] || ["⭐", "#e2e8f0", "#94a3b8"];
   const link = el("a", { href: item.url },
     el("div", { className: "art", style: `background:linear-gradient(135deg,${from},${to})`, textContent: item.kind === "app" ? icon : ICONS[item.kind] || "🔗" }),
     el("div", { className: "text" },
-      el("b", { textContent: item.title }),
-      el("small", { textContent: `${test.subject} · כיתה ${test.grade}׳` }),
-      el("small", { textContent: testLine(test) })));
+      el("b", {}, fresh && el("span", { className: "new", textContent: "חדש" }), item.title),
+      el("small", { textContent: `${test.subject} · כיתה ${test.grade}׳` })));
   if (/^https:/.test(item.url) || item.url.startsWith("/")) Object.assign(link, { target: "_blank", rel: "noopener" });
   return el("div", { className: "card" }, link, (note || extra) && el("div", { className: "foot" }, note, extra));
 }
 
 function catalog(tests, makeCard) {
-  const subjects = ["הכול", ...new Set(tests.map((t) => t.subject))];
+  const subjects = [...new Set([...tests].sort(byDate).map((t) => t.subject))];
   if (!subjects.includes(chosen)) chosen = "הכול";
   const search = el("input", { type: "search", className: "search", placeholder: "🔎 חיפוש לפי נושא, למשל: שברים", ariaLabel: "חיפוש" });
-  const chips = el("div", { className: "chips" }, ...subjects.map((subject) => {
+  const chips = el("div", { className: "chips" }, ...["הכול", ...subjects].map((subject) => {
     const b = el("button", { type: "button", textContent: subject });
     b.onclick = () => { chosen = subject; show(); };
     return b;
   }));
-  const about = el("div");
-  const grid = el("div", { className: "cards" });
+  const list = el("div");
   const show = () => {
     for (const b of chips.children) b.ariaPressed = String(b.textContent === chosen);
     const words = search.value.trim().split(/\s+/).filter(Boolean);
-    const found = tests.filter((t) => chosen === "הכול" || t.subject === chosen);
-    // What the test covers is shown once a subject is picked.
-    about.replaceChildren(...(chosen === "הכול" ? [] : found.map((t) => el("div", { className: "box" },
-      el("b", { textContent: testLine(t) }),
-      t.material && el("div", { className: "muted", textContent: `החומר: ${t.material}` })))));
-    const cards = found.flatMap((t) => t.items
-      .filter((i) => words.every((w) => `${t.subject} ${t.title} ${t.material} ${i.title}`.includes(w)))
-      .map((i) => makeCard(i, t)));
-    grid.replaceChildren(...(cards.length ? cards : [el("p", { textContent: "לא נמצא. נסו מילה אחרת." })]));
+    const has = (t, i) => words.every((w) => `${t.subject} ${heading(t)} ${t.title} ${t.material} ${i?.title || ""}`.includes(w));
+    // Each subject is divided by its tests, each under its own heading and date.
+    const blocks = subjects.filter((s) => chosen === "הכול" || s === chosen).flatMap((subject) => {
+      const groups = tests.filter((t) => t.subject === subject).sort(byDate).flatMap((t) => {
+        const items = t.items.filter((i) => has(t, i));
+        if (!items.length && (t.items.length || !has(t))) return [];
+        return [el("section", { className: "group" },
+          el("h3", {}, heading(t), rank(t) === 2 && el("span", { className: "tag past", textContent: "עבר" })),
+          el("p", { className: "muted", textContent: [t.title, t.material].filter(Boolean).join(" — ") }),
+          ...SECTIONS.flatMap(([name, kinds]) => {
+            const mine = items.filter((i) => kinds.includes(i.kind));
+            return mine.length ? [el("h4", { textContent: name }), el("div", { className: "cards" }, ...mine.map((i) => makeCard(i, t)))] : [];
+          }),
+          !items.length && el("p", { textContent: "בקרוב יתווספו חומרים." }))];
+      });
+      return groups.length ? [el("h2", { className: "subject", textContent: `${LOOKS[subject]?.[0] || "⭐"} ${subject}` }), ...groups] : [];
+    });
+    list.replaceChildren(...(blocks.length ? blocks : [el("p", { textContent: "לא נמצא. נסו מילה אחרת." })]));
   };
   search.oninput = show;
   show();
-  return [search, chips, about, grid];
+  return [search, chips, list];
 }
 
 function parentPage() {
@@ -149,7 +174,7 @@ function classPage(grade, user) {
   const done = items.filter(isDone).length;
   const bar = (value) => el("div", { className: "bar" }, el("i", { style: `width:${Math.round(value * 100)}%` }));
   const leave = el("button", { textContent: "יציאה" });
-  leave.onclick = async () => { await hub.sync(); hub.leave(); chosen = "הכול"; render(); };
+  leave.onclick = async () => { await hub.sync(); hub.leave(); visit.clear(); chosen = "הכול"; render(); };
 
   const itemCard = (item, test) => {
     const mine = progress[item.id] || {};
@@ -162,15 +187,11 @@ function classPage(grade, user) {
       render();
     };
     const note = [complete ? "✅ הושלם" : "", mine.points ? `⭐ ${mine.points} נקודות` : "", item.goal && !complete ? `יעד: ${item.goal}` : ""].filter(Boolean).join(" · ");
-    const node = card(item, test, el("span", { className: "muted grow", textContent: note }), mark);
+    const node = card(item, test, el("span", { className: "muted grow", textContent: note }), mark, isNew(item, user));
     if (complete) node.classList.add("done");
     return node;
   };
 
-  const today = new Date().toLocaleDateString("sv");
-  // Coming tests first by date, then those without a date, then past ones.
-  const rank = (t) => (!t.date ? 1 : t.date >= today ? 0 : 2);
-  tests.sort((a, b) => rank(a) - rank(b) || (a.date || "").localeCompare(b.date || ""));
   main.replaceChildren(
     el("div", { className: "box stack" },
       el("div", { className: "row" },
